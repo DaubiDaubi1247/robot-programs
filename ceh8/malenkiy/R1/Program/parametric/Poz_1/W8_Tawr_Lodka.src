@@ -6,7 +6,7 @@
 DEF W8_Tawr_Lodka( )
 
 ;FOLD peremennye
-DECL REAL arcon_niz_mod, arcoff_niz_def, arcoff_niz_mod, visota_ploshadki, visota_ploshadki_mod, Katet_1, Length_1, Amplitude_1
+DECL REAL arcon_shift, arcoff_shift, plosh_shift
 ;ENDFOLD
 
 ;FOLD INI;%{PE}
@@ -23,230 +23,93 @@ DECL REAL arcon_niz_mod, arcoff_niz_def, arcoff_niz_mod, visota_ploshadki, visot
 
 ;FOLD PARAMETRIC_TAWR
 
-;WDAT1.Weld.Velocity = 37.8/6000
+; Katet_mod is the weld speed in cm/min
 WDAT1 = SWDAT1
-Katet_1 = Katet_mod
-Length_1 = Length_mod
-Amplitude_1 = Amplitude_mod
-WDAT1.Weld.Velocity = Katet_1/6000
-WDAT1.Weave.Length = Length_1
-WDAT1.Weave.Amplitude = Amplitude_1
+WDAT1.Weld.Velocity = Katet_mod/CMMIN_PER_MPS
+WDAT1.Weave.Length = Length_mod
+WDAT1.Weave.Amplitude = Amplitude_mod
 
-;===Arcon Niz===
+arcon_shift = arcon_niz_len
+arcoff_shift = arcoff_niz_len - LODKA_ARCOFF_REF
+plosh_shift = ((LODKA_PLOSH_H - (LODKA_PLOSH_STEP * ploshadka_len)) * LODKA_COS45)
 
-arcon_niz_mod = arcon_niz_len
-
-XW2_1 = AXW2_1
-XW2_1.Y = AXW2_1.Y + arcon_niz_mod
-XW2_1.E1 = AXW2_1.E1 - arcon_niz_mod
-XW2_2 = AXW2_2
-XW2_2.Y = AXW2_2.Y + arcon_niz_mod
-XW2_2.E1 = AXW2_2.E1 - arcon_niz_mod
-XW2_3 = AXW2_3
-XW2_3.Y = AXW2_3.Y + arcon_niz_mod
-XW2_3.E1 = AXW2_3.E1 - arcon_niz_mod
-XW2_4 = AXW2_4
-XW2_4.Y = AXW2_4.Y + arcon_niz_mod
-XW2_4.E1 = AXW2_4.E1 - arcon_niz_mod
-
-XW4_1 = AXW4_1
-XW4_1.Y = AXW4_1.Y + arcon_niz_mod
-XW4_1.E1 = AXW4_1.E1 - arcon_niz_mod
-XW4_2 = AXW4_2
-XW4_2.Y = AXW4_2.Y + arcon_niz_mod
-XW4_2.E1 = AXW4_2.E1 - arcon_niz_mod
-XW4_3 = AXW4_3
-XW4_3.Y = AXW4_3.Y + arcon_niz_mod
-XW4_3.E1 = AXW4_3.E1 - arcon_niz_mod
-XW4_4 = AXW4_4
-XW4_4.Y = AXW4_4.Y + arcon_niz_mod
-XW4_4.E1 = AXW4_4.E1 - arcon_niz_mod
-
-;===Arcoff Niz===
-
-arcoff_niz_def = 3000
-
-arcoff_niz_mod = arcoff_niz_len - arcoff_niz_def
-
-XW2_5 = AXW2_5
-XW2_5.Y = AXW2_5.Y + arcoff_niz_mod
-XW2_5.E1 = AXW2_5.E1 - arcoff_niz_mod
-XW2_6 = AXW2_6
-XW2_6.Y = AXW2_6.Y + arcoff_niz_mod
-XW2_6.E1 = AXW2_6.E1 - arcoff_niz_mod
-XW2_7 = AXW2_7
-XW2_7.Y = AXW2_7.Y + arcoff_niz_mod
-XW2_7.E1 = AXW2_7.E1 - arcoff_niz_mod
-XW2_8 = AXW2_8
-XW2_8.Y = AXW2_8.Y + arcoff_niz_mod
-XW2_8.E1 = AXW2_8.E1 - arcoff_niz_mod
-
-XW4_5 = AXW4_5
-XW4_5.Y = AXW4_5.Y + arcoff_niz_mod
-XW4_5.E1 = AXW4_5.E1 - arcoff_niz_mod
-XW4_6 = AXW4_6
-XW4_6.Y = AXW4_6.Y + arcoff_niz_mod
-XW4_6.E1 = AXW4_6.E1 - arcoff_niz_mod
-XW4_7 = AXW4_7
-XW4_7.Y = AXW4_7.Y + arcoff_niz_mod
-XW4_7.E1 = AXW4_7.E1 - arcoff_niz_mod
-XW4_8 = AXW4_8
-XW4_8.Y = AXW4_8.Y + arcoff_niz_mod
-XW4_8.E1 = AXW4_8.E1 - arcoff_niz_mod
-
-;===Visota Ploshadki===
-
-;Storona 1
-
-visota_ploshadki = 150
-
-visota_ploshadki_mod = ((150 - (50 * ploshadka_len)) * 0.70712278)
-
-XS1_1 = AXS1_1
-XS1_1.X = AXS1_1.X - visota_ploshadki_mod
-XS1_1.Z = AXS1_1.Z - visota_ploshadki_mod
-XS1_2 = AXS1_2
-XS1_2.X = AXS1_2.X - visota_ploshadki_mod
-XS1_2.Z = AXS1_2.Z - visota_ploshadki_mod
-XS1_3 = AXS1_3
-XS1_3.X = AXS1_3.X - visota_ploshadki_mod
-XS1_3.Z = AXS1_3.Z - visota_ploshadki_mod
-XS1_4 = AXS1_4
-XS1_4.X = AXS1_4.X - visota_ploshadki_mod
-XS1_4.Z = AXS1_4.Z - visota_ploshadki_mod
-XS1_5 = AXS1_5
-XS1_5.X = AXS1_5.X - visota_ploshadki_mod
-XS1_5.Z = AXS1_5.Z - visota_ploshadki_mod
+; === Side 1: platform height, then weld start/end along the part ===
+Shift_XZ(XS1_1, AXS1_1, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_2, AXS1_2, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_3, AXS1_3, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_4, AXS1_4, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_5, AXS1_5, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_7, AXS1_7, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_8, AXS1_8, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_10, AXS1_10, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_11, AXS1_11, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_12, AXS1_12, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_14, AXS1_14, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_15, AXS1_15, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_16, AXS1_16, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_17, AXS1_17, -plosh_shift, -plosh_shift)
+Shift_XZ(XS1_18, AXS1_18, -plosh_shift, -plosh_shift)
 VCD1 = AVCD1
-VCD1.Ref_W.X = AVCD1.Ref_W.X - visota_ploshadki_mod
-VCD1.Ref_W.Z = AVCD1.Ref_W.Z - visota_ploshadki_mod
-XS1_7 = AXS1_7
-XS1_7.X = AXS1_7.X - visota_ploshadki_mod
-XS1_7.Z = AXS1_7.Z - visota_ploshadki_mod
-XS1_8 = AXS1_8
-XS1_8.X = AXS1_8.X - visota_ploshadki_mod
-XS1_8.Z = AXS1_8.Z - visota_ploshadki_mod
+Shift_Frame_XZ(VCD1.Ref_W, AVCD1.Ref_W, -plosh_shift, -plosh_shift)
 VCD2 = AVCD2
-VCD2.Ref_W.X = AVCD2.Ref_W.X - visota_ploshadki_mod
-VCD2.Ref_W.Z = AVCD2.Ref_W.Z - visota_ploshadki_mod
-XS1_10 = AXS1_10
-XS1_10.X = AXS1_10.X - visota_ploshadki_mod
-XS1_10.Z = AXS1_10.Z - visota_ploshadki_mod
-XS1_11 = AXS1_11
-XS1_11.X = AXS1_11.X - visota_ploshadki_mod
-XS1_11.Z = AXS1_11.Z - visota_ploshadki_mod
-XS1_12 = AXS1_12
-XS1_12.X = AXS1_12.X - visota_ploshadki_mod
-XS1_12.Z = AXS1_12.Z - visota_ploshadki_mod
+Shift_Frame_XZ(VCD2.Ref_W, AVCD2.Ref_W, -plosh_shift, -plosh_shift)
 VCD3 = AVCD3
-VCD3.Ref_W.X = AVCD3.Ref_W.X - visota_ploshadki_mod
-VCD3.Ref_W.Z = AVCD3.Ref_W.Z - visota_ploshadki_mod
-XS1_14 = AXS1_14
-XS1_14.X = AXS1_14.X - visota_ploshadki_mod
-XS1_14.Z = AXS1_14.Z - visota_ploshadki_mod
-XS1_15 = AXS1_15
-XS1_15.X = AXS1_15.X - visota_ploshadki_mod
-XS1_15.Z = AXS1_15.Z - visota_ploshadki_mod
-XS1_16 = AXS1_16
-XS1_16.X = AXS1_16.X - visota_ploshadki_mod
-XS1_16.Z = AXS1_16.Z - visota_ploshadki_mod
-XS1_17 = AXS1_17
-XS1_17.X = AXS1_17.X - visota_ploshadki_mod
-XS1_17.Z = AXS1_17.Z - visota_ploshadki_mod
-XS1_18 = AXS1_18
-XS1_18.X = AXS1_18.X - visota_ploshadki_mod
-XS1_18.Z = AXS1_18.Z - visota_ploshadki_mod
+Shift_Frame_XZ(VCD3.Ref_W, AVCD3.Ref_W, -plosh_shift, -plosh_shift)
+Shift_XZ(XW2_1, AXW2_1, -plosh_shift, -plosh_shift)
+Shift_Len(XW2_1, XW2_1, arcon_shift)
+Shift_XZ(XW2_2, AXW2_2, -plosh_shift, -plosh_shift)
+Shift_Len(XW2_2, XW2_2, arcon_shift)
+Shift_XZ(XW2_3, AXW2_3, -plosh_shift, -plosh_shift)
+Shift_Len(XW2_3, XW2_3, arcon_shift)
+Shift_XZ(XW2_4, AXW2_4, -plosh_shift, -plosh_shift)
+Shift_Len(XW2_4, XW2_4, arcon_shift)
+Shift_XZ(XW2_5, AXW2_5, -plosh_shift, -plosh_shift)
+Shift_Len(XW2_5, XW2_5, arcoff_shift)
+Shift_XZ(XW2_6, AXW2_6, -plosh_shift, -plosh_shift)
+Shift_Len(XW2_6, XW2_6, arcoff_shift)
+Shift_XZ(XW2_7, AXW2_7, -plosh_shift, -plosh_shift)
+Shift_Len(XW2_7, XW2_7, arcoff_shift)
+Shift_XZ(XW2_8, AXW2_8, -plosh_shift, -plosh_shift)
+Shift_Len(XW2_8, XW2_8, arcoff_shift)
 
-XW2_1.X = AXW2_1.X - visota_ploshadki_mod
-XW2_1.Z = AXW2_1.Z - visota_ploshadki_mod
-XW2_2.X = AXW2_2.X - visota_ploshadki_mod
-XW2_2.Z = AXW2_2.Z - visota_ploshadki_mod
-XW2_3.X = AXW2_3.X - visota_ploshadki_mod
-XW2_3.Z = AXW2_3.Z - visota_ploshadki_mod
-XW2_4.X = AXW2_4.X - visota_ploshadki_mod
-XW2_4.Z = AXW2_4.Z - visota_ploshadki_mod
-XW2_5.X = AXW2_5.X - visota_ploshadki_mod
-XW2_5.Z = AXW2_5.Z - visota_ploshadki_mod
-XW2_6.X = AXW2_6.X - visota_ploshadki_mod
-XW2_6.Z = AXW2_6.Z - visota_ploshadki_mod
-XW2_7.X = AXW2_7.X - visota_ploshadki_mod
-XW2_7.Z = AXW2_7.Z - visota_ploshadki_mod
-XW2_8.X = AXW2_8.X - visota_ploshadki_mod
-XW2_8.Z = AXW2_8.Z - visota_ploshadki_mod
-
-;Storona 2
-
-XS3_1 = AXS3_1
-XS3_1.X = AXS3_1.x + visota_ploshadki_mod
-XS3_1.Z = AXS3_1.Z - visota_ploshadki_mod
-XS3_2 = AXS3_2
-XS3_2.X = AXS3_2.x + visota_ploshadki_mod
-XS3_2.Z = AXS3_2.Z - visota_ploshadki_mod
-XS3_3 = AXS3_3
-XS3_3.X = AXS3_3.x + visota_ploshadki_mod
-XS3_3.Z = AXS3_3.Z - visota_ploshadki_mod
-XS3_4 = AXS3_4
-XS3_4.X = AXS3_4.x + visota_ploshadki_mod
-XS3_4.Z = AXS3_4.Z - visota_ploshadki_mod
-XS3_5 = AXS3_5
-XS3_5.X = AXS3_5.x + visota_ploshadki_mod
-XS3_5.Z = AXS3_5.Z - visota_ploshadki_mod
+; === Side 2: platform height, then weld start/end along the part ===
+Shift_XZ(XS3_1, AXS3_1, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_2, AXS3_2, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_3, AXS3_3, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_4, AXS3_4, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_5, AXS3_5, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_7, AXS3_7, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_8, AXS3_8, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_10, AXS3_10, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_11, AXS3_11, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_12, AXS3_12, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_14, AXS3_14, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_15, AXS3_15, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_16, AXS3_16, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_17, AXS3_17, plosh_shift, -plosh_shift)
+Shift_XZ(XS3_18, AXS3_18, plosh_shift, -plosh_shift)
 VCD4 = AVCD4
-VCD4.Ref_W.X = AVCD4.Ref_W.x + visota_ploshadki_mod
-VCD4.Ref_W.Z = AVCD4.Ref_W.Z - visota_ploshadki_mod
-XS3_7 = AXS3_7
-XS3_7.X = AXS3_7.x + visota_ploshadki_mod
-XS3_7.Z = AXS3_7.Z - visota_ploshadki_mod
-XS3_8 = AXS3_8
-XS3_8.X = AXS3_8.x + visota_ploshadki_mod
-XS3_8.Z = AXS3_8.Z - visota_ploshadki_mod
+Shift_Frame_XZ(VCD4.Ref_W, AVCD4.Ref_W, plosh_shift, -plosh_shift)
 VCD5 = AVCD5
-VCD5.Ref_W.X = AVCD5.Ref_W.x + visota_ploshadki_mod
-VCD5.Ref_W.Z = AVCD5.Ref_W.Z - visota_ploshadki_mod
-XS3_10 = AXS3_10
-XS3_10.X = AXS3_10.x + visota_ploshadki_mod
-XS3_10.Z = AXS3_10.Z - visota_ploshadki_mod
-XS3_11 = AXS3_11
-XS3_11.X = AXS3_11.x + visota_ploshadki_mod
-XS3_11.Z = AXS3_11.Z - visota_ploshadki_mod
-XS3_12 = AXS3_12
-XS3_12.X = AXS3_12.x + visota_ploshadki_mod
-XS3_12.Z = AXS3_12.Z - visota_ploshadki_mod
+Shift_Frame_XZ(VCD5.Ref_W, AVCD5.Ref_W, plosh_shift, -plosh_shift)
 VCD6 = AVCD6
-VCD6.Ref_W.X = AVCD6.Ref_W.x + visota_ploshadki_mod
-VCD6.Ref_W.Z = AVCD6.Ref_W.Z - visota_ploshadki_mod
-XS3_14 = AXS3_14
-XS3_14.X = AXS3_14.x + visota_ploshadki_mod
-XS3_14.Z = AXS3_14.Z - visota_ploshadki_mod
-XS3_15 = AXS3_15
-XS3_15.X = AXS3_15.x + visota_ploshadki_mod
-XS3_15.Z = AXS3_15.Z - visota_ploshadki_mod
-XS3_16 = AXS3_16
-XS3_16.X = AXS3_16.x + visota_ploshadki_mod
-XS3_16.Z = AXS3_16.Z - visota_ploshadki_mod
-XS3_17 = AXS3_17
-XS3_17.X = AXS3_17.x + visota_ploshadki_mod
-XS3_17.Z = AXS3_17.Z - visota_ploshadki_mod
-XS3_18 = AXS3_18
-XS3_18.X = AXS3_18.x + visota_ploshadki_mod
-XS3_18.Z = AXS3_18.Z - visota_ploshadki_mod
-
-XW4_1.X = AXW4_1.x + visota_ploshadki_mod
-XW4_1.Z = AXW4_1.Z - visota_ploshadki_mod
-XW4_2.X = AXW4_2.x + visota_ploshadki_mod
-XW4_2.Z = AXW4_2.Z - visota_ploshadki_mod
-XW4_3.X = AXW4_3.x + visota_ploshadki_mod
-XW4_3.Z = AXW4_3.Z - visota_ploshadki_mod
-XW4_4.X = AXW4_4.x + visota_ploshadki_mod
-XW4_4.Z = AXW4_4.Z - visota_ploshadki_mod
-XW4_5.X = AXW4_5.x + visota_ploshadki_mod
-XW4_5.Z = AXW4_5.Z - visota_ploshadki_mod
-XW4_6.X = AXW4_6.x + visota_ploshadki_mod
-XW4_6.Z = AXW4_6.Z - visota_ploshadki_mod
-XW4_7.X = AXW4_7.x + visota_ploshadki_mod
-XW4_7.Z = AXW4_7.Z - visota_ploshadki_mod
-XW4_8.X = AXW4_8.x + visota_ploshadki_mod
-XW4_8.Z = AXW4_8.Z - visota_ploshadki_mod
+Shift_Frame_XZ(VCD6.Ref_W, AVCD6.Ref_W, plosh_shift, -plosh_shift)
+Shift_XZ(XW4_1, AXW4_1, plosh_shift, -plosh_shift)
+Shift_Len(XW4_1, XW4_1, arcon_shift)
+Shift_XZ(XW4_2, AXW4_2, plosh_shift, -plosh_shift)
+Shift_Len(XW4_2, XW4_2, arcon_shift)
+Shift_XZ(XW4_3, AXW4_3, plosh_shift, -plosh_shift)
+Shift_Len(XW4_3, XW4_3, arcon_shift)
+Shift_XZ(XW4_4, AXW4_4, plosh_shift, -plosh_shift)
+Shift_Len(XW4_4, XW4_4, arcon_shift)
+Shift_XZ(XW4_5, AXW4_5, plosh_shift, -plosh_shift)
+Shift_Len(XW4_5, XW4_5, arcoff_shift)
+Shift_XZ(XW4_6, AXW4_6, plosh_shift, -plosh_shift)
+Shift_Len(XW4_6, XW4_6, arcoff_shift)
+Shift_XZ(XW4_7, AXW4_7, plosh_shift, -plosh_shift)
+Shift_Len(XW4_7, XW4_7, arcoff_shift)
+Shift_XZ(XW4_8, AXW4_8, plosh_shift, -plosh_shift)
+Shift_Len(XW4_8, XW4_8, arcoff_shift)
 
 ;ENDFOLD
 
@@ -885,3 +748,30 @@ PTP X10 C_DIS
 ;ENDFOLD
 
 END
+
+;FOLD AUX FUNCT
+
+DEF Shift_Len(P:OUT, BP:IN, Dist:IN)
+DECL E6POS P, BP
+DECL REAL Dist
+P = BP
+P.Y = BP.Y + Dist
+P.E1 = BP.E1 - Dist
+END
+
+DEF Shift_XZ(P:OUT, BP:IN, Dx:IN, Dz:IN)
+DECL E6POS P, BP
+DECL REAL Dx, Dz
+P = BP
+P.X = BP.X + Dx
+P.Z = BP.Z + Dz
+END
+
+DEF Shift_Frame_XZ(P:OUT, BP:IN, Dx:IN, Dz:IN)
+DECL FRAME P, BP
+DECL REAL Dx, Dz
+P.X = BP.X + Dx
+P.Z = BP.Z + Dz
+END
+
+;ENDFOLD
