@@ -25,13 +25,15 @@ DECL FRAME len_dir, h1_dir, h2_dir
 
 ;WDAT1.Weld.Velocity = 39/6000
 
+WDAT1 = DWDAT1
 WDAT1.Weld.Velocity = (25 + (3.0 * (10 - katet_niz)))/6000
 WDAT1.Weave.Length = 2 + (0.4 * (10 - katet_niz)) 
+WDAT3 = DWDAT1
 WDAT3.Weld.Velocity = (25 + (3.0 * (10 - katet_verh)))/6000
 WDAT3.Weave.Length = 2 + (0.4 * (10 - katet_verh)) 
 
-WDAT5.Weld.Velocity = WDAT1.Weld.Velocity
-WDAT7.Weld.Velocity = WDAT3.Weld.Velocity
+WDAT5 = WDAT1
+WDAT7 = WDAT3
 
 ;Default_setup_offset = 161
 ;min setup offset = 65
