@@ -1,0 +1,59 @@
+base: [10825, 15, 0]  # расположение условного 0 стола (упоров для детали) в мировой СК
+robots:
+  R1:
+    home: [-90,-10,-115,0,-35,-90,-7120,1200,0,0,0,0]
+    tool:
+      XYZ: [-24, 0, 561]
+      CBA: [0, -59, 0]
+    gantry_param:
+      flange: [0, 475, 1408]  # положение фланца "портала" в мировой СК при 0 осей
+      E1_lim: [-10400, 10200]
+      E2_lim: [-600, 1600]
+      E3_lim: [-180, 1570]
+      E1_dir: 1
+      E2_dir: 1
+      E3_dir: 1
+      rob_wrk_radius_weld: 1050  # рабочий радиус робота (фланец-фланец) для сопоставления положения портала точкам траектории
+      rob_wrk_radius_search: 1050 #350
+      rob_optimal_height: 1250 #1150
+      type: XZY # XZY, сantilever_XY
+      overwrite_ST: # overwrite State and Turn used in coord templates
+        left: [20,31] #[16,37]
+        right: [20,23] #[16,13]
+  R2:
+    home: [-90,-10,-115,0,-35,-90,-10120,1200,0,0,0,0]
+default_detail_params:
+  robots_list: [1, 2]  # роботы, задействованные в сварке
+  detail_type: d_slope_right  # тип настила
+  detail_reverse_deflection: 0
+  base_width: 2260  # ширина настила
+  base_length: 11166  # длина настила
+  base_thickness: 16  # толщина настила
+  base_bevel_left: 243  # скос слева
+  base_bevel_right: 243  # скос справа
+  base_displace: [0.0, 0.0, 0.0]  # смещение базы (если деталь укладывается не в угол образованный упорами)
+  wall_height: 200  # высота ребра
+  wall_thickness: 16  # толщина ребра
+  walls_list:  # список рёбер
+    -  # первое ребро
+      wall_cross_dist_left: 300.0  # поперечное расстояние от края до первого ребра по левому краю
+      wall_cross_dist_right: 300.0  # поперечное расстояние от края до первого ребра по правому краю
+      wall_long_dist_left: 250.0  # продольное расстояние от края плиты до ребра по левому краю
+      wall_long_dist_right: 250.0  # продольное расстояние от края плиты до ребра по правому краю
+      weld_offset_left: 500.0  # роспуск слева
+      weld_offset_right: 200.0  # роспуск справа
+    -  # второе ребро
+      wall_cross_dist_left: 600.0  # поперечное расстояние от предыдущего ребра по левому краю
+      wall_cross_dist_right: 600.0  # поперечное расстояние от предыдущего ребра по правому краю
+      wall_long_dist_left: 250.0
+      wall_long_dist_right: 250.0
+      weld_offset_left: 500.0
+      weld_offset_right: 200.0
+  search_offset_start: 60  # отступ поиска слева
+  search_offset_end: 60  # отступ поиска справа
+  weld_tech_offset_start: 3  # технологический отступ начала шва
+  weld_tech_offset_end: 2  # технологический отступ конца шва
+  weld_overlap: 8  # перекрытие швов
+  weld_job: 1  # номер сварочной программы
+  weld_velocity: 31  # скорость сварки
+  welding_sequence: null  # последовательность швов (возможно придётся делать под каждого робота)

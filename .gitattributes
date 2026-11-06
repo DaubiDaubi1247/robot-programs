@@ -1,0 +1,6 @@
+# KRL-программы загружаются на контроллер KUKA, переводы строк должны остаться CRLF
+*.src text eol=crlf
+*.dat text eol=crlf
+
+*.wvs binary
+*.7z  binary

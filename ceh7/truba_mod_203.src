@@ -1,0 +1,280 @@
+&ACCESS RVP
+&REL 36
+&PARAM EDITMASK = *
+&PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
+&PARAM DISKPATH = KRC:\R1\Program\truba
+DEF truba_mod_203( )
+;FOLD iVARS
+  DECL REAL tmp_displace
+;ENDFOLD
+;FOLD INI;%{PE}
+  ;FOLD BASISTECH INI
+    GLOBAL INTERRUPT DECL 3 WHEN $STOPMESS==TRUE DO IR_STOPM ( )
+    INTERRUPT ON 3 
+    BAS (#INITMOV,0 )
+  ;ENDFOLD (BASISTECH INI)
+  ;FOLD USER INI
+    ;Make your modifications here
+
+  ;ENDFOLD (USER INI)
+;ENDFOLD (INI)
+
+;FOLD INI;%{PE}
+  ;FOLD BASISTECH INI
+    GLOBAL INTERRUPT DECL 3 WHEN $STOPMESS==TRUE DO IR_STOPM ( )
+    INTERRUPT ON 3 
+    BAS (#INITMOV,0 )
+  ;ENDFOLD (BASISTECH INI)
+  ;FOLD USER INI
+    ;Make your modifications here
+
+  ;ENDFOLD (USER INI)
+;ENDFOLD (INI)
+;FOLD RECALC
+tmp_displace = tube_len - 201
+
+XP41 = DXP41
+;Change_Diam_R(XP41, tube_d+25,tube_a)
+Calc_tube_P(XP41, tube_d+10, dxp41.e3)
+XP41.E1 = DXP41.E1 + tmp_displace
+
+XP42 = DXP42
+;Change_Diam_R(XP42, tube_d+25,tube_a)
+Calc_tube_P(XP42, tube_d+10, dxp42.e3)
+XP42.E1 = DXP42.E1 + tmp_displace
+
+XP43 = DXP43
+XP43.E1 = DXP43.E1 + tmp_displace
+
+XP45 = DXP45
+XP45.E1 = DXP45.E1 + tmp_displace
+
+XP33 = DXP33
+;;Change_Diam_R(XP33, tube_d+25, tube_a)
+Calc_tube_P(XP33, tube_d, dxp33.e3)
+XP33.E1 = DXP33.E1 + tmp_displace
+
+XP34 = DXP34
+;Change_Diam_R(XP34, tube_d+5, tube_a)
+Calc_tube_P(XP34, tube_d, dxp34.e3)
+XP34.E1 = DXP34.E1 + tmp_displace
+
+XP35 = DXP35
+;Change_Diam_R(XP35, tube_d, tube_a)
+Calc_tube_P(XP35, tube_d, dxp35.e3)
+XP35.E1 = DXP35.E1 + tmp_displace
+
+XP36 = DXP36
+;Change_Diam_R(XP36, tube_d, tube_a+5)
+Calc_tube_P(XP36, tube_d, dxp36.e3)
+XP36.E1 = DXP36.E1 + tmp_displace
+
+XP37 = DXP37
+;Change_Diam_R(XP37, tube_d+25, tube_a+5)
+Calc_tube_P(XP37, tube_d, dxp37.e3)
+XP37.E1 = DXP37.E1 + tmp_displace
+
+XP13 = DXP13
+XP13.E1 = DXP13.E1 + tmp_displace
+
+VCD4 = DVCD4
+VCD4.Ref_W.X = VCD4.Ref_W.X - (tube_d - 153)*0.58
+VCD4.Ref_W.Y = VCD4.Ref_W.Y - (tube_d - 153)*0.81
+
+BASE_CORR = $NULLFRAME
+BASE_CORR.Z = tmp_displace
+;ENDFOLD
+ptp $axis_act
+;FOLD PTP P26 Vel=100 % PDAT18 Tool[1]:svarka Base[0] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=P26; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT18; Kuka.VelocityPtp=100; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=PTP
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPDAT18
+FDAT_ACT = FP26
+BAS(#PTP_PARAMS, 100.0)
+SET_CD_PARAMS (0)
+PTP XP26
+;ENDFOLD
+
+BASE_CORR_ON = TRUE
+
+;FOLD PTP P43 Vel=50 % PDAT22 Tool[1]:svarka Base[2]:FlangeBase(KP1MD2000642) ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=P43; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT22; Kuka.VelocityPtp=50; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=PTP
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPDAT22
+FDAT_ACT = FP43
+BAS(#PTP_PARAMS, 50.0)
+SET_CD_PARAMS (0)
+PTP XP43
+;ENDFOLD
+halt
+;FOLD TouchSense SEARCH LIN P41 Vel=2 m/s CPDAT14 VIA P42 CD4 SP4 Tool[1]:svarka Base[2]:FlangeBase(KP1MD2000642) ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.touchsense.searchlin; Kuka.IsGlobalPoint=False; Kuka.PointName=P41; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDAT14; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; MoveType=LIN
+;FOLD Parameters TouchSense ;%{h}
+;Params TouchSense.SearchViaPoint=P42;TouchSense.ReferenceMove=CD4;TouchSense.SearchParam=SP4;TouchSense.Sensor=1
+;ENDFOLD
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDAT14
+FDAT_ACT = FP41
+BAS(#CP_PARAMS, 2.0)
+SET_CD_PARAMS (0)
+LIN XP41
+TS_InitMovement($POS_ACT, XP42, ZSP4)
+TS_ManMoveToVia(XP42)
+TS_Search(XP42, ZSP4, VCD4)
+TS_SetCorrData(ZSP4, VCD4)
+;ENDFOLD
+;FOLD TouchSense Corr 1D CD4 ;%{PE}
+;FOLD Parameters Corr 1D ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.Correction1D;Correction1D=CD4
+;ENDFOLD
+TS_BC6DCalc(VCD4, TSg_CD0, TSg_CD0, TSg_CD0, TSg_CD0, TSg_CD0)
+base_corr.x = 0
+base_corr.y = 0
+;ENDFOLD
+;FOLD ARCON WDAT6 LIN P33 Vel=2 m/s CPDAT10 Tool[1]:svarka Base[2]:FlangeBase(KP1MD2000642) ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconlin; Kuka.IsGlobalPoint=False; Kuka.PointName=P33; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDAT10; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT6; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.22
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDAT10
+FDAT_ACT = FP33
+BAS(#CP_PARAMS, 2.0)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT6) DO ArcMainNG(#PreDefinition, WDAT6, WP33) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT6) DELAY = ArcGetDelay(#GasPreflow, WDAT6) DO ArcMainNG(#GasPreflow, WDAT6, WP33) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT6) DELAY = 0 DO ArcMainNG(#ArcOnMoveStd, WDAT6, WP33) PRIO = -1 
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT6, WP33)
+LIN XP33
+ArcMainNG(#ArcOnAfterMoveStd, WDAT6, WP33)
+;ENDFOLD
+;FOLD ARCSWI WDAT6 CIRC P34 P35 CPDAT11 Tool[1]:svarka Base[2]:FlangeBase(KP1MD2000642) ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcswicirc; Kuka.IsGlobalPoint=False; Kuka.PointName=P35; Kuka.HelpPointName=P34; Kuka.BlendingEnabled=True; Kuka.MoveDataName=CPDAT11; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT6; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.22
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDAT11
+LDAT_ACT.APO_DIST = wArcApoDistance
+FDAT_ACT = FP35
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO ArcMainNG(#ArcSwiMoveStd, WDAT6, WP35, WP34) PRIO = -1
+ArcMainNG(#ArcSwiBeforeMoveStd, WDAT6, WP35, WP34)
+CIRC XP34, XP35 C_Dis C_Dis
+ArcMainNG(#ArcSwiAfterMoveStd, WDAT6, WP35, WP34)
+;ENDFOLD
+;FOLD ARCOFF TRACK WDAT6 CIRC P36 P37 CPDAT12 Tool[1]:svarka Base[2]:FlangeBase(KP1MD2000642) ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcoffcirc; Kuka.IsGlobalPoint=False; Kuka.PointName=P37; Kuka.HelpPointName=P36; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDAT12; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT6; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDAT12
+FDAT_ACT = FP37
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT6) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT6, WP37, WP36) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT6) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT6, WP37, WP36) PRIO = -1 
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT6, WP37, WP36)
+CIRC XP36, XP37
+ArcMainNG(#ArcOffAfterMoveStd, WDAT6, WP37, WP36)
+;ENDFOLD
+;FOLD PTP P13 Vel=100 % PDAT5 Tool[1]:svarka Base[2]:FlangeBase(KP1MD2000642) ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=P13; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT5; Kuka.VelocityPtp=100; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=PTP
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPDAT5
+FDAT_ACT = FP13
+BAS(#PTP_PARAMS, 100.0)
+SET_CD_PARAMS (0)
+PTP XP13
+;ENDFOLD
+;FOLD TouchSense Corr Off ;%{PE}
+;FOLD Parameters Corr Off ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.CorrectionOFF
+;ENDFOLD
+TS_CorrOff()
+;ENDFOLD
+;FOLD PTP P26 Vel=100 % PDAT23 Tool[1]:svarka Base[0] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=P26; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT23; Kuka.VelocityPtp=100; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=PTP
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPDAT23
+FDAT_ACT = FP26
+BAS(#PTP_PARAMS, 100.0)
+SET_CD_PARAMS (0)
+PTP XP26
+;ENDFOLD
+ochistka_mod()
+halt
+;FOLD PTP P25 Vel=100 % PDAT12 Tool[1]:svarka Base[0] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=P25; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT12; Kuka.VelocityPtp=100; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=PTP
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPDAT12
+FDAT_ACT = FP25
+BAS(#PTP_PARAMS, 100.0)
+SET_CD_PARAMS (0)
+PTP XP25
+;ENDFOLD
+END
+
+;FOLD AUX FUNCT
+
+DEF Change_Diam(P:OUT, New_D:IN)
+DECL E6POS P
+DECL REAL New_D, v_len, Center_X, Center_Z
+Center_X = -204
+Center_Z = 203
+v_len = SQRT(((P.X - Center_X) * (P.X - Center_X)) + ((P.Z - Center_Z) * (P.Z - Center_Z)))
+
+P.X = Center_X + (P.X - Center_X) / v_len * ((New_D / 2) - 3)
+P.Z = Center_Z + (P.Z - Center_Z) / v_len * ((New_D / 2) - 3)
+
+END
+
+DEF Change_Diam_R(P:OUT, New_D:IN, Rot:IN)
+DECL E6POS P
+DECL REAL New_D, v_len, Center_X, Center_Z, Rot,vx,vz
+Center_X = -204
+Center_Z = 203
+
+v_len = SQRT(((P.X - Center_X) * (P.X - Center_X)) + ((P.Z - Center_Z) * (P.Z - Center_Z)))
+
+vx = ((P.X - Center_X) / v_len) * ((New_D / 2) - 3)
+vz = ((P.Z - Center_Z) / v_len) * ((New_D / 2) - 3)
+
+;P.X = Center_X + (P.X - Center_X) / v_len * ((New_D / 2) - 3)
+;P.Z = Center_Z + (P.Z - Center_Z) / v_len * ((New_D / 2) - 3)
+vx = vx * COS(Rot) - vz * SIN(Rot)
+vz = vx * SIN(Rot) + vz * COS(Rot)
+
+P.X = Center_X + vx
+P.Z = Center_Z + vz
+END
+
+DEF Calc_tube_P(P:OUT, D:IN, Rot:IN)
+DECL E6POS P
+DECL REAL D, R, Rot, Center_X, Center_Z, vx, vz
+DECL FRAME Fla
+Fla = {X 285.34,Y -0.28,Z 0.19,A -45.26,B 0.54,C 89.85}
+
+Center_X = -204
+Center_Z = 203
+R = D/2-15
+P.E3 = Rot - 0
+vz = R * COS(Rot-50) - R * SIN(Rot-50)
+vx = R * SIN(Rot-50) + R * COS(Rot-50)
+P.X = Center_X + vx
+P.Z = Center_Z - vz
+;P = Fla:P
+END
+
+;ENDFOLD

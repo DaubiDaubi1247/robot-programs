@@ -1,0 +1,989 @@
+&ACCESS RVP
+&REL 30
+&PARAM EDITMASK = *
+&PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
+&PARAM DISKPATH = KRC:\R1\Program\parametric\Poz_1\1TAWR_POZ1
+DEF POZ1_1TAWR( )
+;VARS2
+;FOLD VARS
+DECL REAL Setup_offset_tmp, orig_len, orig_height, len_diff, height_diff, rig_offset, Default_setup_offset
+DECL FRAME len_dir, h1_dir, h2_dir
+;ENDFOLD
+
+;FOLD INI;%{PE}
+  ;FOLD BASISTECH INI
+    GLOBAL INTERRUPT DECL 3 WHEN $STOPMESS==TRUE DO IR_STOPM ( )
+    INTERRUPT ON 3 
+    BAS (#INITMOV,0 )
+  ;ENDFOLD (BASISTECH INI)
+  ;FOLD USER INI
+    ;Make your modifications here
+  ;ENDFOLD (USER INI)
+;ENDFOLD (INI)
+
+;FOLD Recalc length
+
+WDAT1 = DWDAT1
+;WDAT1.Weld.Velocity = 39/6000
+WDAT1.Weld.Velocity = (25 + (3.0 * (10 - katet_p1)))/6000
+WDAT1.Weave.Length = 2 + (0.4 * (10 - katet_p1)) 
+WDAT3 = WDAT1
+WDAT5 = WDAT1
+WDAT7 = WDAT1
+Default_setup_offset = 161
+;min setup offset = 65
+;Setup_offset_tmp = Setup_offset_p1 - Default_setup_offset
+Setup_offset_tmp = 0
+
+orig_len = 2852
+len_diff =  detal_len_p1 - orig_len
+orig_height = 700
+rig_offset = 50-(50 * rig_pos1)
+height_diff = detal_height_p1 - (orig_height + rig_offset)
+
+len_dir = {X 0, Y 1, Z 0, A 0, B 0, C 0}
+h1_dir = {X -0.70709078, Y 0, Z -0.70712278, A 0, B 0, C 0}
+h2_dir = {X 0.70712278, Y 0, Z -0.70709078, A 0, B 0, C 0}
+
+;Move_Point(XP8, DXP8, len_dir, len_diff - Weld_offset2_p1 + Setup_offset_tmp)
+;replace P4 P6 P7 P8 P9 P10
+
+
+; === Move weld points along main direction by weld offset + setup offset ===
+
+Move_Point(XW2_1, DXW2_1, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW2_2, DXW2_2, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW2_3, DXW2_3, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW2_4, DXW2_4, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW2_5, DXW2_5, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW2_6, DXW2_6, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW2_7, DXW2_7, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW2_8, DXW2_8, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+
+Move_Point(XW4_1, DXW4_1, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW4_2, DXW4_2, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW4_3, DXW4_3, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW4_4, DXW4_4, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW4_5, DXW4_5, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW4_6, DXW4_6, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW4_7, DXW4_7, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW4_8, DXW4_8, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+
+Move_Point(XW6_1, DXW6_1, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW6_2, DXW6_2, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW6_3, DXW6_3, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW6_4, DXW6_4, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW6_5, DXW6_5, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW6_6, DXW6_6, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW6_7, DXW6_7, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW6_8, DXW6_8, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+
+Move_Point(XW8_1, DXW8_1, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW8_2, DXW8_2, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW8_3, DXW8_3, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW8_4, DXW8_4, len_dir, Weld_offset1_p1 - Setup_offset_tmp)
+Move_Point(XW8_5, DXW8_5, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW8_6, DXW8_6, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW8_7, DXW8_7, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+Move_Point(XW8_8, DXW8_8, len_dir, len_diff - Weld_offset2_p1 - Setup_offset_tmp)
+
+; === Move point by new height and rig offset ===
+
+Move_Point_noEx(XW2_1, XW2_1, h2_dir, rig_offset)
+Move_Point_noEx(XW2_2, XW2_2, h2_dir, rig_offset)
+Move_Point_noEx(XW2_3, XW2_3, h2_dir, rig_offset)
+Move_Point_noEx(XW2_4, XW2_4, h2_dir, rig_offset)
+Move_Point_noEx(XW2_5, XW2_5, h2_dir, rig_offset)
+Move_Point_noEx(XW2_6, XW2_6, h2_dir, rig_offset)
+Move_Point_noEx(XW2_7, XW2_7, h2_dir, rig_offset)
+Move_Point_noEx(XW2_8, XW2_8, h2_dir, rig_offset)
+
+Move_Point_noEx(XW4_1, XW4_1, h2_dir, height_diff)
+Move_Point_noEx(XW4_2, XW4_2, h2_dir, height_diff)
+Move_Point_noEx(XW4_3, XW4_3, h2_dir, height_diff)
+Move_Point_noEx(XW4_4, XW4_4, h2_dir, height_diff)
+Move_Point_noEx(XW4_5, XW4_5, h2_dir, height_diff)
+Move_Point_noEx(XW4_6, XW4_6, h2_dir, height_diff)
+Move_Point_noEx(XW4_7, XW4_7, h2_dir, height_diff)
+Move_Point_noEx(XW4_8, XW4_8, h2_dir, height_diff)
+
+Move_Point_noEx(XW6_1, XW6_1, h1_dir, rig_offset)
+Move_Point_noEx(XW6_2, XW6_2, h1_dir, rig_offset)
+Move_Point_noEx(XW6_3, XW6_3, h1_dir, rig_offset)
+Move_Point_noEx(XW6_4, XW6_4, h1_dir, rig_offset)
+Move_Point_noEx(XW6_5, XW6_5, h1_dir, rig_offset)
+Move_Point_noEx(XW6_6, XW6_6, h1_dir, rig_offset)
+Move_Point_noEx(XW6_7, XW6_7, h1_dir, rig_offset)
+Move_Point_noEx(XW6_8, XW6_8, h1_dir, rig_offset)
+
+Move_Point_noEx(XW8_1, XW8_1, h1_dir, height_diff)
+Move_Point_noEx(XW8_2, XW8_2, h1_dir, height_diff)
+Move_Point_noEx(XW8_3, XW8_3, h1_dir, height_diff)
+Move_Point_noEx(XW8_4, XW8_4, h1_dir, height_diff)
+Move_Point_noEx(XW8_5, XW8_5, h1_dir, height_diff)
+Move_Point_noEx(XW8_6, XW8_6, h1_dir, height_diff)
+Move_Point_noEx(XW8_7, XW8_7, h1_dir, height_diff)
+Move_Point_noEx(XW8_8, XW8_8, h1_dir, height_diff)
+
+
+; === Move search point along main direction by setup offset ====
+
+Move_Point(XS1_1, DXS1_1, len_dir, setup_offset_tmp)
+Move_Point(XS1_2, DXS1_2, len_dir, setup_offset_tmp)
+Move_Point(XS1_3, DXS1_3, len_dir, setup_offset_tmp)
+Move_Point(XS1_4, DXS1_4, len_dir, setup_offset_tmp)
+Move_Point(XS1_5, DXS1_5, len_dir, setup_offset_tmp)
+Move_Point(XS1_7, DXS1_7, len_dir, setup_offset_tmp)
+Move_Point(XS1_8, DXS1_8, len_dir, setup_offset_tmp)
+Move_Point(XS1_10, DXS1_10, len_dir, setup_offset_tmp)
+Move_Point(XS1_11, DXS1_11, len_dir, setup_offset_tmp)
+Move_Point(XS1_12, DXS1_12, len_dir, setup_offset_tmp)
+Move_Point(XS1_14, DXS1_14, len_dir, setup_offset_tmp)
+Move_Point(XS1_15, DXS1_15, len_dir, setup_offset_tmp)
+Move_Point(XS1_16, DXS1_16, len_dir, setup_offset_tmp)
+Move_Point(XS1_17, DXS1_17, len_dir, setup_offset_tmp)
+Move_Point(XS1_18, DXS1_18, len_dir, setup_offset_tmp)
+
+Move_Point(XS3_1, DXS3_1, len_dir, setup_offset_tmp)
+Move_Point(XS3_2, DXS3_2, len_dir, setup_offset_tmp)
+Move_Point(XS3_3, DXS3_3, len_dir, setup_offset_tmp)
+Move_Point(XS3_4, DXS3_4, len_dir, setup_offset_tmp)
+Move_Point(XS3_5, DXS3_5, len_dir, setup_offset_tmp)
+Move_Point(XS3_7, DXS3_7, len_dir, setup_offset_tmp)
+Move_Point(XS3_8, DXS3_8, len_dir, setup_offset_tmp)
+Move_Point(XS3_10, DXS3_10, len_dir, setup_offset_tmp)
+Move_Point(XS3_11, DXS3_11, len_dir, setup_offset_tmp)
+Move_Point(XS3_12, DXS3_12, len_dir, setup_offset_tmp)
+Move_Point(XS3_14, DXS3_14, len_dir, setup_offset_tmp)
+Move_Point(XS3_15, DXS3_15, len_dir, setup_offset_tmp)
+Move_Point(XS3_16, DXS3_16, len_dir, setup_offset_tmp)
+Move_Point(XS3_17, DXS3_17, len_dir, setup_offset_tmp)
+Move_Point(XS3_18, DXS3_18, len_dir, setup_offset_tmp)
+
+Move_Point(XS5_1, DXS5_1, len_dir, setup_offset_tmp)
+Move_Point(XS5_2, DXS5_2, len_dir, setup_offset_tmp)
+Move_Point(XS5_3, DXS5_3, len_dir, setup_offset_tmp)
+Move_Point(XS5_4, DXS5_4, len_dir, setup_offset_tmp)
+Move_Point(XS5_5, DXS5_5, len_dir, setup_offset_tmp)
+Move_Point(XS5_7, DXS5_7, len_dir, setup_offset_tmp)
+Move_Point(XS5_8, DXS5_8, len_dir, setup_offset_tmp)
+Move_Point(XS5_10, DXS5_10, len_dir, setup_offset_tmp)
+Move_Point(XS5_11, DXS5_11, len_dir, setup_offset_tmp)
+Move_Point(XS5_12, DXS5_12, len_dir, setup_offset_tmp)
+Move_Point(XS5_14, DXS5_14, len_dir, setup_offset_tmp)
+Move_Point(XS5_15, DXS5_15, len_dir, setup_offset_tmp)
+Move_Point(XS5_16, DXS5_16, len_dir, setup_offset_tmp)
+Move_Point(XS5_17, DXS5_17, len_dir, setup_offset_tmp)
+Move_Point(XS5_18, DXS5_18, len_dir, setup_offset_tmp)
+
+Move_Point(XS7_1, DXS7_1, len_dir, setup_offset_tmp)
+Move_Point(XS7_2, DXS7_2, len_dir, setup_offset_tmp)
+Move_Point(XS7_3, DXS7_3, len_dir, setup_offset_tmp)
+Move_Point(XS7_4, DXS7_4, len_dir, setup_offset_tmp)
+Move_Point(XS7_5, DXS7_5, len_dir, setup_offset_tmp)
+Move_Point(XS7_7, DXS7_7, len_dir, setup_offset_tmp)
+Move_Point(XS7_8, DXS7_8, len_dir, setup_offset_tmp)
+Move_Point(XS7_10, DXS7_10, len_dir, setup_offset_tmp)
+Move_Point(XS7_11, DXS7_11, len_dir, setup_offset_tmp)
+Move_Point(XS7_12, DXS7_12, len_dir, setup_offset_tmp)
+Move_Point(XS7_14, DXS7_14, len_dir, setup_offset_tmp)
+Move_Point(XS7_15, DXS7_15, len_dir, setup_offset_tmp)
+Move_Point(XS7_16, DXS7_16, len_dir, setup_offset_tmp)
+Move_Point(XS7_17, DXS7_17, len_dir, setup_offset_tmp)
+Move_Point(XS7_18, DXS7_18, len_dir, setup_offset_tmp)
+
+; === Move search by new heigh and rig setup
+
+Move_Point_noEx(XS1_1, XS1_1, h2_dir, rig_offset)
+Move_Point_noEx(XS1_2, XS1_2, h2_dir, rig_offset)
+Move_Point_noEx(XS1_3, XS1_3, h2_dir, rig_offset)
+Move_Point_noEx(XS1_4, XS1_4, h2_dir, rig_offset)
+Move_Point_noEx(XS1_5, XS1_5, h2_dir, rig_offset)
+Move_Point_noEx(XS1_7, XS1_7, h2_dir, rig_offset)
+Move_Point_noEx(XS1_8, XS1_8, h2_dir, rig_offset)
+Move_Point_noEx(XS1_10, XS1_10, h2_dir, rig_offset)
+Move_Point_noEx(XS1_11, XS1_11, h2_dir, rig_offset)
+Move_Point_noEx(XS1_12, XS1_12, h2_dir, rig_offset)
+Move_Point_noEx(XS1_14, XS1_14, h2_dir, rig_offset)
+Move_Point_noEx(XS1_15, XS1_15, h2_dir, rig_offset)
+Move_Point_noEx(XS1_16, XS1_16, h2_dir, rig_offset)
+Move_Point_noEx(XS1_17, XS1_17, h2_dir, rig_offset)
+Move_Point_noEx(XS1_18, XS1_18, h2_dir, rig_offset)
+
+Move_Point_noEx(XS3_1, XS3_1, h2_dir, height_diff)
+Move_Point_noEx(XS3_2, XS3_2, h2_dir, height_diff)
+Move_Point_noEx(XS3_3, XS3_3, h2_dir, height_diff)
+Move_Point_noEx(XS3_4, XS3_4, h2_dir, height_diff)
+Move_Point_noEx(XS3_5, XS3_5, h2_dir, height_diff)
+Move_Point_noEx(XS3_7, XS3_7, h2_dir, height_diff)
+Move_Point_noEx(XS3_8, XS3_8, h2_dir, height_diff)
+Move_Point_noEx(XS3_10, XS3_10, h2_dir, height_diff)
+Move_Point_noEx(XS3_11, XS3_11, h2_dir, height_diff)
+Move_Point_noEx(XS3_12, XS3_12, h2_dir, height_diff)
+Move_Point_noEx(XS3_14, XS3_14, h2_dir, height_diff)
+Move_Point_noEx(XS3_15, XS3_15, h2_dir, height_diff)
+Move_Point_noEx(XS3_16, XS3_16, h2_dir, height_diff)
+Move_Point_noEx(XS3_17, XS3_17, h2_dir, height_diff)
+Move_Point_noEx(XS3_18, XS3_18, h2_dir, height_diff)
+
+Move_Point_noEx(XS5_1, XS5_1, h1_dir, rig_offset)
+Move_Point_noEx(XS5_2, XS5_2, h1_dir, rig_offset)
+Move_Point_noEx(XS5_3, XS5_3, h1_dir, rig_offset)
+Move_Point_noEx(XS5_4, XS5_4, h1_dir, rig_offset)
+Move_Point_noEx(XS5_5, XS5_5, h1_dir, rig_offset)
+Move_Point_noEx(XS5_7, XS5_7, h1_dir, rig_offset)
+Move_Point_noEx(XS5_8, XS5_8, h1_dir, rig_offset)
+Move_Point_noEx(XS5_10, XS5_10, h1_dir, rig_offset)
+Move_Point_noEx(XS5_11, XS5_11, h1_dir, rig_offset)
+Move_Point_noEx(XS5_12, XS5_12, h1_dir, rig_offset)
+Move_Point_noEx(XS5_14, XS5_14, h1_dir, rig_offset)
+Move_Point_noEx(XS5_15, XS5_15, h1_dir, rig_offset)
+Move_Point_noEx(XS5_16, XS5_16, h1_dir, rig_offset)
+Move_Point_noEx(XS5_17, XS5_17, h1_dir, rig_offset)
+Move_Point_noEx(XS5_18, XS5_18, h1_dir, rig_offset)
+
+Move_Point_noEx(XS7_1, XS7_1, h1_dir, height_diff)
+Move_Point_noEx(XS7_2, XS7_2, h1_dir, height_diff)
+Move_Point_noEx(XS7_3, XS7_3, h1_dir, height_diff)
+Move_Point_noEx(XS7_4, XS7_4, h1_dir, height_diff)
+Move_Point_noEx(XS7_5, XS7_5, h1_dir, height_diff)
+Move_Point_noEx(XS7_7, XS7_7, h1_dir, height_diff)
+Move_Point_noEx(XS7_8, XS7_8, h1_dir, height_diff)
+Move_Point_noEx(XS7_10, XS7_10, h1_dir, height_diff)
+Move_Point_noEx(XS7_11, XS7_11, h1_dir, height_diff)
+Move_Point_noEx(XS7_12, XS7_12, h1_dir, height_diff)
+Move_Point_noEx(XS7_14, XS7_14, h1_dir, height_diff)
+Move_Point_noEx(XS7_15, XS7_15, h1_dir, height_diff)
+Move_Point_noEx(XS7_16, XS7_16, h1_dir, height_diff)
+Move_Point_noEx(XS7_17, XS7_17, h1_dir, height_diff)
+Move_Point_noEx(XS7_18, XS7_18, h1_dir, height_diff)
+
+VCD1 = DVCD1
+VCD2 = DVCD2
+VCD3 = DVCD3
+VCD4 = DVCD4
+VCD5 = DVCD5
+VCD6 = DVCD6
+VCD7 = DVCD7
+VCD8 = DVCD8
+VCD9 = DVCD9
+VCD10 = DVCD10
+VCD11 = DVCD11
+VCD12 = DVCD12
+
+Move_Frame(VCD1.Ref_W, VCD1.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD2.Ref_W, VCD2.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD3.Ref_W, VCD3.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD4.Ref_W, VCD4.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD5.Ref_W, VCD5.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD6.Ref_W, VCD6.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD7.Ref_W, VCD7.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD8.Ref_W, VCD8.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD9.Ref_W, VCD9.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD10.Ref_W, VCD10.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD11.Ref_W, VCD11.Ref_W, len_dir, setup_offset_tmp)
+Move_Frame(VCD12.Ref_W, VCD12.Ref_W, len_dir, setup_offset_tmp)
+
+Move_Frame(VCD1.Ref_W, VCD1.Ref_W, h2_dir, rig_offset)
+Move_Frame(VCD2.Ref_W, VCD2.Ref_W, h2_dir, rig_offset)
+Move_Frame(VCD3.Ref_W, VCD3.Ref_W, h2_dir, rig_offset)
+Move_Frame(VCD4.Ref_W, VCD4.Ref_W, h2_dir, height_diff)
+Move_Frame(VCD5.Ref_W, VCD5.Ref_W, h2_dir, height_diff)
+Move_Frame(VCD6.Ref_W, VCD6.Ref_W, h2_dir, height_diff)
+Move_Frame(VCD7.Ref_W, VCD7.Ref_W, h1_dir, rig_offset)
+Move_Frame(VCD8.Ref_W, VCD8.Ref_W, h1_dir, rig_offset)
+Move_Frame(VCD9.Ref_W, VCD9.Ref_W, h1_dir, rig_offset)
+Move_Frame(VCD10.Ref_W, VCD10.Ref_W, h1_dir, height_diff)
+Move_Frame(VCD11.Ref_W, VCD11.Ref_W, h1_dir, height_diff)
+Move_Frame(VCD12.Ref_W, VCD12.Ref_W, h1_dir, height_diff)
+
+; ===== corr first search point
+Move_Point_noEx(XS1_4, XS1_4, h1_dir, -width_offset)
+Move_Point_noEx(XS1_5, XS1_5, h1_dir, -width_offset)
+Move_Point_noEx(XS3_4, XS3_4, h1_dir, -width_offset)
+Move_Point_noEx(XS3_5, XS3_5, h1_dir, -width_offset)
+Move_Point_noEx(XS5_4, XS5_4, h2_dir, -width_offset)
+Move_Point_noEx(XS5_5, XS5_5, h2_dir, -width_offset)
+Move_Point_noEx(XS7_4, XS7_4, h2_dir, -width_offset)
+Move_Point_noEx(XS7_5, XS7_5, h2_dir, -width_offset)
+
+Move_Frame(VCD1.Ref_W, VCD1.Ref_W, h1_dir, -width_offset)
+Move_Frame(VCD4.Ref_W, VCD4.Ref_W, h1_dir, -width_offset)
+Move_Frame(VCD7.Ref_W, VCD7.Ref_W, h2_dir, -width_offset)
+Move_Frame(VCD10.Ref_W, VCD10.Ref_W, h2_dir, -width_offset)
+
+;ENDFOLD
+
+
+ptp $axis_act
+
+;FOLD PTP 1 Vel= 100.0 % PDAT1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:1, 3:C_DIS, 5:100.0, 7:PDAT1
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT1
+FDAT_ACT=F1
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X1 C_DIS
+;ENDFOLD
+tcptrack_mod()
+ochistka_mod()
+
+;FOLD PTP 2 Vel= 100.0 % PDAT2 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:2, 3:C_DIS, 5:100.0, 7:PDAT2
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT2
+FDAT_ACT=F2
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X2 C_DIS
+;ENDFOLD
+
+;FOLD PTP 3 Vel= 25.0 % PDAT3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:3, 3:C_DIS, 5:25.0, 7:PDAT3
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT3
+FDAT_ACT=F3
+BAS(#PTP_PARAMS,25.0)
+SET_CD_PARAMS (0)
+PTP X3 C_DIS
+;ENDFOLD
+
+;Path S1
+
+;FOLD PTP S1_1 Vel= 50.0 % PDATS1_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:S1_1, 3:C_DIS, 5:50.0, 7:PDATS1_1
+$BWDSTART = FALSE
+PDAT_ACT=PPDATS1_1
+FDAT_ACT=FS1_1
+BAS(#PTP_PARAMS,50.0)
+SET_CD_PARAMS (0)
+PTP XS1_1 C_DIS
+;ENDFOLD
+
+;FOLD LIN S1_2 Vel= 0.4 m/s CPDATS1_2 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_2, 3:, 5:0.4, 7:CPDATS1_2
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_2
+FDAT_ACT=FS1_2
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XS1_2 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S1_3 Vel= 0.4 m/s CPDATS1_3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_3, 3:, 5:0.4, 7:CPDATS1_3
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_3
+FDAT_ACT=FS1_3
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XS1_3 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S1_4 Vel= 0.06 m/s CPDATS1_4 TouchSense SEARCH VIA S1_5 CD1 SP1 Tool[1] Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.touchsense.searchlin; Kuka.PointName=S1_4; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATS1_4; Kuka.VelocityPath=0.06; Kuka.MovementParameterFieldEnabled=True; MoveType=LIN
+;FOLD Parameters TouchSense ;%{h}
+;Params TouchSense.SearchViaPoint=S1_5;TouchSense.ReferenceMove=CD1;TouchSense.SeachParam=SP1
+;ENDFOLD
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_4
+FDAT_ACT=FS1_4
+BAS(#CP_PARAMS,0.06)
+SET_CD_PARAMS (0)
+LIN XS1_4 C_DIS C_DIS
+TS_InitMovement($POS_ACT, XS1_5, ZSP1)
+TS_ManMoveToVia(XS1_5)
+TS_Search(XS1_5, ZSP1, VCD1)
+TS_SetCorrData(ZSP1, VCD1)
+;ENDFOLD
+
+;FOLD TouchSense Corr 1 CD1;%{E}
+;FOLD Parameters Corr 1D ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.Correction1D;Correction1D=CD1
+;ENDFOLD
+TS_BC6DCalc(VCD1, TSg_CD0, TSg_CD0, TSg_CD0, TSg_CD0, TSg_CD0)
+;ENDFOLD
+
+;FOLD LIN S1_7 Vel= 0.06 m/s CPDATS1_7 TouchSense SEARCH VIA S1_8 CD2 SP2 Tool[1] Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.touchsense.searchlin; Kuka.PointName=S1_7; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATS1_7; Kuka.VelocityPath=0.06; Kuka.MovementParameterFieldEnabled=True; MoveType=LIN
+;FOLD Parameters TouchSense ;%{h}
+;Params TouchSense.SearchViaPoint=S1_8;TouchSense.ReferenceMove=CD2;TouchSense.SeachParam=SP2
+;ENDFOLD
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_7
+FDAT_ACT=FS1_7
+BAS(#CP_PARAMS,0.06)
+SET_CD_PARAMS (0)
+LIN XS1_7 C_DIS C_DIS
+TS_InitMovement($POS_ACT, XS1_8, ZSP2)
+TS_ManMoveToVia(XS1_8)
+TS_Search(XS1_8, ZSP2, VCD2)
+TS_SetCorrData(ZSP2, VCD2)
+;ENDFOLD
+
+;FOLD TouchSense Corr 2 CD1 CD2;%{E}
+;FOLD Parameters Corr 2D ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.Correction2D;Correction1D=CD1;Correction2D=CD2
+;ENDFOLD
+TS_BC6DCalc(VCD1, TSg_CD0, TSg_CD0, VCD2, TSg_CD0, TSg_CD0)
+;ENDFOLD
+
+;FOLD LIN S1_10 Vel= 0.1 m/s CPDATS1_10 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_10, 3:, 5:0.1, 7:CPDATS1_10
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_10
+FDAT_ACT=FS1_10
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS1_10 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S1_11 Vel= 0.06 m/s CPDATS1_11 TouchSense SEARCH VIA S1_12 CD3 SP3 Tool[1] Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.touchsense.searchlin; Kuka.PointName=S1_11; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATS1_11; Kuka.VelocityPath=0.06; Kuka.MovementParameterFieldEnabled=True; MoveType=LIN
+;FOLD Parameters TouchSense ;%{h}
+;Params TouchSense.SearchViaPoint=S1_12;TouchSense.ReferenceMove=CD3;TouchSense.SeachParam=SP3
+;ENDFOLD
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_11
+FDAT_ACT=FS1_11
+BAS(#CP_PARAMS,0.06)
+SET_CD_PARAMS (0)
+LIN XS1_11 C_DIS C_DIS
+TS_InitMovement($POS_ACT, XS1_12, ZSP3)
+TS_ManMoveToVia(XS1_12)
+TS_Search(XS1_12, ZSP3, VCD3)
+TS_SetCorrData(ZSP3, VCD3)
+;ENDFOLD
+
+;FOLD TouchSense Corr 3 CD1 CD2 CD3;%{E}
+;FOLD Parameters Corr 3D ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD1;Correction2D=CD2;Correction3D=CD3
+;ENDFOLD
+TS_BC6DCalc(VCD1, TSg_CD0, TSg_CD0, VCD2, TSg_CD0, VCD3)
+;ENDFOLD
+
+;FOLD LIN S1_14 Vel= 0.1 m/s CPDATS1_14 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_14, 3:, 5:0.1, 7:CPDATS1_14
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_14
+FDAT_ACT=FS1_14
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS1_14 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S1_15 Vel= 0.1 m/s CPDATS1_15 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_15, 3:, 5:0.1, 7:CPDATS1_15
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_15
+FDAT_ACT=FS1_15
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS1_15 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S1_16 Vel= 0.4 m/s CPDATS1_16 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_16, 3:, 5:0.4, 7:CPDATS1_16
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_16
+FDAT_ACT=FS1_16
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XS1_16 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S1_17 Vel= 0.1 m/s CPDATS1_17 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_17, 3:, 5:0.1, 7:CPDATS1_17
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_17
+FDAT_ACT=FS1_17
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS1_17 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S1_18 Vel= 0.1 m/s CPDATS1_18 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_18, 3:, 5:0.1, 7:CPDATS1_18
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_18
+FDAT_ACT=FS1_18
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS1_18 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD TouchSense Corr Off ;%{E}
+;FOLD Parameters Corr Off ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.CorrectionOFF
+;ENDFOLD
+TS_CorrOff()
+;ENDFOLD
+
+;Path W2
+
+;FOLD TouchSense Corr 3 CD1 CD2 CD3;%{E}
+;FOLD Parameters Corr 3D ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD1;Correction2D=CD2;Correction3D=CD3
+;ENDFOLD
+TS_BC6DCalc(VCD1, TSg_CD0, TSg_CD0, VCD2, TSg_CD0, VCD3)
+;ENDFOLD
+
+;FOLD PTP W2_1 Vel= 50.0 % PDATW2_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:W2_1, 3:C_DIS, 5:50.0, 7:PDATW2_1
+$BWDSTART = FALSE
+PDAT_ACT=PPDATW2_1
+FDAT_ACT=FW2_1
+BAS(#PTP_PARAMS,50.0)
+SET_CD_PARAMS (0)
+PTP XW2_1 C_DIS
+;ENDFOLD
+
+;FOLD LIN W2_2 Vel= 0.4 m/s CPDATW2_2 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W2_2, 3:, 5:0.4, 7:CPDATW2_2
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW2_2
+FDAT_ACT=FW2_2
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XW2_2 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN W2_3 Vel= 0.4 m/s CPDATW2_3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W2_3, 3:, 5:0.4, 7:CPDATW2_3
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW2_3
+FDAT_ACT=FW2_3
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XW2_3 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD ARCON WDAT1 LIN W2_4 Vel= 0.1 m/s CPDATW2_4 Tool[1] Base[10];%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconlin; Kuka.PointName=W2_4; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_4; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_4
+FDAT_ACT = FW2_4
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT1) DO ArcMainNG(#PreDefinition, WDAT1, WW2_4) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = ArcGetDelay(#GasPreflow, WDAT1) DO ArcMainNG(#GasPreflow, WDAT1, WW2_4) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOnMoveStd, WDAT1, WW2_4) PRIO = -1
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT1, WW2_4)
+LIN XW2_4
+ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WW2_4)
+;ENDFOLD
+
+;FOLD ARCOFF WDAT2 LIN W2_5 CPDATW2_5 Tool[1] Base[10];%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT2
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_5
+FDAT_ACT = FW2_5
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT2) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT2) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT2) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT2) PRIO = -1
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT2)
+LIN XW2_5
+ArcMainNG(#ArcOffAfterMoveStd, WDAT2)
+;ENDFOLD
+
+;FOLD LIN W2_6 Vel= 0.4 m/s CPDATW2_6 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W2_6, 3:, 5:0.4, 7:CPDATW2_6
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW2_6
+FDAT_ACT=FW2_6
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XW2_6 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN W2_7 Vel= 0.1 m/s CPDATW2_7 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W2_7, 3:, 5:0.1, 7:CPDATW2_7
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW2_7
+FDAT_ACT=FW2_7
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XW2_7 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN W2_8 Vel= 0.1 m/s CPDATW2_8 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W2_8, 3:, 5:0.1, 7:CPDATW2_8
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW2_8
+FDAT_ACT=FW2_8
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XW2_8 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD TouchSense Corr Off ;%{E}
+;FOLD Parameters Corr Off ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.CorrectionOFF
+;ENDFOLD
+TS_CorrOff()
+;ENDFOLD
+
+;FOLD PTP 4 Vel= 25.0 % PDAT4 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:4, 3:C_DIS, 5:25.0, 7:PDAT4
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT4
+FDAT_ACT=F4
+BAS(#PTP_PARAMS,25.0)
+SET_CD_PARAMS (0)
+PTP X4 C_DIS
+;ENDFOLD
+
+;FOLD PTP 5 Vel= 100.0 % PDAT5 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:5, 3:C_DIS, 5:100.0, 7:PDAT5
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT5
+FDAT_ACT=F5
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X5 C_DIS
+;ENDFOLD
+ochistka_mod()
+
+;FOLD PTP 6 Vel= 100.0 % PDAT6 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:6, 3:C_DIS, 5:100.0, 7:PDAT6
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT6
+FDAT_ACT=F6
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X6 C_DIS
+;ENDFOLD
+
+;FOLD PTP 11 Vel= 25.0 % PDAT11 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:11, 3:C_DIS, 5:25.0, 7:PDAT11
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT11
+FDAT_ACT=F11
+BAS(#PTP_PARAMS,25.0)
+SET_CD_PARAMS (0)
+PTP X11 C_DIS
+;ENDFOLD
+
+;Path S5
+
+;FOLD PTP S5_1 Vel= 50.0 % PDATS5_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:S5_1, 3:C_DIS, 5:50.0, 7:PDATS5_1
+$BWDSTART = FALSE
+PDAT_ACT=PPDATS5_1
+FDAT_ACT=FS5_1
+BAS(#PTP_PARAMS,50.0)
+SET_CD_PARAMS (0)
+PTP XS5_1 C_DIS
+;ENDFOLD
+
+;FOLD LIN S5_2 Vel= 0.4 m/s CPDATS5_2 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S5_2, 3:, 5:0.4, 7:CPDATS5_2
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_2
+FDAT_ACT=FS5_2
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XS5_2 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S5_3 Vel= 0.4 m/s CPDATS5_3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S5_3, 3:, 5:0.4, 7:CPDATS5_3
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_3
+FDAT_ACT=FS5_3
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XS5_3 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S5_4 Vel= 0.06 m/s CPDATS5_4 TouchSense SEARCH VIA S5_5 CD7 SP7 Tool[1] Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.touchsense.searchlin; Kuka.PointName=S5_4; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATS5_4; Kuka.VelocityPath=0.06; Kuka.MovementParameterFieldEnabled=True; MoveType=LIN
+;FOLD Parameters TouchSense ;%{h}
+;Params TouchSense.SearchViaPoint=S5_5;TouchSense.ReferenceMove=CD7;TouchSense.SeachParam=SP7
+;ENDFOLD
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_4
+FDAT_ACT=FS5_4
+BAS(#CP_PARAMS,0.06)
+SET_CD_PARAMS (0)
+LIN XS5_4 C_DIS C_DIS
+TS_InitMovement($POS_ACT, XS5_5, ZSP7)
+TS_ManMoveToVia(XS5_5)
+TS_Search(XS5_5, ZSP7, VCD7)
+TS_SetCorrData(ZSP7, VCD7)
+;ENDFOLD
+
+;FOLD TouchSense Corr 1 CD7;%{E}
+;FOLD Parameters Corr 1D ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.Correction1D;Correction1D=CD7
+;ENDFOLD
+TS_BC6DCalc(VCD7, TSg_CD0, TSg_CD0, TSg_CD0, TSg_CD0, TSg_CD0)
+;ENDFOLD
+
+;FOLD LIN S5_7 Vel= 0.06 m/s CPDATS5_7 TouchSense SEARCH VIA S5_8 CD8 SP8 Tool[1] Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.touchsense.searchlin; Kuka.PointName=S5_7; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATS5_7; Kuka.VelocityPath=0.06; Kuka.MovementParameterFieldEnabled=True; MoveType=LIN
+;FOLD Parameters TouchSense ;%{h}
+;Params TouchSense.SearchViaPoint=S5_8;TouchSense.ReferenceMove=CD8;TouchSense.SeachParam=SP8
+;ENDFOLD
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_7
+FDAT_ACT=FS5_7
+BAS(#CP_PARAMS,0.06)
+SET_CD_PARAMS (0)
+LIN XS5_7 C_DIS C_DIS
+TS_InitMovement($POS_ACT, XS5_8, ZSP8)
+TS_ManMoveToVia(XS5_8)
+TS_Search(XS5_8, ZSP8, VCD8)
+TS_SetCorrData(ZSP8, VCD8)
+;ENDFOLD
+
+;FOLD TouchSense Corr 2 CD7 CD8;%{E}
+;FOLD Parameters Corr 2D ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.Correction2D;Correction1D=CD7;Correction2D=CD8
+;ENDFOLD
+TS_BC6DCalc(VCD7, TSg_CD0, TSg_CD0, VCD8, TSg_CD0, TSg_CD0)
+;ENDFOLD
+
+;FOLD LIN S5_10 Vel= 0.1 m/s CPDATS5_10 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S5_10, 3:, 5:0.1, 7:CPDATS5_10
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_10
+FDAT_ACT=FS5_10
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS5_10 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S5_11 Vel= 0.06 m/s CPDATS5_11 TouchSense SEARCH VIA S5_12 CD9 SP9 Tool[1] Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.touchsense.searchlin; Kuka.PointName=S5_11; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATS5_11; Kuka.VelocityPath=0.06; Kuka.MovementParameterFieldEnabled=True; MoveType=LIN
+;FOLD Parameters TouchSense ;%{h}
+;Params TouchSense.SearchViaPoint=S5_12;TouchSense.ReferenceMove=CD9;TouchSense.SeachParam=SP9
+;ENDFOLD
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_11
+FDAT_ACT=FS5_11
+BAS(#CP_PARAMS,0.06)
+SET_CD_PARAMS (0)
+LIN XS5_11 C_DIS C_DIS
+TS_InitMovement($POS_ACT, XS5_12, ZSP9)
+TS_ManMoveToVia(XS5_12)
+TS_Search(XS5_12, ZSP9, VCD9)
+TS_SetCorrData(ZSP9, VCD9)
+;ENDFOLD
+
+;FOLD TouchSense Corr 3 CD7 CD8 CD9;%{E}
+;FOLD Parameters Corr 3D ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD7;Correction2D=CD8;Correction3D=CD9
+;ENDFOLD
+TS_BC6DCalc(VCD7, TSg_CD0, TSg_CD0, VCD8, TSg_CD0, VCD9)
+;ENDFOLD
+
+;FOLD LIN S5_14 Vel= 0.1 m/s CPDATS5_14 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S5_14, 3:, 5:0.1, 7:CPDATS5_14
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_14
+FDAT_ACT=FS5_14
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS5_14 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S5_15 Vel= 0.1 m/s CPDATS5_15 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S5_15, 3:, 5:0.1, 7:CPDATS5_15
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_15
+FDAT_ACT=FS5_15
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS5_15 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S5_16 Vel= 0.4 m/s CPDATS5_16 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S5_16, 3:, 5:0.4, 7:CPDATS5_16
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_16
+FDAT_ACT=FS5_16
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XS5_16 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S5_17 Vel= 0.1 m/s CPDATS5_17 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S5_17, 3:, 5:0.1, 7:CPDATS5_17
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_17
+FDAT_ACT=FS5_17
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS5_17 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S5_18 Vel= 0.1 m/s CPDATS5_18 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S5_18, 3:, 5:0.1, 7:CPDATS5_18
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS5_18
+FDAT_ACT=FS5_18
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XS5_18 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD TouchSense Corr Off ;%{E}
+;FOLD Parameters Corr Off ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.CorrectionOFF
+;ENDFOLD
+TS_CorrOff()
+;ENDFOLD
+
+;Path W6
+
+;FOLD TouchSense Corr 3 CD7 CD8 CD9;%{E}
+;FOLD Parameters Corr 3D ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD7;Correction2D=CD8;Correction3D=CD9
+;ENDFOLD
+TS_BC6DCalc(VCD7, TSg_CD0, TSg_CD0, VCD8, TSg_CD0, VCD9)
+;ENDFOLD
+
+;FOLD PTP W6_1 Vel= 50.0 % PDATW6_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:W6_1, 3:C_DIS, 5:50.0, 7:PDATW6_1
+$BWDSTART = FALSE
+PDAT_ACT=PPDATW6_1
+FDAT_ACT=FW6_1
+BAS(#PTP_PARAMS,50.0)
+SET_CD_PARAMS (0)
+PTP XW6_1 C_DIS
+;ENDFOLD
+
+;FOLD LIN W6_2 Vel= 0.4 m/s CPDATW6_2 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W6_2, 3:, 5:0.4, 7:CPDATW6_2
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW6_2
+FDAT_ACT=FW6_2
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XW6_2 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN W6_3 Vel= 0.4 m/s CPDATW6_3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W6_3, 3:, 5:0.4, 7:CPDATW6_3
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW6_3
+FDAT_ACT=FW6_3
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XW6_3 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD ARCON WDAT5 LIN W6_4 Vel= 0.1 m/s CPDATW6_4 Tool[1] Base[10];%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconlin; Kuka.PointName=W6_4; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW6_4; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT5
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW6_4
+FDAT_ACT = FW6_4
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT5) DO ArcMainNG(#PreDefinition, WDAT5, WW6_4) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT5) DELAY = ArcGetDelay(#GasPreflow, WDAT5) DO ArcMainNG(#GasPreflow, WDAT5, WW6_4) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT5) DELAY = 0 DO ArcMainNG(#ArcOnMoveStd, WDAT5, WW6_4) PRIO = -1
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT5, WW6_4)
+LIN XW6_4
+ArcMainNG(#ArcOnAfterMoveStd, WDAT5, WW6_4)
+;ENDFOLD
+
+;FOLD ARCOFF WDAT6 LIN W6_5 CPDATW6_5 Tool[1] Base[10];%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W6_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW6_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT6
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW6_5
+FDAT_ACT = FW6_5
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT6) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT6) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT6) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT6) PRIO = -1
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT6)
+LIN XW6_5
+ArcMainNG(#ArcOffAfterMoveStd, WDAT6)
+;ENDFOLD
+
+;FOLD LIN W6_6 Vel= 0.4 m/s CPDATW6_6 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W6_6, 3:, 5:0.4, 7:CPDATW6_6
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW6_6
+FDAT_ACT=FW6_6
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XW6_6 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN W6_7 Vel= 0.1 m/s CPDATW6_7 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W6_7, 3:, 5:0.1, 7:CPDATW6_7
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW6_7
+FDAT_ACT=FW6_7
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XW6_7 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN W6_8 Vel= 0.1 m/s CPDATW6_8 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W6_8, 3:, 5:0.1, 7:CPDATW6_8
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW6_8
+FDAT_ACT=FW6_8
+BAS(#CP_PARAMS,0.1)
+SET_CD_PARAMS (0)
+LIN XW6_8 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD TouchSense Corr Off ;%{E}
+;FOLD Parameters Corr Off ;%{h}
+;Params IlfProvider=KukaRoboter.TouchSense.CorrectionOFF
+;ENDFOLD
+TS_CorrOff()
+;ENDFOLD
+
+;FOLD PTP 12 Vel= 100.0 % PDAT12 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:12, 3:C_DIS, 5:100.0, 7:PDAT12
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT12
+FDAT_ACT=F12
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X12 C_DIS
+;ENDFOLD
+
+;FOLD PTP 13 Vel= 25.0 % PDAT13 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:13, 3:C_DIS, 5:25.0, 7:PDAT13
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT13
+FDAT_ACT=F13
+BAS(#PTP_PARAMS,25.0)
+SET_CD_PARAMS (0)
+PTP X13 C_DIS
+;ENDFOLD
+ochistka_mod()
+
+;FOLD PTP 14 Vel= 100.0 % PDAT14 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:14, 3:C_DIS, 5:100.0, 7:PDAT14
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT14
+FDAT_ACT=F14
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X14 C_DIS
+;ENDFOLD
+
+END
+;FOLD AUX FUNCT
+
+DEF Move_Point(P:OUT, BP:IN, DirV:IN, Dist:IN)
+DECL E6POS P, BP
+DECL FRAME DirV
+DECL REAL Dist
+P.X = BP.X + DirV.X * Dist
+P.Y = BP.Y + DirV.Y * Dist
+P.Z = BP.Z + DirV.Z * Dist
+P.E1 = BP.E1 - Dist
+if p.e1 > 150 then
+p.e1 = 150
+endif
+END
+
+DEF Move_Point_noEx(P:OUT, BP:IN, DirV:IN, Dist:IN)
+DECL E6POS P, BP
+DECL FRAME DirV
+DECL REAL Dist
+P.X = BP.X + DirV.X * Dist
+P.Y = BP.Y + DirV.Y * Dist
+P.Z = BP.Z + DirV.Z * Dist
+END
+
+DEF Move_Frame(P:OUT, BP:IN, DirV:IN, Dist:IN)
+DECL FRAME P, BP, DirV
+DECL REAL Dist
+P.X = BP.X + DirV.X * Dist
+P.Y = BP.Y + DirV.Y * Dist
+P.Z = BP.Z + DirV.Z * Dist
+END
+
+;ENDFOLD
