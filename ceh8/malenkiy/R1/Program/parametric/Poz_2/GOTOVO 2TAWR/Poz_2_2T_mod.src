@@ -24,20 +24,20 @@ DECL REAL len_sign, len_diff, rig_offset, height_diff, start_lo, end_lo, start_h
 ;FOLD Recalc length
 
 WDAT1 = DWDAT1
-WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_p1)
-WDAT1.Weave.Length = Tawr_Weave_Len(katet_p1)
+WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_p2)
+WDAT1.Weave.Length = Tawr_Weave_Len(katet_p2)
 WDAT3 = WDAT1
 WDAT5 = WDAT1
 WDAT7 = WDAT1
 
 ; Positioner 2: the part length grows towards -Y
 len_sign = -1
-len_diff = detal_len_p1 - TAWR_ORIG_LEN
-rig_offset = TAWR_RIG_STEP - (TAWR_RIG_STEP * rig_pos1)
-height_diff = detal_height_p1 - (TAWR_ORIG_HEIGHT + rig_offset)
+len_diff = detal_len_p2 - TAWR_ORIG_LEN
+rig_offset = TAWR_RIG_STEP - (TAWR_RIG_STEP * rig_pos2)
+height_diff = detal_height_p2 - (TAWR_ORIG_HEIGHT + rig_offset)
 
-start_lo = len_sign * Weld_offset1_p1
-end_lo = len_sign * (len_diff - Weld_offset2_p1)
+start_lo = len_sign * Weld_offset1_p2
+end_lo = len_sign * (len_diff - Weld_offset2_p2)
 ; same weld offsets on both flanges
 start_hi = start_lo
 end_hi = end_lo
@@ -171,18 +171,18 @@ VCD12 = DVCD12
 Move_Frame(VCD12.Ref_W, VCD12.Ref_W, TAWR_H1_DIR, height_diff)
 
 ; === Width correction of the first search point ===
-Move_Point_noEx(XS1_4, XS1_4, TAWR_H1_DIR, -width_offset)
-Move_Point_noEx(XS1_5, XS1_5, TAWR_H1_DIR, -width_offset)
-Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H1_DIR, -width_offset)
-Move_Point_noEx(XS3_4, XS3_4, TAWR_H1_DIR, -width_offset)
-Move_Point_noEx(XS3_5, XS3_5, TAWR_H1_DIR, -width_offset)
-Move_Frame(VCD4.Ref_W, VCD4.Ref_W, TAWR_H1_DIR, -width_offset)
-Move_Point_noEx(XS5_4, XS5_4, TAWR_H2_DIR, -width_offset)
-Move_Point_noEx(XS5_5, XS5_5, TAWR_H2_DIR, -width_offset)
-Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H2_DIR, -width_offset)
-Move_Point_noEx(XS7_4, XS7_4, TAWR_H2_DIR, -width_offset)
-Move_Point_noEx(XS7_5, XS7_5, TAWR_H2_DIR, -width_offset)
-Move_Frame(VCD10.Ref_W, VCD10.Ref_W, TAWR_H2_DIR, -width_offset)
+Move_Point_noEx(XS1_4, XS1_4, TAWR_H1_DIR, -width_offset_p2)
+Move_Point_noEx(XS1_5, XS1_5, TAWR_H1_DIR, -width_offset_p2)
+Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H1_DIR, -width_offset_p2)
+Move_Point_noEx(XS3_4, XS3_4, TAWR_H1_DIR, -width_offset_p2)
+Move_Point_noEx(XS3_5, XS3_5, TAWR_H1_DIR, -width_offset_p2)
+Move_Frame(VCD4.Ref_W, VCD4.Ref_W, TAWR_H1_DIR, -width_offset_p2)
+Move_Point_noEx(XS5_4, XS5_4, TAWR_H2_DIR, -width_offset_p2)
+Move_Point_noEx(XS5_5, XS5_5, TAWR_H2_DIR, -width_offset_p2)
+Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H2_DIR, -width_offset_p2)
+Move_Point_noEx(XS7_4, XS7_4, TAWR_H2_DIR, -width_offset_p2)
+Move_Point_noEx(XS7_5, XS7_5, TAWR_H2_DIR, -width_offset_p2)
+Move_Frame(VCD10.Ref_W, VCD10.Ref_W, TAWR_H2_DIR, -width_offset_p2)
 
 ;ENDFOLD
 
