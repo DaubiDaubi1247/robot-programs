@@ -6,12 +6,64 @@
 DEF tawr_lib( )
 END
 
+;Skorost svarki (m/s) ot kateta (mm)
 GLOBAL DEFFCT REAL Tawr_Weld_Vel(Katet:IN)
-DECL REAL Katet
-RETURN (TAWR_VEL_REF + (TAWR_VEL_PER_MM * (TAWR_KATET_REF - Katet)))/CMMIN_PER_MPS
+  DECL REAL Katet
+
+  RETURN (TAWR_VEL_REF + (TAWR_VEL_PER_MM * (TAWR_KATET_REF - Katet)))/CMMIN_PER_MPS
 ENDFCT
 
+;Dlina kolebaniy (mm) ot kateta (mm)
 GLOBAL DEFFCT REAL Tawr_Weave_Len(Katet:IN)
-DECL REAL Katet
-RETURN TAWR_WEAVE_REF + (TAWR_WEAVE_PER_MM * (TAWR_KATET_REF - Katet))
+  DECL REAL Katet
+
+  RETURN TAWR_WEAVE_REF + (TAWR_WEAVE_PER_MM * (TAWR_KATET_REF - Katet))
 ENDFCT
+
+;Perenos tochki s etalonnoy detali na tekushchuyu:
+;sdvig vdol detali na Len_dist, zatem po vysote na Height_dist
+GLOBAL DEF Tawr_Place_Point(Pnt:OUT, Ref_pnt:IN, Len_dist:IN, Height_dir:IN, Height_dist:IN)
+  DECL E6POS Pnt, Ref_pnt
+  DECL FRAME Height_dir
+  DECL REAL Len_dist, Height_dist
+
+  Tawr_Move_Along_Part(Pnt, Ref_pnt, Len_dist)
+  Tawr_Move_Point(Pnt, Pnt, Height_dir, Height_dist)
+END
+
+;Sdvig tochki vdol detali (os Y) vmeste s trekom E1,
+;chtoby robot ostavalsya v toy zhe poze otnositelno tochki
+GLOBAL DEF Tawr_Move_Along_Part(Pnt:OUT, Ref_pnt:IN, Dist:IN)
+  DECL E6POS Pnt, Ref_pnt
+  DECL REAL Dist
+
+  Pnt.X = Ref_pnt.X + TAWR_LEN_DIR.X * Dist
+  Pnt.Y = Ref_pnt.Y + TAWR_LEN_DIR.Y * Dist
+  Pnt.Z = Ref_pnt.Z + TAWR_LEN_DIR.Z * Dist
+  ;os E1 napravlena protiv Y
+  Pnt.E1 = Ref_pnt.E1 - Dist
+  IF Pnt.E1 > TAWR_E1_MAX THEN
+    Pnt.E1 = TAWR_E1_MAX
+  ENDIF
+END
+
+;Sdvig tochki po napravleniyu Dir_vec na Dist mm, trek ne dvigaetsya
+GLOBAL DEF Tawr_Move_Point(Pnt:OUT, Ref_pnt:IN, Dir_vec:IN, Dist:IN)
+  DECL E6POS Pnt, Ref_pnt
+  DECL FRAME Dir_vec
+  DECL REAL Dist
+
+  Pnt.X = Ref_pnt.X + Dir_vec.X * Dist
+  Pnt.Y = Ref_pnt.Y + Dir_vec.Y * Dist
+  Pnt.Z = Ref_pnt.Z + Dir_vec.Z * Dist
+END
+
+;To zhe dlya FRAME - opornyh kadrov poiska VCDn.Ref_W
+GLOBAL DEF Tawr_Move_Frame(Frm:OUT, Ref_frm:IN, Dir_vec:IN, Dist:IN)
+  DECL FRAME Frm, Ref_frm, Dir_vec
+  DECL REAL Dist
+
+  Frm.X = Ref_frm.X + Dir_vec.X * Dist
+  Frm.Y = Ref_frm.Y + Dir_vec.Y * Dist
+  Frm.Z = Ref_frm.Z + Dir_vec.Z * Dist
+END
