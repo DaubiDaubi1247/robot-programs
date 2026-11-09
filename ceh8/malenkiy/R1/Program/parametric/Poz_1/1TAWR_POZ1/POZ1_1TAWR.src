@@ -20,25 +20,25 @@ DECL REAL grow_sign, extra_len, hole_shift, start_shift_down, end_shift_down
   ;ENDFOLD (USER INI)
 ;ENDFOLD (INI)
 
-;FOLD Pereschet tochek pod detal
+;FOLD Recalc length
 
-; rezhim svarki ot kateta
+; nastroyka kateta
 WDAT1 = DWDAT1
 WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_p1)
 WDAT1.Weave.Length = Tawr_Weave_Len(katet_p1)
 WDAT5 = WDAT1
 
-; Pozicioner 1: detal udlinyaetsya v storonu +Y
+; detal izmenyetsa v storonu +Y
 grow_sign = 1
 extra_len = detal_len_p1 - TAWR_ORIG_LEN
-; otverstie ploshchadki: na skolko detal stoit dalshe/blizhe, chem etalon
+; otverstie ploshadki - naskolko vishe/nizhe etalona
 hole_shift = TAWR_HOLE_STEP * (TAWR_REF_HOLE - rig_pos1)
 
-; nachalo shva sdvigaetsya tolko na otstup, konec - eshche i na raznicu dlin
+; nachalo shva - tolko otstup, konec - otstup + raznica dlin
 start_shift_down = grow_sign * Weld_ofs_start_p1
 end_shift_down = grow_sign * (extra_len - Weld_ofs_end_p1)
 
-; === Tochki svarki: sdvig vdol detali (nachalo/konec shva), zatem po vysote ===
+; tochki svarki
 Tawr_Place_Point(XW2_1, DXW2_1, start_shift_down, TAWR_H2_DIR, hole_shift)
 Tawr_Place_Point(XW2_2, DXW2_2, start_shift_down, TAWR_H2_DIR, hole_shift)
 Tawr_Place_Point(XW2_3, DXW2_3, start_shift_down, TAWR_H2_DIR, hole_shift)
@@ -57,7 +57,7 @@ Tawr_Place_Point(XW6_6, DXW6_6, end_shift_down, TAWR_H1_DIR, hole_shift)
 Tawr_Place_Point(XW6_7, DXW6_7, end_shift_down, TAWR_H1_DIR, hole_shift)
 Tawr_Place_Point(XW6_8, DXW6_8, end_shift_down, TAWR_H1_DIR, hole_shift)
 
-; === Tochki poiska: tolko po vysote, vdol detali ne sdvigayutsya ===
+; tochki poiska - tolko po vysote
 Tawr_Place_Point(XS1_1, DXS1_1, 0, TAWR_H2_DIR, hole_shift)
 Tawr_Place_Point(XS1_2, DXS1_2, 0, TAWR_H2_DIR, hole_shift)
 Tawr_Place_Point(XS1_3, DXS1_3, 0, TAWR_H2_DIR, hole_shift)
@@ -90,7 +90,7 @@ Tawr_Place_Point(XS5_16, DXS5_16, 0, TAWR_H1_DIR, hole_shift)
 Tawr_Place_Point(XS5_17, DXS5_17, 0, TAWR_H1_DIR, hole_shift)
 Tawr_Place_Point(XS5_18, DXS5_18, 0, TAWR_H1_DIR, hole_shift)
 
-; === Opornye kadry poiska: sdvigayutsya vmeste s tochkami poiska ===
+; Ref_W u VCD dvigaem vmeste s poiskom
 VCD1 = DVCD1
 Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H2_DIR, hole_shift)
 VCD2 = DVCD2
@@ -104,7 +104,7 @@ Tawr_Move_Frame(VCD8.Ref_W, VCD8.Ref_W, TAWR_H1_DIR, hole_shift)
 VCD9 = DVCD9
 Tawr_Move_Frame(VCD9.Ref_W, VCD9.Ref_W, TAWR_H1_DIR, hole_shift)
 
-; === Uzkiy poyas: pervyy poisk sdvigaetsya blizhe k rebru ===
+; uzkiy poyas - perviy poisk blizhe k rebru
 Tawr_Move_Point(XS1_4, XS1_4, TAWR_H1_DIR, -width_offset_p1)
 Tawr_Move_Point(XS1_5, XS1_5, TAWR_H1_DIR, -width_offset_p1)
 Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H1_DIR, -width_offset_p1)
