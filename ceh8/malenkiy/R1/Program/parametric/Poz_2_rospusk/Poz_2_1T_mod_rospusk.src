@@ -7,8 +7,7 @@ DEF Poz_2_1T_mod_rospusk( )
 
 ;VARS2
 ;FOLD VARS
-DECL REAL Setup_offset_tmp, orig_len, orig_height, len_diff, height_diff, rig_offset, Default_setup_offset
-DECL FRAME len_dir, h1_dir, h2_dir
+DECL REAL len_sign, len_diff, rig_offset, height_diff, start_lo, end_lo
 ;ENDFOLD
 
 ;FOLD INI;%{PE}
@@ -24,296 +23,93 @@ DECL FRAME len_dir, h1_dir, h2_dir
 
 ;FOLD Recalc length
 
-;WDAT1.Weld.Velocity = 39/6000
+WDAT1 = DWDAT1
+WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_niz_p2)
+WDAT1.Weave.Length = Tawr_Weave_Len(katet_niz_p2)
+WDAT5 = WDAT1
 
-WDAT1.Weld.Velocity = (25 + (3.0 * (10 - katet_niz)))/6000
-WDAT1.Weave.Length = 2 + (0.4 * (10 - katet_niz)) 
-WDAT3.Weld.Velocity = (25 + (3.0 * (10 - katet_verh)))/6000
-WDAT3.Weave.Length = 2 + (0.4 * (10 - katet_verh)) 
+; Positioner 2: the part length grows towards -Y
+len_sign = -1
+len_diff = detal_len_p2 - TAWR_ORIG_LEN
+rig_offset = TAWR_RIG_STEP - (TAWR_RIG_STEP * rig_pos2)
+height_diff = detal_height_p2 - (TAWR_ORIG_HEIGHT + rig_offset)
 
-WDAT5.Weld.Velocity = WDAT1.Weld.Velocity
-WDAT7.Weld.Velocity = WDAT3.Weld.Velocity
+start_lo = len_sign * Weld_ofs_start_down_p2
+end_lo = len_sign * (len_diff - Weld_ofs_end_down_p2)
 
-;Default_setup_offset = 161
-;min setup offset = 65
-;Setup_offset_tmp = Setup_offset_p1 - Default_setup_offset
-Setup_offset_tmp = 0
+; === Weld points: start/end shift along the part, then fixture or part height ===
+Place_Point(XW2_1, DXW2_1, start_lo, TAWR_H2_DIR, rig_offset)
+Place_Point(XW2_2, DXW2_2, start_lo, TAWR_H2_DIR, rig_offset)
+Place_Point(XW2_3, DXW2_3, start_lo, TAWR_H2_DIR, rig_offset)
+Place_Point(XW2_4, DXW2_4, start_lo, TAWR_H2_DIR, rig_offset)
+Place_Point(XW2_5, DXW2_5, end_lo, TAWR_H2_DIR, rig_offset)
+Place_Point(XW2_6, DXW2_6, end_lo, TAWR_H2_DIR, rig_offset)
+Place_Point(XW2_7, DXW2_7, end_lo, TAWR_H2_DIR, rig_offset)
+Place_Point(XW2_8, DXW2_8, end_lo, TAWR_H2_DIR, rig_offset)
 
-orig_len = 2852
-len_diff =  detal_len_p1 - orig_len
-orig_height = 700
-rig_offset = 50-(50 * rig_pos1)
-height_diff = detal_height_p1 - (orig_height + rig_offset)
+Place_Point(XW6_1, DXW6_1, start_lo, TAWR_H1_DIR, rig_offset)
+Place_Point(XW6_2, DXW6_2, start_lo, TAWR_H1_DIR, rig_offset)
+Place_Point(XW6_3, DXW6_3, start_lo, TAWR_H1_DIR, rig_offset)
+Place_Point(XW6_4, DXW6_4, start_lo, TAWR_H1_DIR, rig_offset)
+Place_Point(XW6_5, DXW6_5, end_lo, TAWR_H1_DIR, rig_offset)
+Place_Point(XW6_6, DXW6_6, end_lo, TAWR_H1_DIR, rig_offset)
+Place_Point(XW6_7, DXW6_7, end_lo, TAWR_H1_DIR, rig_offset)
+Place_Point(XW6_8, DXW6_8, end_lo, TAWR_H1_DIR, rig_offset)
 
-len_dir = {X 0, Y 1, Z 0, A 0, B 0, C 0}
-h1_dir = {X -0.70709078, Y 0, Z -0.70712278, A 0, B 0, C 0}
-h2_dir = {X 0.70712278, Y 0, Z -0.70709078, A 0, B 0, C 0}
+; === Search points: fixture or part height only ===
+Place_Point(XS1_1, DXS1_1, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_2, DXS1_2, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_3, DXS1_3, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_4, DXS1_4, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_5, DXS1_5, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_7, DXS1_7, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_8, DXS1_8, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_10, DXS1_10, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_11, DXS1_11, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_12, DXS1_12, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_14, DXS1_14, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_15, DXS1_15, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_16, DXS1_16, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_17, DXS1_17, 0, TAWR_H2_DIR, rig_offset)
+Place_Point(XS1_18, DXS1_18, 0, TAWR_H2_DIR, rig_offset)
 
-Move_Point(XP8, DXP8, len_dir, len_diff - Weld_offset2_p1 + Setup_offset_tmp)
-;replace P4 P6 P7 P8 P9 P10
+Place_Point(XS5_1, DXS5_1, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_2, DXS5_2, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_3, DXS5_3, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_4, DXS5_4, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_5, DXS5_5, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_7, DXS5_7, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_8, DXS5_8, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_10, DXS5_10, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_11, DXS5_11, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_12, DXS5_12, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_14, DXS5_14, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_15, DXS5_15, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_16, DXS5_16, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_17, DXS5_17, 0, TAWR_H1_DIR, rig_offset)
+Place_Point(XS5_18, DXS5_18, 0, TAWR_H1_DIR, rig_offset)
 
-
-; === Move weld points along main direction by weld offset + setup offset ===
-Move_Point(XW2_1, DXW2_1, len_dir, -Weld_offset_start_down - Setup_offset_tmp)
-Move_Point(XW2_2, DXW2_2, len_dir, -Weld_offset_start_down - Setup_offset_tmp)
-Move_Point(XW2_3, DXW2_3, len_dir, -Weld_offset_start_down - Setup_offset_tmp)
-Move_Point(XW2_4, DXW2_4, len_dir, -Weld_offset_start_down - Setup_offset_tmp)
-Move_Point(XW2_5, DXW2_5, len_dir, -len_diff + Weld_offset_end_down - Setup_offset_tmp)
-Move_Point(XW2_6, DXW2_6, len_dir, -len_diff + Weld_offset_end_down - Setup_offset_tmp)
-Move_Point(XW2_7, DXW2_7, len_dir, -len_diff + Weld_offset_end_down - Setup_offset_tmp)
-Move_Point(XW2_8, DXW2_8, len_dir, -len_diff + Weld_offset_end_down - Setup_offset_tmp)
-
-Move_Point(XW4_1, DXW4_1, len_dir, -Weld_offset_start_up - Setup_offset_tmp)
-Move_Point(XW4_2, DXW4_2, len_dir, -Weld_offset_start_up - Setup_offset_tmp)
-Move_Point(XW4_3, DXW4_3, len_dir, -Weld_offset_start_up - Setup_offset_tmp)
-Move_Point(XW4_4, DXW4_4, len_dir, -Weld_offset_start_up - Setup_offset_tmp)
-Move_Point(XW4_5, DXW4_5, len_dir, -len_diff + Weld_offset_end_up - Setup_offset_tmp)
-Move_Point(XW4_6, DXW4_6, len_dir, -len_diff + Weld_offset_end_up - Setup_offset_tmp)
-Move_Point(XW4_7, DXW4_7, len_dir, -len_diff + Weld_offset_end_up - Setup_offset_tmp)
-Move_Point(XW4_8, DXW4_8, len_dir, -len_diff + Weld_offset_end_up - Setup_offset_tmp)
-
-Move_Point(XW6_1, DXW6_1, len_dir, -Weld_offset_start_down - Setup_offset_tmp)
-Move_Point(XW6_2, DXW6_2, len_dir, -Weld_offset_start_down - Setup_offset_tmp)
-Move_Point(XW6_3, DXW6_3, len_dir, -Weld_offset_start_down - Setup_offset_tmp)
-Move_Point(XW6_4, DXW6_4, len_dir, -Weld_offset_start_down - Setup_offset_tmp)
-Move_Point(XW6_5, DXW6_5, len_dir, -len_diff + Weld_offset_end_down - Setup_offset_tmp)
-Move_Point(XW6_6, DXW6_6, len_dir, -len_diff + Weld_offset_end_down - Setup_offset_tmp)
-Move_Point(XW6_7, DXW6_7, len_dir, -len_diff + Weld_offset_end_down - Setup_offset_tmp)
-Move_Point(XW6_8, DXW6_8, len_dir, -len_diff + Weld_offset_end_down - Setup_offset_tmp)
-
-Move_Point(XW8_1, DXW8_1, len_dir, -Weld_offset_start_up - Setup_offset_tmp)
-Move_Point(XW8_2, DXW8_2, len_dir, -Weld_offset_start_up - Setup_offset_tmp)
-Move_Point(XW8_3, DXW8_3, len_dir, -Weld_offset_start_up - Setup_offset_tmp)
-Move_Point(XW8_4, DXW8_4, len_dir, -Weld_offset_start_up - Setup_offset_tmp)
-Move_Point(XW8_5, DXW8_5, len_dir, -len_diff + Weld_offset_end_up - Setup_offset_tmp)
-Move_Point(XW8_6, DXW8_6, len_dir, -len_diff + Weld_offset_end_up - Setup_offset_tmp)
-Move_Point(XW8_7, DXW8_7, len_dir, -len_diff + Weld_offset_end_up - Setup_offset_tmp)
-Move_Point(XW8_8, DXW8_8, len_dir, -len_diff + Weld_offset_end_up - Setup_offset_tmp)
-
-; === Move point by new height and rig offset ===
-
-Move_Point_noEx(XW2_1, XW2_1, h2_dir, rig_offset)
-Move_Point_noEx(XW2_2, XW2_2, h2_dir, rig_offset)
-Move_Point_noEx(XW2_3, XW2_3, h2_dir, rig_offset)
-Move_Point_noEx(XW2_4, XW2_4, h2_dir, rig_offset)
-Move_Point_noEx(XW2_5, XW2_5, h2_dir, rig_offset)
-Move_Point_noEx(XW2_6, XW2_6, h2_dir, rig_offset)
-Move_Point_noEx(XW2_7, XW2_7, h2_dir, rig_offset)
-Move_Point_noEx(XW2_8, XW2_8, h2_dir, rig_offset)
-
-Move_Point_noEx(XW4_1, XW4_1, h2_dir, height_diff)
-Move_Point_noEx(XW4_2, XW4_2, h2_dir, height_diff)
-Move_Point_noEx(XW4_3, XW4_3, h2_dir, height_diff)
-Move_Point_noEx(XW4_4, XW4_4, h2_dir, height_diff)
-Move_Point_noEx(XW4_5, XW4_5, h2_dir, height_diff)
-Move_Point_noEx(XW4_6, XW4_6, h2_dir, height_diff)
-Move_Point_noEx(XW4_7, XW4_7, h2_dir, height_diff)
-Move_Point_noEx(XW4_8, XW4_8, h2_dir, height_diff)
-
-Move_Point_noEx(XW6_1, XW6_1, h1_dir, rig_offset)
-Move_Point_noEx(XW6_2, XW6_2, h1_dir, rig_offset)
-Move_Point_noEx(XW6_3, XW6_3, h1_dir, rig_offset)
-Move_Point_noEx(XW6_4, XW6_4, h1_dir, rig_offset)
-Move_Point_noEx(XW6_5, XW6_5, h1_dir, rig_offset)
-Move_Point_noEx(XW6_6, XW6_6, h1_dir, rig_offset)
-Move_Point_noEx(XW6_7, XW6_7, h1_dir, rig_offset)
-Move_Point_noEx(XW6_8, XW6_8, h1_dir, rig_offset)
-
-Move_Point_noEx(XW8_1, XW8_1, h1_dir, height_diff)
-Move_Point_noEx(XW8_2, XW8_2, h1_dir, height_diff)
-Move_Point_noEx(XW8_3, XW8_3, h1_dir, height_diff)
-Move_Point_noEx(XW8_4, XW8_4, h1_dir, height_diff)
-Move_Point_noEx(XW8_5, XW8_5, h1_dir, height_diff)
-Move_Point_noEx(XW8_6, XW8_6, h1_dir, height_diff)
-Move_Point_noEx(XW8_7, XW8_7, h1_dir, height_diff)
-Move_Point_noEx(XW8_8, XW8_8, h1_dir, height_diff)
-
-
-; === Move search point along main direction by setup offset ====
-
-Move_Point(XS1_1, DXS1_1, len_dir, setup_offset_tmp)
-Move_Point(XS1_2, DXS1_2, len_dir, setup_offset_tmp)
-Move_Point(XS1_3, DXS1_3, len_dir, setup_offset_tmp)
-Move_Point(XS1_4, DXS1_4, len_dir, setup_offset_tmp)
-Move_Point(XS1_5, DXS1_5, len_dir, setup_offset_tmp)
-Move_Point(XS1_7, DXS1_7, len_dir, setup_offset_tmp)
-Move_Point(XS1_8, DXS1_8, len_dir, setup_offset_tmp)
-Move_Point(XS1_10, DXS1_10, len_dir, setup_offset_tmp)
-Move_Point(XS1_11, DXS1_11, len_dir, setup_offset_tmp)
-Move_Point(XS1_12, DXS1_12, len_dir, setup_offset_tmp)
-Move_Point(XS1_14, DXS1_14, len_dir, setup_offset_tmp)
-Move_Point(XS1_15, DXS1_15, len_dir, setup_offset_tmp)
-Move_Point(XS1_16, DXS1_16, len_dir, setup_offset_tmp)
-Move_Point(XS1_17, DXS1_17, len_dir, setup_offset_tmp)
-Move_Point(XS1_18, DXS1_18, len_dir, setup_offset_tmp)
-
-Move_Point(XS3_1, DXS3_1, len_dir, setup_offset_tmp)
-Move_Point(XS3_2, DXS3_2, len_dir, setup_offset_tmp)
-Move_Point(XS3_3, DXS3_3, len_dir, setup_offset_tmp)
-Move_Point(XS3_4, DXS3_4, len_dir, setup_offset_tmp)
-Move_Point(XS3_5, DXS3_5, len_dir, setup_offset_tmp)
-Move_Point(XS3_7, DXS3_7, len_dir, setup_offset_tmp)
-Move_Point(XS3_8, DXS3_8, len_dir, setup_offset_tmp)
-Move_Point(XS3_10, DXS3_10, len_dir, setup_offset_tmp)
-Move_Point(XS3_11, DXS3_11, len_dir, setup_offset_tmp)
-Move_Point(XS3_12, DXS3_12, len_dir, setup_offset_tmp)
-Move_Point(XS3_14, DXS3_14, len_dir, setup_offset_tmp)
-Move_Point(XS3_15, DXS3_15, len_dir, setup_offset_tmp)
-Move_Point(XS3_16, DXS3_16, len_dir, setup_offset_tmp)
-Move_Point(XS3_17, DXS3_17, len_dir, setup_offset_tmp)
-Move_Point(XS3_18, DXS3_18, len_dir, setup_offset_tmp)
-
-Move_Point(XS5_1, DXS5_1, len_dir, setup_offset_tmp)
-Move_Point(XS5_2, DXS5_2, len_dir, setup_offset_tmp)
-Move_Point(XS5_3, DXS5_3, len_dir, setup_offset_tmp)
-Move_Point(XS5_4, DXS5_4, len_dir, setup_offset_tmp)
-Move_Point(XS5_5, DXS5_5, len_dir, setup_offset_tmp)
-Move_Point(XS5_7, DXS5_7, len_dir, setup_offset_tmp)
-Move_Point(XS5_8, DXS5_8, len_dir, setup_offset_tmp)
-Move_Point(XS5_10, DXS5_10, len_dir, setup_offset_tmp)
-Move_Point(XS5_11, DXS5_11, len_dir, setup_offset_tmp)
-Move_Point(XS5_12, DXS5_12, len_dir, setup_offset_tmp)
-Move_Point(XS5_14, DXS5_14, len_dir, setup_offset_tmp)
-Move_Point(XS5_15, DXS5_15, len_dir, setup_offset_tmp)
-Move_Point(XS5_16, DXS5_16, len_dir, setup_offset_tmp)
-Move_Point(XS5_17, DXS5_17, len_dir, setup_offset_tmp)
-Move_Point(XS5_18, DXS5_18, len_dir, setup_offset_tmp)
-
-Move_Point(XS7_1, DXS7_1, len_dir, setup_offset_tmp)
-Move_Point(XS7_2, DXS7_2, len_dir, setup_offset_tmp)
-Move_Point(XS7_3, DXS7_3, len_dir, setup_offset_tmp)
-Move_Point(XS7_4, DXS7_4, len_dir, setup_offset_tmp)
-Move_Point(XS7_5, DXS7_5, len_dir, setup_offset_tmp)
-Move_Point(XS7_7, DXS7_7, len_dir, setup_offset_tmp)
-Move_Point(XS7_8, DXS7_8, len_dir, setup_offset_tmp)
-Move_Point(XS7_10, DXS7_10, len_dir, setup_offset_tmp)
-Move_Point(XS7_11, DXS7_11, len_dir, setup_offset_tmp)
-Move_Point(XS7_12, DXS7_12, len_dir, setup_offset_tmp)
-Move_Point(XS7_14, DXS7_14, len_dir, setup_offset_tmp)
-Move_Point(XS7_15, DXS7_15, len_dir, setup_offset_tmp)
-Move_Point(XS7_16, DXS7_16, len_dir, setup_offset_tmp)
-Move_Point(XS7_17, DXS7_17, len_dir, setup_offset_tmp)
-Move_Point(XS7_18, DXS7_18, len_dir, setup_offset_tmp)
-
-; === Move search by new heigh and rig setup
-
-Move_Point_noEx(XS1_1, XS1_1, h2_dir, rig_offset)
-Move_Point_noEx(XS1_2, XS1_2, h2_dir, rig_offset)
-Move_Point_noEx(XS1_3, XS1_3, h2_dir, rig_offset)
-Move_Point_noEx(XS1_4, XS1_4, h2_dir, rig_offset)
-Move_Point_noEx(XS1_5, XS1_5, h2_dir, rig_offset)
-Move_Point_noEx(XS1_7, XS1_7, h2_dir, rig_offset)
-Move_Point_noEx(XS1_8, XS1_8, h2_dir, rig_offset)
-Move_Point_noEx(XS1_10, XS1_10, h2_dir, rig_offset)
-Move_Point_noEx(XS1_11, XS1_11, h2_dir, rig_offset)
-Move_Point_noEx(XS1_12, XS1_12, h2_dir, rig_offset)
-Move_Point_noEx(XS1_14, XS1_14, h2_dir, rig_offset)
-Move_Point_noEx(XS1_15, XS1_15, h2_dir, rig_offset)
-Move_Point_noEx(XS1_16, XS1_16, h2_dir, rig_offset)
-Move_Point_noEx(XS1_17, XS1_17, h2_dir, rig_offset)
-Move_Point_noEx(XS1_18, XS1_18, h2_dir, rig_offset)
-
-Move_Point_noEx(XS3_1, XS3_1, h2_dir, height_diff)
-Move_Point_noEx(XS3_2, XS3_2, h2_dir, height_diff)
-Move_Point_noEx(XS3_3, XS3_3, h2_dir, height_diff)
-Move_Point_noEx(XS3_4, XS3_4, h2_dir, height_diff)
-Move_Point_noEx(XS3_5, XS3_5, h2_dir, height_diff)
-Move_Point_noEx(XS3_7, XS3_7, h2_dir, height_diff)
-Move_Point_noEx(XS3_8, XS3_8, h2_dir, height_diff)
-Move_Point_noEx(XS3_10, XS3_10, h2_dir, height_diff)
-Move_Point_noEx(XS3_11, XS3_11, h2_dir, height_diff)
-Move_Point_noEx(XS3_12, XS3_12, h2_dir, height_diff)
-Move_Point_noEx(XS3_14, XS3_14, h2_dir, height_diff)
-Move_Point_noEx(XS3_15, XS3_15, h2_dir, height_diff)
-Move_Point_noEx(XS3_16, XS3_16, h2_dir, height_diff)
-Move_Point_noEx(XS3_17, XS3_17, h2_dir, height_diff)
-Move_Point_noEx(XS3_18, XS3_18, h2_dir, height_diff)
-
-Move_Point_noEx(XS5_1, XS5_1, h1_dir, rig_offset)
-Move_Point_noEx(XS5_2, XS5_2, h1_dir, rig_offset)
-Move_Point_noEx(XS5_3, XS5_3, h1_dir, rig_offset)
-Move_Point_noEx(XS5_4, XS5_4, h1_dir, rig_offset)
-Move_Point_noEx(XS5_5, XS5_5, h1_dir, rig_offset)
-Move_Point_noEx(XS5_7, XS5_7, h1_dir, rig_offset)
-Move_Point_noEx(XS5_8, XS5_8, h1_dir, rig_offset)
-Move_Point_noEx(XS5_10, XS5_10, h1_dir, rig_offset)
-Move_Point_noEx(XS5_11, XS5_11, h1_dir, rig_offset)
-Move_Point_noEx(XS5_12, XS5_12, h1_dir, rig_offset)
-Move_Point_noEx(XS5_14, XS5_14, h1_dir, rig_offset)
-Move_Point_noEx(XS5_15, XS5_15, h1_dir, rig_offset)
-Move_Point_noEx(XS5_16, XS5_16, h1_dir, rig_offset)
-Move_Point_noEx(XS5_17, XS5_17, h1_dir, rig_offset)
-Move_Point_noEx(XS5_18, XS5_18, h1_dir, rig_offset)
-
-Move_Point_noEx(XS7_1, XS7_1, h1_dir, height_diff)
-Move_Point_noEx(XS7_2, XS7_2, h1_dir, height_diff)
-Move_Point_noEx(XS7_3, XS7_3, h1_dir, height_diff)
-Move_Point_noEx(XS7_4, XS7_4, h1_dir, height_diff)
-Move_Point_noEx(XS7_5, XS7_5, h1_dir, height_diff)
-Move_Point_noEx(XS7_7, XS7_7, h1_dir, height_diff)
-Move_Point_noEx(XS7_8, XS7_8, h1_dir, height_diff)
-Move_Point_noEx(XS7_10, XS7_10, h1_dir, height_diff)
-Move_Point_noEx(XS7_11, XS7_11, h1_dir, height_diff)
-Move_Point_noEx(XS7_12, XS7_12, h1_dir, height_diff)
-Move_Point_noEx(XS7_14, XS7_14, h1_dir, height_diff)
-Move_Point_noEx(XS7_15, XS7_15, h1_dir, height_diff)
-Move_Point_noEx(XS7_16, XS7_16, h1_dir, height_diff)
-Move_Point_noEx(XS7_17, XS7_17, h1_dir, height_diff)
-Move_Point_noEx(XS7_18, XS7_18, h1_dir, height_diff)
-
+; === Search reference frames ===
 VCD1 = DVCD1
+Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H2_DIR, rig_offset)
 VCD2 = DVCD2
+Move_Frame(VCD2.Ref_W, VCD2.Ref_W, TAWR_H2_DIR, rig_offset)
 VCD3 = DVCD3
-VCD4 = DVCD4
-VCD5 = DVCD5
-VCD6 = DVCD6
+Move_Frame(VCD3.Ref_W, VCD3.Ref_W, TAWR_H2_DIR, rig_offset)
 VCD7 = DVCD7
+Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H1_DIR, rig_offset)
 VCD8 = DVCD8
+Move_Frame(VCD8.Ref_W, VCD8.Ref_W, TAWR_H1_DIR, rig_offset)
 VCD9 = DVCD9
-VCD10 = DVCD10
-VCD11 = DVCD11
-VCD12 = DVCD12
+Move_Frame(VCD9.Ref_W, VCD9.Ref_W, TAWR_H1_DIR, rig_offset)
 
-Move_Frame(VCD1.Ref_W, VCD1.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD2.Ref_W, VCD2.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD3.Ref_W, VCD3.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD4.Ref_W, VCD4.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD5.Ref_W, VCD5.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD6.Ref_W, VCD6.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD7.Ref_W, VCD7.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD8.Ref_W, VCD8.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD9.Ref_W, VCD9.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD10.Ref_W, VCD10.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD11.Ref_W, VCD11.Ref_W, len_dir, setup_offset_tmp)
-Move_Frame(VCD12.Ref_W, VCD12.Ref_W, len_dir, setup_offset_tmp)
-
-Move_Frame(VCD1.Ref_W, VCD1.Ref_W, h2_dir, rig_offset)
-Move_Frame(VCD2.Ref_W, VCD2.Ref_W, h2_dir, rig_offset)
-Move_Frame(VCD3.Ref_W, VCD3.Ref_W, h2_dir, rig_offset)
-Move_Frame(VCD4.Ref_W, VCD4.Ref_W, h2_dir, height_diff)
-Move_Frame(VCD5.Ref_W, VCD5.Ref_W, h2_dir, height_diff)
-Move_Frame(VCD6.Ref_W, VCD6.Ref_W, h2_dir, height_diff)
-Move_Frame(VCD7.Ref_W, VCD7.Ref_W, h1_dir, rig_offset)
-Move_Frame(VCD8.Ref_W, VCD8.Ref_W, h1_dir, rig_offset)
-Move_Frame(VCD9.Ref_W, VCD9.Ref_W, h1_dir, rig_offset)
-Move_Frame(VCD10.Ref_W, VCD10.Ref_W, h1_dir, height_diff)
-Move_Frame(VCD11.Ref_W, VCD11.Ref_W, h1_dir, height_diff)
-Move_Frame(VCD12.Ref_W, VCD12.Ref_W, h1_dir, height_diff)
-
-; ===== corr first search point
-Move_Point_noEx(XS1_4, XS1_4, h1_dir, -width_offset)
-Move_Point_noEx(XS1_5, XS1_5, h1_dir, -width_offset)
-Move_Point_noEx(XS3_4, XS3_4, h1_dir, -width_offset)
-Move_Point_noEx(XS3_5, XS3_5, h1_dir, -width_offset)
-Move_Point_noEx(XS5_4, XS5_4, h2_dir, -width_offset)
-Move_Point_noEx(XS5_5, XS5_5, h2_dir, -width_offset)
-Move_Point_noEx(XS7_4, XS7_4, h2_dir, -width_offset)
-Move_Point_noEx(XS7_5, XS7_5, h2_dir, -width_offset)
-
-Move_Frame(VCD1.Ref_W, VCD1.Ref_W, h1_dir, -width_offset)
-Move_Frame(VCD4.Ref_W, VCD4.Ref_W, h1_dir, -width_offset)
-Move_Frame(VCD7.Ref_W, VCD7.Ref_W, h2_dir, -width_offset)
-Move_Frame(VCD10.Ref_W, VCD10.Ref_W, h2_dir, -width_offset)
+; === Width correction of the first search point ===
+Move_Point_noEx(XS1_4, XS1_4, TAWR_H1_DIR, -width_offset_p2)
+Move_Point_noEx(XS1_5, XS1_5, TAWR_H1_DIR, -width_offset_p2)
+Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H1_DIR, -width_offset_p2)
+Move_Point_noEx(XS5_4, XS5_4, TAWR_H2_DIR, -width_offset_p2)
+Move_Point_noEx(XS5_5, XS5_5, TAWR_H2_DIR, -width_offset_p2)
+Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H2_DIR, -width_offset_p2)
 
 ;ENDFOLD
 
@@ -980,8 +776,8 @@ P.X = BP.X + DirV.X * Dist
 P.Y = BP.Y + DirV.Y * Dist
 P.Z = BP.Z + DirV.Z * Dist
 P.E1 = BP.E1 - Dist
-if p.e1 > 150 then
-p.e1 = 150
+if P.E1 > TAWR_E1_MAX then
+P.E1 = TAWR_E1_MAX
 endif
 END
 
@@ -992,6 +788,14 @@ DECL REAL Dist
 P.X = BP.X + DirV.X * Dist
 P.Y = BP.Y + DirV.Y * Dist
 P.Z = BP.Z + DirV.Z * Dist
+END
+
+DEF Place_Point(P:OUT, BP:IN, Len_shift:IN, H_dir:IN, H_shift:IN)
+DECL E6POS P, BP
+DECL FRAME H_dir
+DECL REAL Len_shift, H_shift
+Move_Point(P, BP, TAWR_LEN_DIR, Len_shift)
+Move_Point_noEx(P, P, H_dir, H_shift)
 END
 
 DEF Move_Frame(P:OUT, BP:IN, DirV:IN, Dist:IN)

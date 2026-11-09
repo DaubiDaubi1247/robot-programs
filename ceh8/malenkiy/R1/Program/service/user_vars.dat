@@ -19,8 +19,8 @@ DECL GLOBAL REAL arcoff_niz_len=2465.00
 DECL GLOBAL REAL ploshadka_len=1.00000
 
 DECL GLOBAL REAL Detal_mod_len_p2=4770.00
-DECL GLOBAL REAL Weld_offset1_p2=6.00000
-DECL GLOBAL REAL Weld_offset2_p2=6.00000
+DECL GLOBAL REAL Weld_offset1_p2=0.0
+DECL GLOBAL REAL Weld_offset2_p2=0.0
 DECL GLOBAL REAL arcon_mod=0.0
 DECL GLOBAL REAL arcoff_mod=0.0
 DECL GLOBAL REAL visota_ploshadki_mod=0.0
@@ -39,6 +39,19 @@ DECL GLOBAL REAL Weld_offset_start_up=0.0
 DECL GLOBAL REAL Weld_offset_end_up=0.0
 DECL GLOBAL REAL katet_niz=6.00000
 DECL GLOBAL REAL katet_verh=6.00000
+
+;Pozicioner 2
+DECL GLOBAL REAL katet_p2=7.00000
+DECL GLOBAL REAL detal_len_p2=2775.00
+DECL GLOBAL INT rig_pos2=1
+DECL GLOBAL REAL detal_height_p2=700.000
+DECL GLOBAL REAL width_offset_p2=0.0
+DECL GLOBAL REAL Weld_ofs_start_down_p2=0.0
+DECL GLOBAL REAL Weld_ofs_end_down_p2=0.0
+DECL GLOBAL REAL Weld_ofs_start_up_p2=0.0
+DECL GLOBAL REAL Weld_ofs_end_up_p2=0.0
+DECL GLOBAL REAL katet_niz_p2=6.00000
+DECL GLOBAL REAL katet_verh_p2=6.00000
 
 
 DECL GLOBAL REAL otverstie=110
