@@ -7,62 +7,61 @@ DEF tawr_lib( )
 END
 
 ;skorost svarki ot kateta, m/s
-GLOBAL DEFFCT REAL Tawr_Weld_Vel(Katet:IN)
-  DECL REAL Katet
+GLOBAL DEFFCT REAL Tawr_Weld_Vel(katet:IN)
+  DECL REAL katet
 
-  RETURN (TAWR_VEL_REF + (TAWR_VEL_PER_MM * (TAWR_KATET_REF - Katet)))/6000 ;sm/min -> m/s
+  RETURN (TAWR_BASE_VEL + (TAWR_VEL_PER_MM * (TAWR_BASE_KATET - katet)))/6000 ;sm/min -> m/s
 ENDFCT
 
 ;dlina kolebaniy ot kateta, mm
-GLOBAL DEFFCT REAL Tawr_Weave_Len(Katet:IN)
-  DECL REAL Katet
+GLOBAL DEFFCT REAL Tawr_Weave_Len(katet:IN)
+  DECL REAL katet
 
-  RETURN TAWR_WEAVE_REF + (TAWR_WEAVE_PER_MM * (TAWR_KATET_REF - Katet))
+  RETURN TAWR_BASE_WEAVE + (TAWR_WEAVE_PER_MM * (TAWR_BASE_KATET - katet))
 ENDFCT
 
-;perenos tochki s etalona na tekushuyu detal:
+;perenos tochki s etalona na tekushuyu detal
 ;snachala vdol detali, potom po vysote
-GLOBAL DEF Tawr_Place_Point(Pnt:OUT, Ref_pnt:IN, Len_dist:IN, Height_dir:IN, Height_dist:IN)
-  DECL E6POS Pnt, Ref_pnt
-  DECL FRAME Height_dir
-  DECL REAL Len_dist, Height_dist
+GLOBAL DEF Tawr_Place_Point(pnt:OUT, ref_pnt:IN, shift_len:IN, dir_height:IN, shift_height:IN)
+  DECL E6POS pnt, ref_pnt
+  DECL FRAME dir_height
+  DECL REAL shift_len, shift_height
 
-  Tawr_Move_Along_Part(Pnt, Ref_pnt, Len_dist)
-  Tawr_Move_Point(Pnt, Pnt, Height_dir, Height_dist)
+  Tawr_Move_Along_Part(pnt, ref_pnt, shift_len)
+  Tawr_Move_Point(pnt, pnt, dir_height, shift_height)
 END
 
-;sdvig vdol detali, trek E1 edet sledom
-GLOBAL DEF Tawr_Move_Along_Part(Pnt:OUT, Ref_pnt:IN, Dist:IN)
-  DECL E6POS Pnt, Ref_pnt
-  DECL REAL Dist
+;sdvig vdol detali + sdvig po e1
+GLOBAL DEF Tawr_Move_Along_Part(pnt:OUT, ref_pnt:IN, shift:IN)
+  DECL E6POS pnt, ref_pnt
+  DECL REAL shift
 
-  Pnt.X = Ref_pnt.X + TAWR_LEN_DIR.X * Dist
-  Pnt.Y = Ref_pnt.Y + TAWR_LEN_DIR.Y * Dist
-  Pnt.Z = Ref_pnt.Z + TAWR_LEN_DIR.Z * Dist
-  ;E1 smotrit protiv Y
-  Pnt.E1 = Ref_pnt.E1 - Dist
-  IF Pnt.E1 > TAWR_E1_MAX THEN
-    Pnt.E1 = TAWR_E1_MAX
+  pnt.X = ref_pnt.X + TAWR_DIR_LEN.X * shift
+  pnt.Y = ref_pnt.Y + TAWR_DIR_LEN.Y * shift
+  pnt.Z = ref_pnt.Z + TAWR_DIR_LEN.Z * shift
+  pnt.E1 = ref_pnt.E1 - shift
+  IF pnt.E1 > TAWR_E1_MAX THEN
+    pnt.E1 = TAWR_E1_MAX
   ENDIF
 END
 
-;sdvig po Dir_vec na Dist mm, trek stoit
-GLOBAL DEF Tawr_Move_Point(Pnt:OUT, Ref_pnt:IN, Dir_vec:IN, Dist:IN)
-  DECL E6POS Pnt, Ref_pnt
-  DECL FRAME Dir_vec
-  DECL REAL Dist
+;sdvig po dir na shift mm, bez e1
+GLOBAL DEF Tawr_Move_Point(pnt:OUT, ref_pnt:IN, dir:IN, shift:IN)
+  DECL E6POS pnt, ref_pnt
+  DECL FRAME dir
+  DECL REAL shift
 
-  Pnt.X = Ref_pnt.X + Dir_vec.X * Dist
-  Pnt.Y = Ref_pnt.Y + Dir_vec.Y * Dist
-  Pnt.Z = Ref_pnt.Z + Dir_vec.Z * Dist
+  pnt.X = ref_pnt.X + dir.X * shift
+  pnt.Y = ref_pnt.Y + dir.Y * shift
+  pnt.Z = ref_pnt.Z + dir.Z * shift
 END
 
 ;dlya FRAME - VCDn.Ref_W chtoby smestit originalniy poisk
-GLOBAL DEF Tawr_Move_Frame(Frm:OUT, Ref_frm:IN, Dir_vec:IN, Dist:IN)
-  DECL FRAME Frm, Ref_frm, Dir_vec
-  DECL REAL Dist
+GLOBAL DEF Tawr_Move_Frame(frm:OUT, ref_frm:IN, dir:IN, shift:IN)
+  DECL FRAME frm, ref_frm, dir
+  DECL REAL shift
 
-  Frm.X = Ref_frm.X + Dir_vec.X * Dist
-  Frm.Y = Ref_frm.Y + Dir_vec.Y * Dist
-  Frm.Z = Ref_frm.Z + Dir_vec.Z * Dist
+  frm.X = ref_frm.X + dir.X * shift
+  frm.Y = ref_frm.Y + dir.Y * shift
+  frm.Z = ref_frm.Z + dir.Z * shift
 END

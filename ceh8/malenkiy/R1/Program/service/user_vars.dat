@@ -3,42 +3,32 @@
 &PARAM DISKPATH = Program/servis
 DEFDAT  USER_VARS PUBLIC
 
-;Pozicioner 1
-DECL GLOBAL REAL katet_p1=7.00000
-DECL GLOBAL REAL detal_len_p1=2775.00
-DECL GLOBAL REAL detal_height_p1=700.000
+;Pozicioner 1 (poz1_1tawr, poz1_2tawr)
+DECL GLOBAL REAL detal_dlina_p1=2775.00
+DECL GLOBAL REAL detal_visota_p1=700.000
 ;nomer otverstiya, v kotoroe vstavlena ploshchadka
-DECL GLOBAL INT rig_pos1=1
-;uzkiy poyas: sdvig pervogo poiska blizhe k rebru, mm
-DECL GLOBAL REAL width_offset_p1=0.0
-;otstupy nachala i konca shva, mm
-DECL GLOBAL REAL Weld_ofs_start_p1=0.0
-DECL GLOBAL REAL Weld_ofs_end_p1=0.0
-;rospusk: svoi otstupy i katety dlya nizhnih i verhnih shvov
-DECL GLOBAL REAL Weld_ofs_start_down_p1=0.0
-DECL GLOBAL REAL Weld_ofs_end_down_p1=0.0
-DECL GLOBAL REAL Weld_ofs_start_up_p1=0.0
-DECL GLOBAL REAL Weld_ofs_end_up_p1=0.0
+DECL GLOBAL INT otverstie_ploshadki_p1=1
+;na skolko mm sdvinut pervyy poisk k rebru (dlya uzkogo poyasa)
+DECL GLOBAL REAL sdvig_poiska_k_rebru_p1=0.0
+;nizhniy poyas: katet i otstup shva ot kraev detali, mm
 DECL GLOBAL REAL katet_niz_p1=6.00000
+DECL GLOBAL REAL otstup_svarki_niz_p1=0.0
+;verhniy poyas (tolko 2tawr)
 DECL GLOBAL REAL katet_verh_p1=6.00000
+DECL GLOBAL REAL otstup_svarki_verh_p1=0.0
 
-;Pozicioner 2
-DECL GLOBAL REAL katet_p2=7.00000
-DECL GLOBAL REAL detal_len_p2=2775.00
-DECL GLOBAL REAL detal_height_p2=700.000
+;Pozicioner 2 (poz2_1tawr, poz2_2tawr)
+DECL GLOBAL REAL detal_dlina_p2=2775.00
+DECL GLOBAL REAL detal_visota_p2=700.000
 ;nomer otverstiya, v kotoroe vstavlena ploshchadka
-DECL GLOBAL INT rig_pos2=1
-;uzkiy poyas: sdvig pervogo poiska blizhe k rebru, mm
-DECL GLOBAL REAL width_offset_p2=0.0
-;otstupy nachala i konca shva, mm
-DECL GLOBAL REAL Weld_ofs_start_p2=0.0
-DECL GLOBAL REAL Weld_ofs_end_p2=0.0
-;rospusk: svoi otstupy i katety dlya nizhnih i verhnih shvov
-DECL GLOBAL REAL Weld_ofs_start_down_p2=0.0
-DECL GLOBAL REAL Weld_ofs_end_down_p2=0.0
-DECL GLOBAL REAL Weld_ofs_start_up_p2=0.0
-DECL GLOBAL REAL Weld_ofs_end_up_p2=0.0
+DECL GLOBAL INT otverstie_ploshadki_p2=1
+;na skolko mm sdvinut pervyy poisk k rebru (dlya uzkogo poyasa)
+DECL GLOBAL REAL sdvig_poiska_k_rebru_p2=0.0
+;nizhniy poyas: katet i otstup shva ot kraev detali, mm
 DECL GLOBAL REAL katet_niz_p2=6.00000
+DECL GLOBAL REAL otstup_svarki_niz_p2=0.0
+;verhniy poyas (tolko 2tawr)
 DECL GLOBAL REAL katet_verh_p2=6.00000
+DECL GLOBAL REAL otstup_svarki_verh_p2=0.0
 
 ENDDAT
