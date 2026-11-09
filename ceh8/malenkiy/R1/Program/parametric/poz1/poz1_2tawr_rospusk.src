@@ -1,10 +1,9 @@
 &ACCESS RVP
-&REL 6
+&REL 10
 &PARAM EDITMASK = *
 &PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
-&PARAM DISKPATH = KRC:\R1\Program\parametric\Poz_2_rospusk
-DEF Poz_2_2T_mod_rospusk( )
-
+&PARAM DISKPATH = KRC:\R1\Program\parametric\Poz_1_rospusk
+DEF poz1_2tawr_rospusk( )
 ;VARS2
 ;FOLD VARS
 DECL REAL grow_sign, extra_len, hole_shift, upper_shift, start_shift_down, end_shift_down, start_shift_up, end_shift_up
@@ -25,27 +24,27 @@ DECL REAL grow_sign, extra_len, hole_shift, upper_shift, start_shift_down, end_s
 
 ; nastroyka kateta
 WDAT1 = DWDAT1
-WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_niz_p2)
-WDAT1.Weave.Length = Tawr_Weave_Len(katet_niz_p2)
+WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_niz_p1)
+WDAT1.Weave.Length = Tawr_Weave_Len(katet_niz_p1)
 WDAT3 = DWDAT1
-WDAT3.Weld.Velocity = Tawr_Weld_Vel(katet_verh_p2)
-WDAT3.Weave.Length = Tawr_Weave_Len(katet_verh_p2)
+WDAT3.Weld.Velocity = Tawr_Weld_Vel(katet_verh_p1)
+WDAT3.Weave.Length = Tawr_Weave_Len(katet_verh_p1)
 WDAT5 = WDAT1
 WDAT7 = WDAT3
 
-; detal izmenyetsa v storonu -Y
-grow_sign = -1
-extra_len = detal_len_p2 - TAWR_ORIG_LEN
+; detal izmenyetsa v storonu +Y
+grow_sign = 1
+extra_len = detal_len_p1 - TAWR_ORIG_LEN
 ; otverstie ploshadki - naskolko vishe/nizhe etalona
-hole_shift = TAWR_HOLE_STEP * (TAWR_REF_HOLE - rig_pos2)
+hole_shift = TAWR_HOLE_STEP * (TAWR_REF_HOLE - rig_pos1)
 ; verhniy poyas posle povorota na 180 zavisit ot vysoty
-upper_shift = detal_height_p2 - (TAWR_ORIG_HEIGHT + hole_shift)
+upper_shift = detal_height_p1 - (TAWR_ORIG_HEIGHT + hole_shift)
 
 ; nachalo shva - tolko otstup, konec - otstup + raznica dlin
-start_shift_down = grow_sign * Weld_ofs_start_down_p2
-end_shift_down = grow_sign * (extra_len - Weld_ofs_end_down_p2)
-start_shift_up = grow_sign * Weld_ofs_start_up_p2
-end_shift_up = grow_sign * (extra_len - Weld_ofs_end_up_p2)
+start_shift_down = grow_sign * Weld_ofs_start_down_p1
+end_shift_down = grow_sign * (extra_len - Weld_ofs_end_down_p1)
+start_shift_up = grow_sign * Weld_ofs_start_up_p1
+end_shift_up = grow_sign * (extra_len - Weld_ofs_end_up_p1)
 
 ; tochki svarki
 Tawr_Place_Point(XW2_1, DXW2_1, start_shift_down, TAWR_H2_DIR, hole_shift)
@@ -176,23 +175,24 @@ VCD12 = DVCD12
 Tawr_Move_Frame(VCD12.Ref_W, VCD12.Ref_W, TAWR_H1_DIR, upper_shift)
 
 ; uzkiy poyas - perviy poisk blizhe k rebru
-Tawr_Move_Point(XS1_4, XS1_4, TAWR_H1_DIR, -width_offset_p2)
-Tawr_Move_Point(XS1_5, XS1_5, TAWR_H1_DIR, -width_offset_p2)
-Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H1_DIR, -width_offset_p2)
-Tawr_Move_Point(XS3_4, XS3_4, TAWR_H1_DIR, -width_offset_p2)
-Tawr_Move_Point(XS3_5, XS3_5, TAWR_H1_DIR, -width_offset_p2)
-Tawr_Move_Frame(VCD4.Ref_W, VCD4.Ref_W, TAWR_H1_DIR, -width_offset_p2)
-Tawr_Move_Point(XS5_4, XS5_4, TAWR_H2_DIR, -width_offset_p2)
-Tawr_Move_Point(XS5_5, XS5_5, TAWR_H2_DIR, -width_offset_p2)
-Tawr_Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H2_DIR, -width_offset_p2)
-Tawr_Move_Point(XS7_4, XS7_4, TAWR_H2_DIR, -width_offset_p2)
-Tawr_Move_Point(XS7_5, XS7_5, TAWR_H2_DIR, -width_offset_p2)
-Tawr_Move_Frame(VCD10.Ref_W, VCD10.Ref_W, TAWR_H2_DIR, -width_offset_p2)
+Tawr_Move_Point(XS1_4, XS1_4, TAWR_H1_DIR, -width_offset_p1)
+Tawr_Move_Point(XS1_5, XS1_5, TAWR_H1_DIR, -width_offset_p1)
+Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H1_DIR, -width_offset_p1)
+Tawr_Move_Point(XS3_4, XS3_4, TAWR_H1_DIR, -width_offset_p1)
+Tawr_Move_Point(XS3_5, XS3_5, TAWR_H1_DIR, -width_offset_p1)
+Tawr_Move_Frame(VCD4.Ref_W, VCD4.Ref_W, TAWR_H1_DIR, -width_offset_p1)
+Tawr_Move_Point(XS5_4, XS5_4, TAWR_H2_DIR, -width_offset_p1)
+Tawr_Move_Point(XS5_5, XS5_5, TAWR_H2_DIR, -width_offset_p1)
+Tawr_Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H2_DIR, -width_offset_p1)
+Tawr_Move_Point(XS7_4, XS7_4, TAWR_H2_DIR, -width_offset_p1)
+Tawr_Move_Point(XS7_5, XS7_5, TAWR_H2_DIR, -width_offset_p1)
+Tawr_Move_Frame(VCD10.Ref_W, VCD10.Ref_W, TAWR_H2_DIR, -width_offset_p1)
 
 ;ENDFOLD
 
 
 ptp $axis_act
+
 ;FOLD PTP 1 Vel= 100.0 % PDAT1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:1, 3:C_DIS, 5:100.0, 7:PDAT1
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT1
@@ -213,22 +213,13 @@ SET_CD_PARAMS (0)
 PTP X2 C_DIS
 ;ENDFOLD
 
-;FOLD PTP 3 Vel= 100.0 % PDAT3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:3, 3:C_DIS, 5:100.0, 7:PDAT3
+;FOLD PTP 3 Vel= 25.0 % PDAT3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:3, 3:C_DIS, 5:25.0, 7:PDAT3
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT3
 FDAT_ACT=F3
-BAS(#PTP_PARAMS,100.0)
+BAS(#PTP_PARAMS,25.0)
 SET_CD_PARAMS (0)
 PTP X3 C_DIS
-;ENDFOLD
-
-;FOLD PTP 4 Vel= 100.0 % PDAT4 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:4, 3:C_DIS, 5:100.0, 7:PDAT4
-$BWDSTART = FALSE
-PDAT_ACT=PPDAT4
-FDAT_ACT=F4
-BAS(#PTP_PARAMS,100.0)
-SET_CD_PARAMS (0)
-PTP X4 C_DIS
 ;ENDFOLD
 
 ;Path S1
@@ -401,12 +392,13 @@ TS_CorrOff()
 
 ;Path W2
 
-;FOLD TouchSense Corr 3D CD1 CD2 CD3 ;%{PE}
+;FOLD TouchSense Corr 3 CD1 CD2 CD3;%{E}
 ;FOLD Parameters Corr 3D ;%{h}
 ;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD1;Correction2D=CD2;Correction3D=CD3
 ;ENDFOLD
 TS_BC6DCalc(VCD1, TSg_CD0, TSg_CD0, VCD2, TSg_CD0, VCD3)
 ;ENDFOLD
+
 ;FOLD PTP W2_1 Vel= 50.0 % PDATW2_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:W2_1, 3:C_DIS, 5:50.0, 7:PDATW2_1
 $BWDSTART = FALSE
 PDAT_ACT=PPDATW2_1
@@ -453,7 +445,7 @@ ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WW2_4)
 
 ;FOLD ARCOFF WDAT2 LIN W2_5 CPDATW2_5 Tool[1] Base[10];%{PE}
 ;FOLD Parameters ;%{h}
-;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_5; Kuka.VelocityPath=0.0055; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT2
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT2
 ;ENDFOLD
 $BWDSTART = FALSE
 LDAT_ACT = LCPDATW2_5
@@ -500,6 +492,16 @@ LIN XW2_8 C_DIS C_DIS
 ;ENDFOLD
 TS_CorrOff()
 ;ENDFOLD
+
+;FOLD PTP 4 Vel= 25.0 % PDAT4 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:4, 3:C_DIS, 5:25.0, 7:PDAT4
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT4
+FDAT_ACT=F4
+BAS(#PTP_PARAMS,25.0)
+SET_CD_PARAMS (0)
+PTP X4 C_DIS
+;ENDFOLD
+
 ;FOLD PTP 5 Vel= 100.0 % PDAT5 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:5, 3:C_DIS, 5:100.0, 7:PDAT5
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT5
@@ -508,6 +510,7 @@ BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X5 C_DIS
 ;ENDFOLD
+ochistka_mod()
 
 ;FOLD PTP 6 Vel= 100.0 % PDAT6 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:6, 3:C_DIS, 5:100.0, 7:PDAT6
 $BWDSTART = FALSE
@@ -517,24 +520,14 @@ BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X6 C_DIS
 ;ENDFOLD
-ochistka_mod()
-ptp $axis_act
-;FOLD PTP 7 Vel= 100.0 % PDAT7 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:7, 3:C_DIS, 5:100.0, 7:PDAT7
+
+;FOLD PTP 7 Vel= 25.0 % PDAT7 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:7, 3:C_DIS, 5:25.0, 7:PDAT7
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT7
 FDAT_ACT=F7
-BAS(#PTP_PARAMS,100.0)
+BAS(#PTP_PARAMS,25.0)
 SET_CD_PARAMS (0)
 PTP X7 C_DIS
-;ENDFOLD
-
-;FOLD PTP 8 Vel= 100.0 % PDAT8 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:8, 3:C_DIS, 5:100.0, 7:PDAT8
-$BWDSTART = FALSE
-PDAT_ACT=PPDAT8
-FDAT_ACT=F8
-BAS(#PTP_PARAMS,100.0)
-SET_CD_PARAMS (0)
-PTP X8 C_DIS
 ;ENDFOLD
 
 ;Path S3
@@ -707,12 +700,13 @@ TS_CorrOff()
 
 ;Path W4
 
-;FOLD TouchSense Corr 3D CD4 CD5 CD6 ;%{PE}
+;FOLD TouchSense Corr 3 CD4 CD5 CD6;%{E}
 ;FOLD Parameters Corr 3D ;%{h}
 ;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD4;Correction2D=CD5;Correction3D=CD6
 ;ENDFOLD
 TS_BC6DCalc(VCD4, TSg_CD0, TSg_CD0, VCD5, TSg_CD0, VCD6)
 ;ENDFOLD
+
 ;FOLD PTP W4_1 Vel= 50.0 % PDATW4_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:W4_1, 3:C_DIS, 5:50.0, 7:PDATW4_1
 $BWDSTART = FALSE
 PDAT_ACT=PPDATW4_1
@@ -759,7 +753,7 @@ ArcMainNG(#ArcOnAfterMoveStd, WDAT3, WW4_4)
 
 ;FOLD ARCOFF WDAT4 LIN W4_5 CPDATW4_5 Tool[1] Base[10];%{PE}
 ;FOLD Parameters ;%{h}
-;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W4_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW4_5; Kuka.VelocityPath=0.0055; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT4
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W4_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW4_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT4
 ;ENDFOLD
 $BWDSTART = FALSE
 LDAT_ACT = LCPDATW4_5
@@ -806,6 +800,16 @@ LIN XW4_8 C_DIS C_DIS
 ;ENDFOLD
 TS_CorrOff()
 ;ENDFOLD
+
+;FOLD PTP 8 Vel= 25.0 % PDAT8 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:8, 3:C_DIS, 5:25.0, 7:PDAT8
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT8
+FDAT_ACT=F8
+BAS(#PTP_PARAMS,25.0)
+SET_CD_PARAMS (0)
+PTP X8 C_DIS
+;ENDFOLD
+
 ;FOLD PTP 9 Vel= 100.0 % PDAT9 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:9, 3:C_DIS, 5:100.0, 7:PDAT9
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT9
@@ -814,6 +818,7 @@ BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X9 C_DIS
 ;ENDFOLD
+ochistka_mod()
 
 ;FOLD PTP 10 Vel= 100.0 % PDAT10 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:10, 3:C_DIS, 5:100.0, 7:PDAT10
 $BWDSTART = FALSE
@@ -823,24 +828,14 @@ BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X10 C_DIS
 ;ENDFOLD
-ochistka_mod()
 
-;FOLD PTP 11 Vel= 100.0 % PDAT11 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:11, 3:C_DIS, 5:100.0, 7:PDAT11
+;FOLD PTP 11 Vel= 25.0 % PDAT11 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:11, 3:C_DIS, 5:25.0, 7:PDAT11
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT11
 FDAT_ACT=F11
-BAS(#PTP_PARAMS,100.0)
+BAS(#PTP_PARAMS,25.0)
 SET_CD_PARAMS (0)
 PTP X11 C_DIS
-;ENDFOLD
-
-;FOLD PTP 12 Vel= 100.0 % PDAT12 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:12, 3:C_DIS, 5:100.0, 7:PDAT12
-$BWDSTART = FALSE
-PDAT_ACT=PPDAT12
-FDAT_ACT=F12
-BAS(#PTP_PARAMS,100.0)
-SET_CD_PARAMS (0)
-PTP X12 C_DIS
 ;ENDFOLD
 
 ;Path S5
@@ -1013,12 +1008,13 @@ TS_CorrOff()
 
 ;Path W6
 
-;FOLD TouchSense Corr 3D CD7 CD8 CD9 ;%{PE}
+;FOLD TouchSense Corr 3 CD7 CD8 CD9;%{E}
 ;FOLD Parameters Corr 3D ;%{h}
 ;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD7;Correction2D=CD8;Correction3D=CD9
 ;ENDFOLD
 TS_BC6DCalc(VCD7, TSg_CD0, TSg_CD0, VCD8, TSg_CD0, VCD9)
 ;ENDFOLD
+
 ;FOLD PTP W6_1 Vel= 50.0 % PDATW6_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:W6_1, 3:C_DIS, 5:50.0, 7:PDATW6_1
 $BWDSTART = FALSE
 PDAT_ACT=PPDATW6_1
@@ -1065,7 +1061,7 @@ ArcMainNG(#ArcOnAfterMoveStd, WDAT5, WW6_4)
 
 ;FOLD ARCOFF WDAT6 LIN W6_5 CPDATW6_5 Tool[1] Base[10];%{PE}
 ;FOLD Parameters ;%{h}
-;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W6_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW6_5; Kuka.VelocityPath=0.0055; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT6
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W6_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW6_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT6
 ;ENDFOLD
 $BWDSTART = FALSE
 LDAT_ACT = LCPDATW6_5
@@ -1112,14 +1108,25 @@ LIN XW6_8 C_DIS C_DIS
 ;ENDFOLD
 TS_CorrOff()
 ;ENDFOLD
-;FOLD PTP 13 Vel= 100.0 % PDAT13 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:13, 3:C_DIS, 5:100.0, 7:PDAT13
+
+;FOLD PTP 12 Vel= 100.0 % PDAT12 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:12, 3:C_DIS, 5:100.0, 7:PDAT12
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT12
+FDAT_ACT=F12
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X12 C_DIS
+;ENDFOLD
+
+;FOLD PTP 13 Vel= 25.0 % PDAT13 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:13, 3:C_DIS, 5:25.0, 7:PDAT13
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT13
 FDAT_ACT=F13
-BAS(#PTP_PARAMS,100.0)
+BAS(#PTP_PARAMS,25.0)
 SET_CD_PARAMS (0)
 PTP X13 C_DIS
 ;ENDFOLD
+ochistka_mod()
 
 ;FOLD PTP 14 Vel= 100.0 % PDAT14 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:14, 3:C_DIS, 5:100.0, 7:PDAT14
 $BWDSTART = FALSE
@@ -1129,24 +1136,14 @@ BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X14 C_DIS
 ;ENDFOLD
-ochistka_mod()
 
-;FOLD PTP 15 Vel= 100.0 % PDAT15 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:15, 3:C_DIS, 5:100.0, 7:PDAT15
+;FOLD PTP 15 Vel= 25.0 % PDAT15 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:15, 3:C_DIS, 5:25.0, 7:PDAT15
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT15
 FDAT_ACT=F15
-BAS(#PTP_PARAMS,100.0)
+BAS(#PTP_PARAMS,25.0)
 SET_CD_PARAMS (0)
 PTP X15 C_DIS
-;ENDFOLD
-
-;FOLD PTP 16 Vel= 100.0 % PDAT16 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:16, 3:C_DIS, 5:100.0, 7:PDAT16
-$BWDSTART = FALSE
-PDAT_ACT=PPDAT16
-FDAT_ACT=F16
-BAS(#PTP_PARAMS,100.0)
-SET_CD_PARAMS (0)
-PTP X16 C_DIS
 ;ENDFOLD
 
 ;Path S7
@@ -1178,7 +1175,7 @@ SET_CD_PARAMS (0)
 LIN XS7_3 C_DIS C_DIS
 ;ENDFOLD
 
-;FOLD LIN S7_4 Vel= 0.w06 m/s CPDATS7_4 TouchSense SEARCH VIA S7_5 CD10 SP10 Tool[1] Base[10] ;%{PE}
+;FOLD LIN S7_4 Vel= 0.06 m/s CPDATS7_4 TouchSense SEARCH VIA S7_5 CD10 SP10 Tool[1] Base[10] ;%{PE}
 ;FOLD Parameters ;%{h}
 ;Params IlfProvider=kukaroboter.touchsense.searchlin; Kuka.PointName=S7_4; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATS7_4; Kuka.VelocityPath=0.06; Kuka.MovementParameterFieldEnabled=True; MoveType=LIN
 ;FOLD Parameters TouchSense ;%{h}
@@ -1319,12 +1316,13 @@ TS_CorrOff()
 
 ;Path W8
 
-;FOLD TouchSense Corr 3D CD10 CD11 CD12 ;%{PE}
+;FOLD TouchSense Corr 3 CD10 CD11 CD12;%{E}
 ;FOLD Parameters Corr 3D ;%{h}
 ;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD10;Correction2D=CD11;Correction3D=CD12
 ;ENDFOLD
 TS_BC6DCalc(VCD10, TSg_CD0, TSg_CD0, VCD11, TSg_CD0, VCD12)
 ;ENDFOLD
+
 ;FOLD PTP W8_1 Vel= 50.0 % PDATW8_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:W8_1, 3:C_DIS, 5:50.0, 7:PDATW8_1
 $BWDSTART = FALSE
 PDAT_ACT=PPDATW8_1
@@ -1371,7 +1369,7 @@ ArcMainNG(#ArcOnAfterMoveStd, WDAT7, WW8_4)
 
 ;FOLD ARCOFF WDAT8 LIN W8_5 CPDATW8_5 Tool[1] Base[10];%{PE}
 ;FOLD Parameters ;%{h}
-;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W8_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW8_5; Kuka.VelocityPath=0.0055; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT8
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W8_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW8_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT8
 ;ENDFOLD
 $BWDSTART = FALSE
 LDAT_ACT = LCPDATW8_5
@@ -1418,6 +1416,16 @@ LIN XW8_8 C_DIS C_DIS
 ;ENDFOLD
 TS_CorrOff()
 ;ENDFOLD
+
+;FOLD PTP 16 Vel= 25.0 % PDAT16 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:16, 3:C_DIS, 5:25.0, 7:PDAT16
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT16
+FDAT_ACT=F16
+BAS(#PTP_PARAMS,25.0)
+SET_CD_PARAMS (0)
+PTP X16 C_DIS
+;ENDFOLD
+
 ;FOLD PTP 17 Vel= 100.0 % PDAT17 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:17, 3:C_DIS, 5:100.0, 7:PDAT17
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT17
@@ -1426,6 +1434,7 @@ BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X17 C_DIS
 ;ENDFOLD
+ochistka_mod()
 
 ;FOLD PTP 18 Vel= 100.0 % PDAT18 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:18, 3:C_DIS, 5:100.0, 7:PDAT18
 $BWDSTART = FALSE
@@ -1434,25 +1443,6 @@ FDAT_ACT=F18
 BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X18 C_DIS
-;ENDFOLD
-
-;FOLD PTP 19 Vel= 100.0 % PDAT19 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:19, 3:C_DIS, 5:100.0, 7:PDAT19
-$BWDSTART = FALSE
-PDAT_ACT=PPDAT19
-FDAT_ACT=F19
-BAS(#PTP_PARAMS,100.0)
-SET_CD_PARAMS (0)
-PTP X19 C_DIS
-;ENDFOLD
-ochistka_mod()
-
-;FOLD PTP 20 Vel= 100.0 % PDAT20 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:20, 3:C_DIS, 5:100.0, 7:PDAT20
-$BWDSTART = FALSE
-PDAT_ACT=PPDAT20
-FDAT_ACT=F20
-BAS(#PTP_PARAMS,100.0)
-SET_CD_PARAMS (0)
-PTP X20 C_DIS
 ;ENDFOLD
 
 END

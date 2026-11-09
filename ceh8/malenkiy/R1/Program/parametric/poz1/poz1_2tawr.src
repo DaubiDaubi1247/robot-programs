@@ -3,7 +3,7 @@
 &PARAM EDITMASK = *
 &PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
 &PARAM DISKPATH = KRC:\R1\Program\parametric\Poz_1\2TAWR_POz1TEST
-DEF POZ1_2TAWR( )
+DEF poz1_2tawr( )
 ;VARS2
 ;FOLD VARS
 DECL REAL grow_sign, extra_len, hole_shift, upper_shift, start_shift_down, end_shift_down, start_shift_up, end_shift_up
