@@ -25,9 +25,9 @@ GLOBAL DEF Tawr_Move_Along_Part(pnt:OUT, ref_pnt:IN, shift:IN)
   DECL E6POS pnt, ref_pnt
   DECL REAL shift
 
-  pnt.X = ref_pnt.X + TAWR_DIR_LEN.X * shift
-  pnt.Y = ref_pnt.Y + TAWR_DIR_LEN.Y * shift
-  pnt.Z = ref_pnt.Z + TAWR_DIR_LEN.Z * shift
+  pnt.X = ref_pnt.X + TAWR_AXIS_LEN.X * shift
+  pnt.Y = ref_pnt.Y + TAWR_AXIS_LEN.Y * shift
+  pnt.Z = ref_pnt.Z + TAWR_AXIS_LEN.Z * shift
   pnt.E1 = ref_pnt.E1 - shift
   IF pnt.E1 > TAWR_E1_MAX THEN
     pnt.E1 = TAWR_E1_MAX
