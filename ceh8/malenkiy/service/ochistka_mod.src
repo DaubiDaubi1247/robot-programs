@@ -1,0 +1,150 @@
+&ACCESS RVO1
+&REL 2683
+&PARAM EDITMASK = *
+&PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
+&PARAM DISKPATH = KRC:\R1\Program\service
+DEF ochistka_mod( )
+;FOLD INI;%{PE}
+  ;FOLD BASISTECH INI
+    GLOBAL INTERRUPT DECL 3 WHEN $STOPMESS==TRUE DO IR_STOPM ( )
+    INTERRUPT ON 3 
+    BAS (#INITMOV,0 )
+  ;ENDFOLD (BASISTECH INI)
+  ;FOLD USER INI
+    ;Make your modifications here
+
+  ;ENDFOLD (USER INI)
+;ENDFOLD (INI)
+$ASYNC_AXIS='B0010'
+
+E1_POS = $AXIS_ACT_MEAS.E1
+BASE_DATA[11].Y = -E1_POS
+XP1.E1 = E1_POS
+XP2.E1 = E1_POS
+XP3.E1 = E1_POS
+XP4.E1 = E1_POS
+XP5.E1 = E1_POS
+XP6.E1 = E1_POS
+XP7.E1 = E1_POS
+XP8.E1 = E1_POS
+XP9.E1 = E1_POS
+XP11.E1 = E1_POS
+XP12.E1 = E1_POS
+XP13.E1 = E1_POS
+XP14.E1 = E1_POS
+XP15.E1 = E1_POS
+XP16.E1 = E1_POS
+XP17.E1 = E1_POS
+;FOLD PTP P1 CONT Vel=25 % PDAT1 Tool[1]:svarka Base[11];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P1, 3:C_DIS, 5:25, 7:PDAT1
+$BWDSTART=FALSE
+PDAT_ACT=PPDAT1
+FDAT_ACT=FP1
+BAS(#PTP_PARAMS,25)
+PTP XP1 C_DIS
+;ENDFOLD
+;FOLD LIN P2 Vel=2 m/s CPDAT1 Tool[1]:svarka Base[11];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:P2, 3:, 5:2, 7:CPDAT1
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT1
+FDAT_ACT=FP2
+BAS(#CP_PARAMS,2)
+LIN XP2 
+;ENDFOLD
+;FOLD PULSE 2011 '' State=True  Time=0.9 sec ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.logics.out.pulse; Kuka.Logics.Io=2011; Kuka.Logics.IoName=; Kuka.Logics.State=True; Kuka.Logics.Cont=False; Kuka.Logics.Time=0.9
+;ENDFOLD
+PULSE($OUT[2011], TRUE, 0.9)
+;ENDFOLD
+;FOLD LIN P3 Vel=0.2 m/s CPDAT2 Tool[1]:svarka Base[11];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:P3, 3:, 5:0.2, 7:CPDAT2
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT2
+FDAT_ACT=FP3
+BAS(#CP_PARAMS,0.2)
+LIN XP3 
+;ENDFOLD
+;FOLD PULSE 1 '' State=True  Time=1.5 sec ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.logics.out.pulse; Kuka.Logics.Io=1; Kuka.Logics.IoName=; Kuka.Logics.State=True; Kuka.Logics.Cont=False; Kuka.Logics.Time=1.5
+;ENDFOLD
+PULSE($OUT[1], TRUE, 1.5)
+;ENDFOLD
+;FOLD WAIT Time=1.8 sec;%{PE}%R 8.3.48,%MKUKATPBASIS,%CWAIT,%VWAIT,%P 3:1.8
+WAIT SEC 1.8
+;ENDFOLD
+;FOLD PULSE 1 '' State=True  Time=3.0 sec ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.logics.out.pulse; Kuka.Logics.Io=1; Kuka.Logics.IoName=; Kuka.Logics.State=True; Kuka.Logics.Cont=False; Kuka.Logics.Time=3.0
+;ENDFOLD
+PULSE($OUT[1], TRUE, 3.0)
+;ENDFOLD
+;FOLD WAIT Time=5 sec;%{PE}%R 8.3.48,%MKUKATPBASIS,%CWAIT,%VWAIT,%P 3:5
+WAIT SEC 5
+;ENDFOLD
+;FOLD LIN P4 Vel=0.5 m/s CPDAT3 Tool[1]:svarka Base[11];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:P4, 3:, 5:0.5, 7:CPDAT3
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT3
+FDAT_ACT=FP4
+BAS(#CP_PARAMS,0.5)
+LIN XP4 
+;ENDFOLD
+;FOLD LIN P5 Vel=0.5 m/s CPDAT4 Tool[1]:svarka Base[11];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:P5, 3:, 5:0.5, 7:CPDAT4
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT4
+FDAT_ACT=FP5
+BAS(#CP_PARAMS,0.5)
+LIN XP5 
+;ENDFOLD
+;FOLD PULSE 2010 '' State=True  Time=1.2 sec ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.logics.out.pulse; Kuka.Logics.Io=2010; Kuka.Logics.IoName=; Kuka.Logics.State=True; Kuka.Logics.Cont=False; Kuka.Logics.Time=1.2
+;ENDFOLD
+PULSE($OUT[2010], TRUE, 1.2)
+;ENDFOLD
+;FOLD LIN P6 Vel=0.2 m/s CPDAT5 Tool[1]:svarka Base[11];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:P6, 3:, 5:0.2, 7:CPDAT5
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT5
+FDAT_ACT=FP6
+BAS(#CP_PARAMS,0.2)
+LIN XP6 
+;ENDFOLD
+;FOLD LIN P7 Vel=0.2 m/s CPDAT6 Tool[1]:svarka Base[11] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=P7; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDAT6; Kuka.VelocityPath=0.2; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDAT6
+FDAT_ACT = FP7
+BAS(#CP_PARAMS, 0.2)
+SET_CD_PARAMS (0)
+LIN XP7
+;ENDFOLD
+;FOLD PULSE 2011 '' State=True  Time=0.6 sec ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.logics.out.pulse; Kuka.Logics.Io=2011; Kuka.Logics.IoName=; Kuka.Logics.State=True; Kuka.Logics.Cont=False; Kuka.Logics.Time=0.6
+;ENDFOLD
+PULSE($OUT[2011], TRUE, 0.6)
+;ENDFOLD
+;FOLD LIN P8 Vel=0.1 m/s CPDAT7 Tool[1]:svarka Base[11];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:P8, 3:, 5:0.1, 7:CPDAT7
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT7
+FDAT_ACT=FP8
+BAS(#CP_PARAMS,0.1)
+LIN XP8 
+;ENDFOLD
+;FOLD LIN P9 Vel=0.5 m/s CPDAT8 Tool[1]:svarka Base[11];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:P9, 3:, 5:0.5, 7:CPDAT8
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT8
+FDAT_ACT=FP9
+BAS(#CP_PARAMS,0.5)
+LIN XP9 
+;ENDFOLD
+;FOLD PTP P11 Vel=25 % PDAT3 Tool[1]:svarka Base[11];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P11, 3:, 5:25, 7:PDAT3
+$BWDSTART=FALSE
+PDAT_ACT=PPDAT3
+FDAT_ACT=FP11
+BAS(#PTP_PARAMS,25)
+PTP XP11 
+;ENDFOLD
+$ASYNC_AXIS='B0000'
+BASE_DATA[11].Y = 0
+END
