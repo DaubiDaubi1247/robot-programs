@@ -4,7 +4,6 @@
 &PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
 &PARAM DISKPATH = KRC:\R1\Program\parametric\Poz_2\GOTOVO 2TAWR
 DEF poz2_2tawr( )
-
 ;VARS2
 ;FOLD VARS
 ;lower/upper - nizhniy/verhniy poyas

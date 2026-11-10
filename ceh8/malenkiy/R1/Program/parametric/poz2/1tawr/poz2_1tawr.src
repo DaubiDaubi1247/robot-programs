@@ -4,10 +4,9 @@
 &PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
 &PARAM DISKPATH = KRC:\R1\Program\parametric\Poz_2\1 TAWR
 DEF poz2_1tawr( )
-
 ;VARS2
 ;FOLD VARS
-;lower/upper - nizhniy/verhniy poyas
+;lower - nizhniy poyas
 DECL REAL diff_len, shift_height_lower, shift_start_lower, shift_end_lower
 ;ENDFOLD
 

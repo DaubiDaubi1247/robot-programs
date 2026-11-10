@@ -6,7 +6,7 @@
 DEF poz1_1tawr( )
 ;VARS2
 ;FOLD VARS
-;lower/upper - nizhniy/verhniy poyas
+;lower - nizhniy poyas
 DECL REAL diff_len, shift_height_lower, shift_start_lower, shift_end_lower
 ;ENDFOLD
 
