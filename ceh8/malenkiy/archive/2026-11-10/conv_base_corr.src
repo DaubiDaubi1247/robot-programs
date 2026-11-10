@@ -1,0 +1,20 @@
+﻿&ACCESS RVO
+&REL 8
+&PARAM EDITMASK = *
+DEFFCT FRAME conv_base_corr(base_frame:out, tube_len:in)
+   DECL FRAME base_frame, tmp_frame, rot_frame
+   DECL REAL tube_len
+   rot_frame = $NULLFRAME
+   rot_frame.a = $AXIS_ACT.E2
+   tmp_frame = MACHINE_DEF[2].ROOT:$ET2_TA1KR:rot_frame
+   tmp_frame.X = 0
+   tmp_frame.Y = 0
+   tmp_frame.Z = 0
+   base_frame.Z = 0;base_frame.Z - tube_len * 0.002
+   base_frame.x=0
+   base_frame = INV_POS(tmp_frame):base_frame
+   base_frame.a=0
+   base_frame.b=0
+   base_frame.c=0
+   return base_frame
+ENDFCT
