@@ -1,12 +1,13 @@
 &ACCESS RVP
-&REL 30
+&REL 189
 &PARAM EDITMASK = *
 &PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
-&PARAM DISKPATH = KRC:\R1\Program\parametric\Poz_1\1TAWR_POZ1
-DEF POZ1_1TAWR( )
+&PARAM DISKPATH = KRC:\R1\Program\parametric\Poz_2\1 TAWR
+DEF poz2_1tawr( )
 ;VARS2
 ;FOLD VARS
-DECL REAL len_sign, len_diff, rig_offset, height_diff, start_lo, end_lo
+;lower - nizhniy poyas
+DECL REAL diff_len, shift_height_lower, shift_start_lower, shift_end_lower
 ;ENDFOLD
 
 ;FOLD INI;%{PE}
@@ -22,99 +23,98 @@ DECL REAL len_sign, len_diff, rig_offset, height_diff, start_lo, end_lo
 
 ;FOLD Recalc length
 
+; nastroyka kateta
 WDAT1 = DWDAT1
-WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_p1)
-WDAT1.Weave.Length = Tawr_Weave_Len(katet_p1)
+WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_niz_p2)
+WDAT1.Weave.Length = Tawr_Weave_Len(katet_niz_p2)
 WDAT5 = WDAT1
 
-; Positioner 1: the part length grows towards +Y
-len_sign = 1
-len_diff = detal_len_p1 - TAWR_ORIG_LEN
-rig_offset = TAWR_RIG_STEP - (TAWR_RIG_STEP * rig_pos1)
-height_diff = detal_height_p1 - (TAWR_ORIG_HEIGHT + rig_offset)
+diff_len = detal_dlina_p2 - TAWR_ORIG_LEN
+; otverstie ploshadki - naskolko vishe/nizhe etalona
+shift_height_lower = TAWR_HOLE_STEP * (TAWR_ORIG_HOLE - otverstie_ploshadki_p2)
 
-start_lo = len_sign * Weld_offset1_p1
-end_lo = len_sign * (len_diff - Weld_offset2_p1)
+; nachalo shva - tolko rospusk, konec = raznica dlin - rospusk
+shift_start_lower = TAWR_DIR_LEN_Y_POZ2 * rospusk_niz_p2
+shift_end_lower = TAWR_DIR_LEN_Y_POZ2 * (diff_len - rospusk_niz_p2)
 
-; === Weld points: start/end shift along the part, then fixture or part height ===
-Place_Point(XW2_1, DXW2_1, start_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_2, DXW2_2, start_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_3, DXW2_3, start_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_4, DXW2_4, start_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_5, DXW2_5, end_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_6, DXW2_6, end_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_7, DXW2_7, end_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_8, DXW2_8, end_lo, TAWR_H2_DIR, rig_offset)
+; tochki svarki
+Tawr_Place_Point(XW2_1, DXW2_1, shift_start_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_2, DXW2_2, shift_start_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_3, DXW2_3, shift_start_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_4, DXW2_4, shift_start_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_5, DXW2_5, shift_end_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_6, DXW2_6, shift_end_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_7, DXW2_7, shift_end_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_8, DXW2_8, shift_end_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
 
-Place_Point(XW6_1, DXW6_1, start_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_2, DXW6_2, start_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_3, DXW6_3, start_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_4, DXW6_4, start_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_5, DXW6_5, end_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_6, DXW6_6, end_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_7, DXW6_7, end_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_8, DXW6_8, end_lo, TAWR_H1_DIR, rig_offset)
+Tawr_Place_Point(XW6_1, DXW6_1, shift_start_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_2, DXW6_2, shift_start_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_3, DXW6_3, shift_start_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_4, DXW6_4, shift_start_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_5, DXW6_5, shift_end_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_6, DXW6_6, shift_end_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_7, DXW6_7, shift_end_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_8, DXW6_8, shift_end_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
 
-; === Search points: fixture or part height only ===
-Place_Point(XS1_1, DXS1_1, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_2, DXS1_2, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_3, DXS1_3, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_4, DXS1_4, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_5, DXS1_5, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_7, DXS1_7, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_8, DXS1_8, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_10, DXS1_10, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_11, DXS1_11, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_12, DXS1_12, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_14, DXS1_14, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_15, DXS1_15, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_16, DXS1_16, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_17, DXS1_17, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_18, DXS1_18, 0, TAWR_H2_DIR, rig_offset)
+; tochki poiska - tolko po vysote
+Tawr_Place_Point(XS1_1, DXS1_1, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_2, DXS1_2, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_3, DXS1_3, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_4, DXS1_4, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_5, DXS1_5, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_7, DXS1_7, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_8, DXS1_8, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_10, DXS1_10, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_11, DXS1_11, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_12, DXS1_12, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_14, DXS1_14, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_15, DXS1_15, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_16, DXS1_16, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_17, DXS1_17, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_18, DXS1_18, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
 
-Place_Point(XS5_1, DXS5_1, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_2, DXS5_2, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_3, DXS5_3, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_4, DXS5_4, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_5, DXS5_5, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_7, DXS5_7, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_8, DXS5_8, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_10, DXS5_10, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_11, DXS5_11, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_12, DXS5_12, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_14, DXS5_14, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_15, DXS5_15, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_16, DXS5_16, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_17, DXS5_17, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_18, DXS5_18, 0, TAWR_H1_DIR, rig_offset)
+Tawr_Place_Point(XS5_1, DXS5_1, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_2, DXS5_2, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_3, DXS5_3, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_4, DXS5_4, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_5, DXS5_5, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_7, DXS5_7, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_8, DXS5_8, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_10, DXS5_10, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_11, DXS5_11, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_12, DXS5_12, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_14, DXS5_14, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_15, DXS5_15, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_16, DXS5_16, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_17, DXS5_17, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_18, DXS5_18, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
 
-; === Search reference frames ===
+; Ref_W u VCD dvigaem vmeste s poiskom
 VCD1 = DVCD1
-Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H2_DIR, rig_offset)
+Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_DIR_DIAG_XP, shift_height_lower)
 VCD2 = DVCD2
-Move_Frame(VCD2.Ref_W, VCD2.Ref_W, TAWR_H2_DIR, rig_offset)
+Tawr_Move_Frame(VCD2.Ref_W, VCD2.Ref_W, TAWR_DIR_DIAG_XP, shift_height_lower)
 VCD3 = DVCD3
-Move_Frame(VCD3.Ref_W, VCD3.Ref_W, TAWR_H2_DIR, rig_offset)
+Tawr_Move_Frame(VCD3.Ref_W, VCD3.Ref_W, TAWR_DIR_DIAG_XP, shift_height_lower)
 VCD7 = DVCD7
-Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H1_DIR, rig_offset)
+Tawr_Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_DIR_DIAG_XN, shift_height_lower)
 VCD8 = DVCD8
-Move_Frame(VCD8.Ref_W, VCD8.Ref_W, TAWR_H1_DIR, rig_offset)
+Tawr_Move_Frame(VCD8.Ref_W, VCD8.Ref_W, TAWR_DIR_DIAG_XN, shift_height_lower)
 VCD9 = DVCD9
-Move_Frame(VCD9.Ref_W, VCD9.Ref_W, TAWR_H1_DIR, rig_offset)
+Tawr_Move_Frame(VCD9.Ref_W, VCD9.Ref_W, TAWR_DIR_DIAG_XN, shift_height_lower)
 
-; === Width correction of the first search point ===
-Move_Point_noEx(XS1_4, XS1_4, TAWR_H1_DIR, -width_offset)
-Move_Point_noEx(XS1_5, XS1_5, TAWR_H1_DIR, -width_offset)
-Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H1_DIR, -width_offset)
-Move_Point_noEx(XS5_4, XS5_4, TAWR_H2_DIR, -width_offset)
-Move_Point_noEx(XS5_5, XS5_5, TAWR_H2_DIR, -width_offset)
-Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H2_DIR, -width_offset)
+; uzkiy poyas - perviy poisk sdvigaem k rebru
+Tawr_Move_Point(XS1_4, XS1_4, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p2)
+Tawr_Move_Point(XS1_5, XS1_5, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p2)
+Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p2)
+Tawr_Move_Point(XS5_4, XS5_4, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p2)
+Tawr_Move_Point(XS5_5, XS5_5, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p2)
+Tawr_Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p2)
 
 ;ENDFOLD
 
 
 ptp $axis_act
-
 ;FOLD PTP 1 Vel= 100.0 % PDAT1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:1, 3:C_DIS, 5:100.0, 7:PDAT1
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT1
@@ -135,13 +135,22 @@ SET_CD_PARAMS (0)
 PTP X2 C_DIS
 ;ENDFOLD
 
-;FOLD PTP 3 Vel= 25.0 % PDAT3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:3, 3:C_DIS, 5:25.0, 7:PDAT3
+;FOLD PTP 3 Vel= 100.0 % PDAT3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:3, 3:C_DIS, 5:100.0, 7:PDAT3
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT3
 FDAT_ACT=F3
-BAS(#PTP_PARAMS,25.0)
+BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X3 C_DIS
+;ENDFOLD
+
+;FOLD PTP 4 Vel= 100.0 % PDAT4 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:4, 3:C_DIS, 5:100.0, 7:PDAT4
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT4
+FDAT_ACT=F4
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X4 C_DIS
 ;ENDFOLD
 
 ;Path S1
@@ -314,13 +323,12 @@ TS_CorrOff()
 
 ;Path W2
 
-;FOLD TouchSense Corr 3 CD1 CD2 CD3;%{E}
+;FOLD TouchSense Corr 3D CD1 CD2 CD3 ;%{PE}
 ;FOLD Parameters Corr 3D ;%{h}
 ;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD1;Correction2D=CD2;Correction3D=CD3
 ;ENDFOLD
 TS_BC6DCalc(VCD1, TSg_CD0, TSg_CD0, VCD2, TSg_CD0, VCD3)
 ;ENDFOLD
-
 ;FOLD PTP W2_1 Vel= 50.0 % PDATW2_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:W2_1, 3:C_DIS, 5:50.0, 7:PDATW2_1
 $BWDSTART = FALSE
 PDAT_ACT=PPDATW2_1
@@ -367,7 +375,7 @@ ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WW2_4)
 
 ;FOLD ARCOFF WDAT2 LIN W2_5 CPDATW2_5 Tool[1] Base[10];%{PE}
 ;FOLD Parameters ;%{h}
-;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT2
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_5; Kuka.VelocityPath=0.0055; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT2
 ;ENDFOLD
 $BWDSTART = FALSE
 LDAT_ACT = LCPDATW2_5
@@ -414,16 +422,6 @@ LIN XW2_8 C_DIS C_DIS
 ;ENDFOLD
 TS_CorrOff()
 ;ENDFOLD
-
-;FOLD PTP 4 Vel= 25.0 % PDAT4 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:4, 3:C_DIS, 5:25.0, 7:PDAT4
-$BWDSTART = FALSE
-PDAT_ACT=PPDAT4
-FDAT_ACT=F4
-BAS(#PTP_PARAMS,25.0)
-SET_CD_PARAMS (0)
-PTP X4 C_DIS
-;ENDFOLD
-
 ;FOLD PTP 5 Vel= 100.0 % PDAT5 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:5, 3:C_DIS, 5:100.0, 7:PDAT5
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT5
@@ -432,7 +430,6 @@ BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X5 C_DIS
 ;ENDFOLD
-ochistka_mod()
 
 ;FOLD PTP 6 Vel= 100.0 % PDAT6 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:6, 3:C_DIS, 5:100.0, 7:PDAT6
 $BWDSTART = FALSE
@@ -442,14 +439,24 @@ BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X6 C_DIS
 ;ENDFOLD
+ochistka_mod()
 
-;FOLD PTP 11 Vel= 25.0 % PDAT11 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:11, 3:C_DIS, 5:25.0, 7:PDAT11
+;FOLD PTP 7 Vel= 100.0 % PDAT7 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:7, 3:C_DIS, 5:100.0, 7:PDAT7
 $BWDSTART = FALSE
-PDAT_ACT=PPDAT11
-FDAT_ACT=F11
-BAS(#PTP_PARAMS,25.0)
+PDAT_ACT=PPDAT7
+FDAT_ACT=F7
+BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
-PTP X11 C_DIS
+PTP X7 C_DIS
+;ENDFOLD
+
+;FOLD PTP 12 Vel= 100.0 % PDAT12 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:12, 3:C_DIS, 5:100.0, 7:PDAT12
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT12
+FDAT_ACT=F12
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X12 C_DIS
 ;ENDFOLD
 
 ;Path S5
@@ -622,13 +629,12 @@ TS_CorrOff()
 
 ;Path W6
 
-;FOLD TouchSense Corr 3 CD7 CD8 CD9;%{E}
+;FOLD TouchSense Corr 3D CD7 CD8 CD9 ;%{PE}
 ;FOLD Parameters Corr 3D ;%{h}
 ;Params IlfProvider=KukaRoboter.TouchSense.Correction3D;Correction1D=CD7;Correction2D=CD8;Correction3D=CD9
 ;ENDFOLD
 TS_BC6DCalc(VCD7, TSg_CD0, TSg_CD0, VCD8, TSg_CD0, VCD9)
 ;ENDFOLD
-
 ;FOLD PTP W6_1 Vel= 50.0 % PDATW6_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:W6_1, 3:C_DIS, 5:50.0, 7:PDATW6_1
 $BWDSTART = FALSE
 PDAT_ACT=PPDATW6_1
@@ -675,7 +681,7 @@ ArcMainNG(#ArcOnAfterMoveStd, WDAT5, WW6_4)
 
 ;FOLD ARCOFF WDAT6 LIN W6_5 CPDATW6_5 Tool[1] Base[10];%{PE}
 ;FOLD Parameters ;%{h}
-;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W6_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW6_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT6
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W6_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW6_5; Kuka.VelocityPath=0.0055; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT6
 ;ENDFOLD
 $BWDSTART = FALSE
 LDAT_ACT = LCPDATW6_5
@@ -722,25 +728,14 @@ LIN XW6_8 C_DIS C_DIS
 ;ENDFOLD
 TS_CorrOff()
 ;ENDFOLD
-
-;FOLD PTP 12 Vel= 100.0 % PDAT12 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:12, 3:C_DIS, 5:100.0, 7:PDAT12
-$BWDSTART = FALSE
-PDAT_ACT=PPDAT12
-FDAT_ACT=F12
-BAS(#PTP_PARAMS,100.0)
-SET_CD_PARAMS (0)
-PTP X12 C_DIS
-;ENDFOLD
-
-;FOLD PTP 13 Vel= 25.0 % PDAT13 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:13, 3:C_DIS, 5:25.0, 7:PDAT13
+;FOLD PTP 13 Vel= 100.0 % PDAT13 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:13, 3:C_DIS, 5:100.0, 7:PDAT13
 $BWDSTART = FALSE
 PDAT_ACT=PPDAT13
 FDAT_ACT=F13
-BAS(#PTP_PARAMS,25.0)
+BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X13 C_DIS
 ;ENDFOLD
-ochistka_mod()
 
 ;FOLD PTP 14 Vel= 100.0 % PDAT14 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:14, 3:C_DIS, 5:100.0, 7:PDAT14
 $BWDSTART = FALSE
@@ -750,46 +745,24 @@ BAS(#PTP_PARAMS,100.0)
 SET_CD_PARAMS (0)
 PTP X14 C_DIS
 ;ENDFOLD
+ochistka_mod()
 
-END
-;FOLD AUX FUNCT
-
-DEF Move_Point(P:OUT, BP:IN, DirV:IN, Dist:IN)
-DECL E6POS P, BP
-DECL FRAME DirV
-DECL REAL Dist
-P.X = BP.X + DirV.X * Dist
-P.Y = BP.Y + DirV.Y * Dist
-P.Z = BP.Z + DirV.Z * Dist
-P.E1 = BP.E1 - Dist
-if P.E1 > TAWR_E1_MAX then
-P.E1 = TAWR_E1_MAX
-endif
-END
-
-DEF Move_Point_noEx(P:OUT, BP:IN, DirV:IN, Dist:IN)
-DECL E6POS P, BP
-DECL FRAME DirV
-DECL REAL Dist
-P.X = BP.X + DirV.X * Dist
-P.Y = BP.Y + DirV.Y * Dist
-P.Z = BP.Z + DirV.Z * Dist
-END
-
-DEF Place_Point(P:OUT, BP:IN, Len_shift:IN, H_dir:IN, H_shift:IN)
-DECL E6POS P, BP
-DECL FRAME H_dir
-DECL REAL Len_shift, H_shift
-Move_Point(P, BP, TAWR_LEN_DIR, Len_shift)
-Move_Point_noEx(P, P, H_dir, H_shift)
-END
-
-DEF Move_Frame(P:OUT, BP:IN, DirV:IN, Dist:IN)
-DECL FRAME P, BP, DirV
-DECL REAL Dist
-P.X = BP.X + DirV.X * Dist
-P.Y = BP.Y + DirV.Y * Dist
-P.Z = BP.Z + DirV.Z * Dist
-END
-
+;FOLD PTP 15 Vel= 100.0 % PDAT15 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:15, 3:C_DIS, 5:100.0, 7:PDAT15
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT15
+FDAT_ACT=F15
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X15 C_DIS
 ;ENDFOLD
+
+;FOLD PTP 20 Vel= 100.0 % PDAT20 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:20, 3:C_DIS, 5:100.0, 7:PDAT20
+$BWDSTART = FALSE
+PDAT_ACT=PPDAT20
+FDAT_ACT=F20
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP X20 C_DIS
+;ENDFOLD
+
+END

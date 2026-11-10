@@ -2,59 +2,33 @@
 &REL 20
 &PARAM DISKPATH = Program/servis
 DEFDAT  USER_VARS PUBLIC
-DECL GLOBAL REAL Detal_mod_len=3290.00
-DECL GLOBAL REAL Detal_mod_len_tmp=2400.19092
-DECL GLOBAL REAL Detal_mod_len_p1=4770.00
-DECL GLOBAL REAL Weld_offset1_p1=0.0
-DECL GLOBAL REAL Weld_offset2_p1=0.0
 
+;Pozicioner 1 (poz1_1tawr, poz1_2tawr)
+DECL GLOBAL REAL detal_dlina_p1=2775.00
+DECL GLOBAL REAL detal_visota_p1=700.000
+;nomer otverstiya, v kotoroe vstavlena ploshchadka
+DECL GLOBAL INT otverstie_ploshadki_p1=1
+;na skolko mm sdvinut pervyy poisk k rebru (dlya uzkogo poyasa)
+DECL GLOBAL REAL sdvig_poiska_k_rebru_p1=0.0
+;nizhniy poyas: katet i rospusk shva ot kraev detali, mm
+DECL GLOBAL REAL katet_niz_p1=6.00000
+DECL GLOBAL REAL rospusk_niz_p1=0.0
+;verhniy poyas (tolko 2tawr)
+DECL GLOBAL REAL katet_verh_p1=6.00000
+DECL GLOBAL REAL rospusk_verh_p1=0.0
 
-
-;Tawr
-DECL GLOBAL REAL Katet_mod=33.0000
-DECL GLOBAL REAL Length_mod=3.00000
-DECL GLOBAL REAL Amplitude_mod=2.50000
-DECL GLOBAL REAL arcon_niz_len=0.0
-DECL GLOBAL REAL arcoff_niz_len=2465.00
-DECL GLOBAL REAL ploshadka_len=1.00000
-
-DECL GLOBAL REAL Detal_mod_len_p2=4770.00
-DECL GLOBAL REAL Weld_offset1_p2=0.0
-DECL GLOBAL REAL Weld_offset2_p2=0.0
-DECL GLOBAL REAL arcon_mod=0.0
-DECL GLOBAL REAL arcoff_mod=0.0
-DECL GLOBAL REAL visota_ploshadki_mod=0.0
-
-
-DECL GLOBAL REAL katet_p1=7.00000
-DECL GLOBAL REAL detal_len_p1=2775.00
-
-DECL GLOBAL INT rig_pos1=1
-DECL GLOBAL REAL detal_height_p1=700.000
-
-DECL GLOBAL REAL width_offset=0.0
-DECL GLOBAL REAL Weld_offset_start_down=0.0
-DECL GLOBAL REAL Weld_offset_end_down=0.0
-DECL GLOBAL REAL Weld_offset_start_up=0.0
-DECL GLOBAL REAL Weld_offset_end_up=0.0
-DECL GLOBAL REAL katet_niz=6.00000
-DECL GLOBAL REAL katet_verh=6.00000
-
-;Pozicioner 2
-DECL GLOBAL REAL katet_p2=7.00000
-DECL GLOBAL REAL detal_len_p2=2775.00
-DECL GLOBAL INT rig_pos2=1
-DECL GLOBAL REAL detal_height_p2=700.000
-DECL GLOBAL REAL width_offset_p2=0.0
-DECL GLOBAL REAL Weld_ofs_start_down_p2=0.0
-DECL GLOBAL REAL Weld_ofs_end_down_p2=0.0
-DECL GLOBAL REAL Weld_ofs_start_up_p2=0.0
-DECL GLOBAL REAL Weld_ofs_end_up_p2=0.0
+;Pozicioner 2 (poz2_1tawr, poz2_2tawr)
+DECL GLOBAL REAL detal_dlina_p2=2775.00
+DECL GLOBAL REAL detal_visota_p2=700.000
+;nomer otverstiya, v kotoroe vstavlena ploshchadka
+DECL GLOBAL INT otverstie_ploshadki_p2=1
+;na skolko mm sdvinut pervyy poisk k rebru (dlya uzkogo poyasa)
+DECL GLOBAL REAL sdvig_poiska_k_rebru_p2=0.0
+;nizhniy poyas: katet i rospusk shva ot kraev detali, mm
 DECL GLOBAL REAL katet_niz_p2=6.00000
+DECL GLOBAL REAL rospusk_niz_p2=0.0
+;verhniy poyas (tolko 2tawr)
 DECL GLOBAL REAL katet_verh_p2=6.00000
-
-
-DECL GLOBAL REAL otverstie=110
-DECL GLOBAL REAL dlina=3221
+DECL GLOBAL REAL rospusk_verh_p2=0.0
 
 ENDDAT

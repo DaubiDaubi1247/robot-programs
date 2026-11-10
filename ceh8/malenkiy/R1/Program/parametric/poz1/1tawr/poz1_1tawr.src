@@ -1,12 +1,13 @@
-&ACCESS RVO
-&REL 3
+&ACCESS RVP
+&REL 30
 &PARAM EDITMASK = *
 &PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
 &PARAM DISKPATH = KRC:\R1\Program\parametric\Poz_1\1TAWR_POZ1
-DEF POZ1_1TAWR_rospusk( )
+DEF poz1_1tawr( )
 ;VARS2
 ;FOLD VARS
-DECL REAL len_sign, len_diff, rig_offset, height_diff, start_lo, end_lo
+;lower - nizhniy poyas
+DECL REAL diff_len, shift_height_lower, shift_start_lower, shift_end_lower
 ;ENDFOLD
 
 ;FOLD INI;%{PE}
@@ -22,93 +23,93 @@ DECL REAL len_sign, len_diff, rig_offset, height_diff, start_lo, end_lo
 
 ;FOLD Recalc length
 
+; nastroyka kateta
 WDAT1 = DWDAT1
-WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_niz)
-WDAT1.Weave.Length = Tawr_Weave_Len(katet_niz)
+WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_niz_p1)
+WDAT1.Weave.Length = Tawr_Weave_Len(katet_niz_p1)
 WDAT5 = WDAT1
 
-; Positioner 1: the part length grows towards +Y
-len_sign = 1
-len_diff = detal_len_p1 - TAWR_ORIG_LEN
-rig_offset = TAWR_RIG_STEP - (TAWR_RIG_STEP * rig_pos1)
-height_diff = detal_height_p1 - (TAWR_ORIG_HEIGHT + rig_offset)
+diff_len = detal_dlina_p1 - TAWR_ORIG_LEN
+; otverstie ploshadki - naskolko vishe/nizhe etalona
+shift_height_lower = TAWR_HOLE_STEP * (TAWR_ORIG_HOLE - otverstie_ploshadki_p1)
 
-start_lo = len_sign * Weld_offset_start_down
-end_lo = len_sign * (len_diff - Weld_offset_end_down)
+; nachalo shva - tolko rospusk, konec = raznica dlin - rospusk
+shift_start_lower = TAWR_DIR_LEN_Y_POZ1 * rospusk_niz_p1
+shift_end_lower = TAWR_DIR_LEN_Y_POZ1 * (diff_len - rospusk_niz_p1)
 
-; === Weld points: start/end shift along the part, then fixture or part height ===
-Place_Point(XW2_1, DXW2_1, start_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_2, DXW2_2, start_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_3, DXW2_3, start_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_4, DXW2_4, start_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_5, DXW2_5, end_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_6, DXW2_6, end_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_7, DXW2_7, end_lo, TAWR_H2_DIR, rig_offset)
-Place_Point(XW2_8, DXW2_8, end_lo, TAWR_H2_DIR, rig_offset)
+; tochki svarki
+Tawr_Place_Point(XW2_1, DXW2_1, shift_start_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_2, DXW2_2, shift_start_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_3, DXW2_3, shift_start_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_4, DXW2_4, shift_start_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_5, DXW2_5, shift_end_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_6, DXW2_6, shift_end_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_7, DXW2_7, shift_end_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XW2_8, DXW2_8, shift_end_lower, TAWR_DIR_DIAG_XP, shift_height_lower)
 
-Place_Point(XW6_1, DXW6_1, start_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_2, DXW6_2, start_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_3, DXW6_3, start_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_4, DXW6_4, start_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_5, DXW6_5, end_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_6, DXW6_6, end_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_7, DXW6_7, end_lo, TAWR_H1_DIR, rig_offset)
-Place_Point(XW6_8, DXW6_8, end_lo, TAWR_H1_DIR, rig_offset)
+Tawr_Place_Point(XW6_1, DXW6_1, shift_start_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_2, DXW6_2, shift_start_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_3, DXW6_3, shift_start_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_4, DXW6_4, shift_start_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_5, DXW6_5, shift_end_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_6, DXW6_6, shift_end_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_7, DXW6_7, shift_end_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XW6_8, DXW6_8, shift_end_lower, TAWR_DIR_DIAG_XN, shift_height_lower)
 
-; === Search points: fixture or part height only ===
-Place_Point(XS1_1, DXS1_1, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_2, DXS1_2, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_3, DXS1_3, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_4, DXS1_4, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_5, DXS1_5, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_7, DXS1_7, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_8, DXS1_8, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_10, DXS1_10, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_11, DXS1_11, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_12, DXS1_12, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_14, DXS1_14, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_15, DXS1_15, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_16, DXS1_16, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_17, DXS1_17, 0, TAWR_H2_DIR, rig_offset)
-Place_Point(XS1_18, DXS1_18, 0, TAWR_H2_DIR, rig_offset)
+; tochki poiska - tolko po vysote
+Tawr_Place_Point(XS1_1, DXS1_1, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_2, DXS1_2, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_3, DXS1_3, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_4, DXS1_4, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_5, DXS1_5, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_7, DXS1_7, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_8, DXS1_8, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_10, DXS1_10, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_11, DXS1_11, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_12, DXS1_12, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_14, DXS1_14, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_15, DXS1_15, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_16, DXS1_16, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_17, DXS1_17, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
+Tawr_Place_Point(XS1_18, DXS1_18, 0, TAWR_DIR_DIAG_XP, shift_height_lower)
 
-Place_Point(XS5_1, DXS5_1, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_2, DXS5_2, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_3, DXS5_3, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_4, DXS5_4, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_5, DXS5_5, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_7, DXS5_7, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_8, DXS5_8, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_10, DXS5_10, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_11, DXS5_11, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_12, DXS5_12, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_14, DXS5_14, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_15, DXS5_15, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_16, DXS5_16, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_17, DXS5_17, 0, TAWR_H1_DIR, rig_offset)
-Place_Point(XS5_18, DXS5_18, 0, TAWR_H1_DIR, rig_offset)
+Tawr_Place_Point(XS5_1, DXS5_1, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_2, DXS5_2, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_3, DXS5_3, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_4, DXS5_4, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_5, DXS5_5, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_7, DXS5_7, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_8, DXS5_8, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_10, DXS5_10, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_11, DXS5_11, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_12, DXS5_12, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_14, DXS5_14, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_15, DXS5_15, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_16, DXS5_16, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_17, DXS5_17, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
+Tawr_Place_Point(XS5_18, DXS5_18, 0, TAWR_DIR_DIAG_XN, shift_height_lower)
 
-; === Search reference frames ===
+; Ref_W u VCD dvigaem vmeste s poiskom
 VCD1 = DVCD1
-Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H2_DIR, rig_offset)
+Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_DIR_DIAG_XP, shift_height_lower)
 VCD2 = DVCD2
-Move_Frame(VCD2.Ref_W, VCD2.Ref_W, TAWR_H2_DIR, rig_offset)
+Tawr_Move_Frame(VCD2.Ref_W, VCD2.Ref_W, TAWR_DIR_DIAG_XP, shift_height_lower)
 VCD3 = DVCD3
-Move_Frame(VCD3.Ref_W, VCD3.Ref_W, TAWR_H2_DIR, rig_offset)
+Tawr_Move_Frame(VCD3.Ref_W, VCD3.Ref_W, TAWR_DIR_DIAG_XP, shift_height_lower)
 VCD7 = DVCD7
-Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H1_DIR, rig_offset)
+Tawr_Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_DIR_DIAG_XN, shift_height_lower)
 VCD8 = DVCD8
-Move_Frame(VCD8.Ref_W, VCD8.Ref_W, TAWR_H1_DIR, rig_offset)
+Tawr_Move_Frame(VCD8.Ref_W, VCD8.Ref_W, TAWR_DIR_DIAG_XN, shift_height_lower)
 VCD9 = DVCD9
-Move_Frame(VCD9.Ref_W, VCD9.Ref_W, TAWR_H1_DIR, rig_offset)
+Tawr_Move_Frame(VCD9.Ref_W, VCD9.Ref_W, TAWR_DIR_DIAG_XN, shift_height_lower)
 
-; === Width correction of the first search point ===
-Move_Point_noEx(XS1_4, XS1_4, TAWR_H1_DIR, -width_offset)
-Move_Point_noEx(XS1_5, XS1_5, TAWR_H1_DIR, -width_offset)
-Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_H1_DIR, -width_offset)
-Move_Point_noEx(XS5_4, XS5_4, TAWR_H2_DIR, -width_offset)
-Move_Point_noEx(XS5_5, XS5_5, TAWR_H2_DIR, -width_offset)
-Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_H2_DIR, -width_offset)
+; uzkiy poyas - perviy poisk sdvigaem k rebru
+Tawr_Move_Point(XS1_4, XS1_4, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p1)
+Tawr_Move_Point(XS1_5, XS1_5, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p1)
+Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p1)
+Tawr_Move_Point(XS5_4, XS5_4, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p1)
+Tawr_Move_Point(XS5_5, XS5_5, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p1)
+Tawr_Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p1)
 
 ;ENDFOLD
 
@@ -751,44 +752,3 @@ PTP X14 C_DIS
 ;ENDFOLD
 
 END
-;FOLD AUX FUNCT
-
-DEF Move_Point(P:OUT, BP:IN, DirV:IN, Dist:IN)
-DECL E6POS P, BP
-DECL FRAME DirV
-DECL REAL Dist
-P.X = BP.X + DirV.X * Dist
-P.Y = BP.Y + DirV.Y * Dist
-P.Z = BP.Z + DirV.Z * Dist
-P.E1 = BP.E1 - Dist
-if P.E1 > TAWR_E1_MAX then
-P.E1 = TAWR_E1_MAX
-endif
-END
-
-DEF Move_Point_noEx(P:OUT, BP:IN, DirV:IN, Dist:IN)
-DECL E6POS P, BP
-DECL FRAME DirV
-DECL REAL Dist
-P.X = BP.X + DirV.X * Dist
-P.Y = BP.Y + DirV.Y * Dist
-P.Z = BP.Z + DirV.Z * Dist
-END
-
-DEF Place_Point(P:OUT, BP:IN, Len_shift:IN, H_dir:IN, H_shift:IN)
-DECL E6POS P, BP
-DECL FRAME H_dir
-DECL REAL Len_shift, H_shift
-Move_Point(P, BP, TAWR_LEN_DIR, Len_shift)
-Move_Point_noEx(P, P, H_dir, H_shift)
-END
-
-DEF Move_Frame(P:OUT, BP:IN, DirV:IN, Dist:IN)
-DECL FRAME P, BP, DirV
-DECL REAL Dist
-P.X = BP.X + DirV.X * Dist
-P.Y = BP.Y + DirV.Y * Dist
-P.Z = BP.Z + DirV.Z * Dist
-END
-
-;ENDFOLD
