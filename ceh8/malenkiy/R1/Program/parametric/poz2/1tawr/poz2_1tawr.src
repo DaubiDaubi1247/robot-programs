@@ -29,7 +29,7 @@ WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_niz_p2)
 WDAT1.Weave.Length = Tawr_Weave_Len(katet_niz_p2)
 WDAT5 = WDAT1
 
-diff_len = detal_dlina_p2 - TAWR_ORIG_LEN
+diff_len = dlina_detal_p2 - TAWR_ORIG_LEN
 ; otverstie ploshadki - naskolko vishe/nizhe etalona
 shift_height_down = TAWR_HOLE_STEP * (TAWR_ORIG_HOLE - otverstie_ploshadki_p2)
 

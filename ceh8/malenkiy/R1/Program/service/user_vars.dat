@@ -4,8 +4,9 @@
 DEFDAT  USER_VARS PUBLIC
 
 ;Pozicioner 1 (poz1_1tawr, poz1_2tawr)
-DECL GLOBAL REAL detal_dlina_p1=2775.00
-DECL GLOBAL REAL detal_visota_p1=700.000
+DECL GLOBAL REAL dlina_detal_p1=2775.00
+;vysota stenki bez poyasov, mm
+DECL GLOBAL REAL visota_stenka_p1=700.000
 ;nomer otverstiya, v kotoroe vstavlena ploshchadka
 DECL GLOBAL INT otverstie_ploshadki_p1=1
 ;na skolko mm sdvinut pervyy poisk k rebru (dlya uzkogo poyasa)
@@ -20,8 +21,9 @@ DECL GLOBAL REAL rospusk_verh_nachalo_p1=0.0
 DECL GLOBAL REAL rospusk_verh_konec_p1=0.0
 
 ;Pozicioner 2 (poz2_1tawr, poz2_2tawr)
-DECL GLOBAL REAL detal_dlina_p2=2775.00
-DECL GLOBAL REAL detal_visota_p2=700.000
+DECL GLOBAL REAL dlina_detal_p2=2775.00
+;vysota stenki bez poyasov, mm
+DECL GLOBAL REAL visota_stenka_p2=700.000
 ;nomer otverstiya, v kotoroe vstavlena ploshchadka
 DECL GLOBAL INT otverstie_ploshadki_p2=1
 ;na skolko mm sdvinut pervyy poisk k rebru (dlya uzkogo poyasa)

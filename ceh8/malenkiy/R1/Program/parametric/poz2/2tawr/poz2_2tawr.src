@@ -33,11 +33,11 @@ WDAT3.Weave.Length = Tawr_Weave_Len(katet_verh_p2)
 WDAT5 = WDAT1
 WDAT7 = WDAT3
 
-diff_len = detal_dlina_p2 - TAWR_ORIG_LEN
+diff_len = dlina_detal_p2 - TAWR_ORIG_LEN
 ; otverstie ploshadki - naskolko vishe/nizhe etalona
 shift_height_down = TAWR_HOLE_STEP * (TAWR_ORIG_HOLE - otverstie_ploshadki_p2)
 ; verhniy poyas posle povorota na 180 zavisit ot vysoty
-shift_height_up = detal_visota_p2 - (TAWR_ORIG_HEIGHT + shift_height_down)
+shift_height_up = visota_stenka_p2 - (TAWR_ORIG_HEIGHT + shift_height_down)
 
 ; nachalo shva - tolko rospusk nachala, konec = raznica dlin - rospusk konca
 shift_start_down = TAWR_DIR_LEN_Y_POZ2 * rospusk_niz_nachalo_p2
