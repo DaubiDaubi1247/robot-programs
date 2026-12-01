@@ -1,0 +1,67 @@
+&ACCESS RVP
+&REL 1
+&PARAM EDITMASK = *
+&PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
+&PARAM DISKPATH = KRC:\R1\Program\parametric
+DEF tawr_lib( )
+END
+
+;skorost svarki ot kateta, m/s
+GLOBAL DEFFCT REAL Tawr_Weld_Vel(katet:IN)
+  DECL REAL katet
+
+  RETURN (TAWR_BASE_VEL + (TAWR_VEL_PER_MM * (TAWR_BASE_KATET - katet)))/6000 ;sm/min -> m/s
+ENDFCT
+
+;dlina kolebaniy ot kateta, mm
+GLOBAL DEFFCT REAL Tawr_Weave_Len(katet:IN)
+  DECL REAL katet
+
+  RETURN TAWR_BASE_WEAVE + (TAWR_WEAVE_PER_MM * (TAWR_BASE_KATET - katet))
+ENDFCT
+
+;sdvig vdol detali + sdvig po e1
+GLOBAL DEF Tawr_Move_Along_Part(pnt:OUT, ref_pnt:IN, shift:IN)
+  DECL E6POS pnt, ref_pnt
+  DECL REAL shift
+
+  pnt.X = ref_pnt.X + TAWR_AXIS_LEN.X * shift
+  pnt.Y = ref_pnt.Y + TAWR_AXIS_LEN.Y * shift
+  pnt.Z = ref_pnt.Z + TAWR_AXIS_LEN.Z * shift
+  pnt.E1 = ref_pnt.E1 - shift
+  IF pnt.E1 > TAWR_E1_MAX THEN
+    pnt.E1 = TAWR_E1_MAX
+  ENDIF
+END
+
+;sdvig po dir_shift na shift mm, bez e1
+GLOBAL DEF Tawr_Move_Point(pnt:OUT, ref_pnt:IN, dir_shift:IN, shift:IN)
+  DECL E6POS pnt, ref_pnt
+  DECL FRAME dir_shift
+  DECL REAL shift
+
+  pnt.X = ref_pnt.X + dir_shift.X * shift
+  pnt.Y = ref_pnt.Y + dir_shift.Y * shift
+  pnt.Z = ref_pnt.Z + dir_shift.Z * shift
+END
+
+;dlya FRAME - VCDn.Ref_W chtoby smestit originalniy poisk
+GLOBAL DEF Tawr_Move_Frame(frm:OUT, ref_frm:IN, dir_shift:IN, shift:IN)
+  DECL FRAME frm, ref_frm, dir_shift
+  DECL REAL shift
+
+  frm.X = ref_frm.X + dir_shift.X * shift
+  frm.Y = ref_frm.Y + dir_shift.Y * shift
+  frm.Z = ref_frm.Z + dir_shift.Z * shift
+END
+
+;perenos tochki s etalona na tekushuyu detal
+;snachala vdol detali, potom po vysote
+GLOBAL DEF Tawr_Place_Point(pnt:OUT, ref_pnt:IN, shift_len:IN, dir_height:IN, shift_height:IN)
+  DECL E6POS pnt, ref_pnt
+  DECL FRAME dir_height
+  DECL REAL shift_len, shift_height
+
+  Tawr_Move_Along_Part(pnt, ref_pnt, shift_len)
+  Tawr_Move_Point(pnt, pnt, dir_height, shift_height)
+END
