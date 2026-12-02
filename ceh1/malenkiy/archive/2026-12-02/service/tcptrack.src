@@ -1,0 +1,69 @@
+&ACCESS RVO1
+&REL 49
+&PARAM EDITMASK = *
+&PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
+&PARAM DISKPATH = KRC:\R1\Program\service
+DEF TCPTRACK( )
+;FOLD INI;%{PE}
+  ;FOLD BASISTECH INI
+    GLOBAL INTERRUPT DECL 3 WHEN $STOPMESS==TRUE DO IR_STOPM ( )
+    INTERRUPT ON 3 
+    BAS (#INITMOV,0 )
+  ;ENDFOLD (BASISTECH INI)
+  ;FOLD USER INI
+    ;Make your modifications here
+
+  ;ENDFOLD (USER INI)
+;ENDFOLD (INI)
+ptp $axis_act
+$ASYNC_AXIS='B0010'
+;FOLD PTP P1 Vel=100 % PDAT1 Tool[1]:svarka Base[0];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P1, 3:, 5:100, 7:PDAT1
+$BWDSTART=FALSE
+PDAT_ACT=PPDAT1
+FDAT_ACT=FP1
+BAS(#PTP_PARAMS,100)
+PTP XP1 
+;ENDFOLD
+;FOLD LIN P5 Vel=2 m/s CPDAT3 Tool[1]:svarka Base[0];%{PE}%R 8.3.48,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:P5, 3:, 5:2, 7:CPDAT3
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT3
+FDAT_ACT=FP5
+BAS(#CP_PARAMS,2)
+LIN XP5 
+;ENDFOLD
+;FOLD LIN P2 Vel=2 m/s CPDAT1 Tool[1]:svarka Base[0] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=P2; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDAT1; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDAT1
+FDAT_ACT = FP2
+BAS(#CP_PARAMS, 2.0)
+SET_CD_PARAMS (0)
+LIN XP2
+;ENDFOLD
+TraccTcp(1)
+;FOLD LIN p5 Vel=2 m/s CPDAT2 Tool[1]:svarka Base[0] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=p5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDAT2; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDAT2
+FDAT_ACT = Fp5
+BAS(#CP_PARAMS, 2.0)
+SET_CD_PARAMS (0)
+LIN Xp5
+;ENDFOLD
+;FOLD PTP p1 Vel=100 % PDAT2 Tool[1]:svarka Base[0] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=p1; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT2; Kuka.VelocityPtp=100; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=PTP
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPDAT2
+FDAT_ACT = Fp1
+BAS(#PTP_PARAMS, 100.0)
+SET_CD_PARAMS (0)
+PTP Xp1
+;ENDFOLD
+$ASYNC_AXIS='B0000'
+END
