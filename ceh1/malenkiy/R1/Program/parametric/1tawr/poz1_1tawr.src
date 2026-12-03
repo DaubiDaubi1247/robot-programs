@@ -33,14 +33,10 @@ WDAT5 = WDAT1
 diff_len = dlina_detal_p1 - TAWR_ORIG_LEN
 ; otverstie ploshadki - naskolko vishe/nizhe etalona
 shift_height_down = TAWR_HOLE_STEP * (TAWR_ORIG_HOLE - otverstie_ploshadki_p1)
-; verhniy poyas posle povorota na 180 zavisit ot vysoty
-shift_height_up = visota_stenka_p1 - (TAWR_ORIG_HEIGHT + shift_height_down)
 
 ; nachalo shva - tolko rospusk nachala, konec = raznica dlin - rospusk konca
 shift_start_down = TAWR_DIR_LEN_Y_POZ1 * rospusk_niz_nachalo_p1
 shift_end_down = TAWR_DIR_LEN_Y_POZ1 * (diff_len - rospusk_niz_konec_p1)
-shift_start_up = TAWR_DIR_LEN_Y_POZ1 * rospusk_verh_nachalo_p1
-shift_end_up = TAWR_DIR_LEN_Y_POZ1 * (diff_len - rospusk_verh_konec_p1)
 
 ; tochki svarki
 Tawr_Place_Point(XW2_1, DXW2_1, shift_start_down, TAWR_DIR_DIAG_XP, shift_height_down)
