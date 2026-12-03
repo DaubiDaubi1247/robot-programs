@@ -1,0 +1,552 @@
+&ACCESS RVP
+&REL 351
+&PARAM EDITMASK = *
+&PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
+&PARAM DISKPATH = KRC:\R1\Program\1OPERATOR
+DEF poz_36( )
+;FOLD INI;%{PE}
+  ;FOLD BASISTECH INI
+    GLOBAL INTERRUPT DECL 3 WHEN $STOPMESS==TRUE DO IR_STOPM ( )
+    INTERRUPT ON 3 
+    BAS (#INITMOV,0 )
+  ;ENDFOLD (BASISTECH INI)
+  ;FOLD USER INI
+    ;Make your modifications here
+
+  ;ENDFOLD (USER INI)
+;ENDFOLD (INI)
+
+
+;FOLD PTP P1 Vel= 100.0 % PDATP1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P1, 3:C_DIS, 5:100.0, 7:PDATP1
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP1
+FDAT_ACT=FP1
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP1 C_DIS
+;ENDFOLD
+
+;FOLD PTP P2 Vel= 100.0 % PDATP2 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P2, 3:C_DIS, 5:100.0, 7:PDATP2
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP2
+FDAT_ACT=FP2
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP2 C_DIS
+;ENDFOLD
+tcptrack()
+
+;FOLD PTP P4 Vel= 100.0 % PDATP4 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P4, 3:C_DIS, 5:100.0, 7:PDATP4
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP4
+FDAT_ACT=FP4
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP4 C_DIS
+;ENDFOLD
+
+
+;FOLD PTP P5 Vel= 100.0 % PDATP5 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P5, 3:C_DIS, 5:100.0, 7:PDATP5
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP5
+FDAT_ACT=FP5
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP5 C_DIS
+;ENDFOLD
+
+;FOLD PTP P7 Vel= 100.0 % PDATP7 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P7, 3:C_DIS, 5:100.0, 7:PDATP7
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP7
+FDAT_ACT=FP7
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP7 C_DIS
+;ENDFOLD
+;FOLD LIN S1_2 Vel= 1.0 m/s CPDATS1_2 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_2, 3:, 5:1.0, 7:CPDATS1_2
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_2
+FDAT_ACT=FS1_2
+BAS(#CP_PARAMS,1.0)
+SET_CD_PARAMS (0)
+LIN XS1_2 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S1_3 Vel= 0.4 m/s CPDATS1_3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S1_3, 3:, 5:0.4, 7:CPDATS1_3
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS1_3
+FDAT_ACT=FS1_3
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XS1_3 C_DIS C_DIS
+;ENDFOLD
+;FOLD ARCON TRACK WDAT1 LIN W2_4 Vel=0.1 m/s CPDATW2_4 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconlin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_4; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_4; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_4
+FDAT_ACT = FW2_4
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT1) DO ArcMainNG(#PreDefinition, WDAT1, WW2_4) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = ArcGetDelay(#GasPreflow, WDAT1) DO ArcMainNG(#GasPreflow, WDAT1, WW2_4) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOnMoveStd, WDAT1, WW2_4) PRIO = -1 
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT1, WW2_4)
+LIN XW2_4
+ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WW2_4)
+;ENDFOLD
+
+;FOLD ARCOFF TRACK WDAT1 LIN W2_5 CPDATW2_5 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.22
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_5
+FDAT_ACT = FW2_5
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT1, WW2_5) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT1, WW2_5) PRIO = -1 
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT1, WW2_5)
+LIN XW2_5
+ArcMainNG(#ArcOffAfterMoveStd, WDAT1, WW2_5)
+;ENDFOLD
+
+;FOLD LIN W2_6 Vel= 0.4 m/s CPDATW2_6 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W2_6, 3:, 5:0.4, 7:CPDATW2_6
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW2_6
+FDAT_ACT=FW2_6
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XW2_6 C_DIS C_DIS
+;ENDFOLD
+;FOLD LIN W2_7 Vel= 1.0 m/s CPDATW2_7 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W2_7, 3:, 5:1.0, 7:CPDATW2_7
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW2_7
+FDAT_ACT=FW2_7
+BAS(#CP_PARAMS,1.0)
+SET_CD_PARAMS (0)
+LIN XW2_7 C_DIS C_DIS
+;ENDFOLD
+;FOLD LIN W2_9 Vel=0.1 m/s CPDATW2_9 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_9; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_9; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_9
+FDAT_ACT = FW2_9
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_9
+;ENDFOLD
+;FOLD LIN W2_100 Vel=2 m/s CPDATW2_100 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_100; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_100; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_100
+FDAT_ACT = FW2_100
+BAS(#CP_PARAMS, 2.0)
+SET_CD_PARAMS (0)
+LIN XW2_100
+;ENDFOLD
+;FOLD ARCON TRACK WDAT1 LIN W2_11 Vel=0.1 m/s CPDATW2_11 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconlin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_11; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_11; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_11
+FDAT_ACT = FW2_11
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT1) DO ArcMainNG(#PreDefinition, WDAT1, WW2_11) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = ArcGetDelay(#GasPreflow, WDAT1) DO ArcMainNG(#GasPreflow, WDAT1, WW2_11) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOnMoveStd, WDAT1, WW2_11) PRIO = -1 
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT1, WW2_11)
+LIN XW2_11
+ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WW2_11)
+;ENDFOLD
+;FOLD ARCOFF TRACK WDAT2 LIN W2_12 CPDATW2_12 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_12; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_12; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT2; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_12
+FDAT_ACT = FW2_12
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT2) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT2, WW2_12) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT2) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT2, WW2_12) PRIO = -1 
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT2, WW2_12)
+LIN XW2_12
+ArcMainNG(#ArcOffAfterMoveStd, WDAT2, WW2_12)
+;ENDFOLD
+;FOLD LIN W2_109 Vel=0.5 m/s CPDATW2_109 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_109; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_109; Kuka.VelocityPath=0.5; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_109
+FDAT_ACT = FW2_109
+BAS(#CP_PARAMS, 0.5)
+SET_CD_PARAMS (0)
+LIN XW2_109
+;ENDFOLD
+;FOLD LIN W2_13 Vel=0.1 m/s CPDATW2_13 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_13; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_13; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_13
+FDAT_ACT = FW2_13
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_13
+;ENDFOLD
+;FOLD LIN W2_14 Vel=0.1 m/s CPDATW2_14 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_14; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_14; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_14
+FDAT_ACT = FW2_14
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_14
+;ENDFOLD
+;FOLD ARCON TRACK WDAT1 LIN W2_18 Vel=0.1 m/s CPDATW2_18 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconlin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_18; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_18; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_18
+FDAT_ACT = FW2_18
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT1) DO ArcMainNG(#PreDefinition, WDAT1, WW2_18) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = ArcGetDelay(#GasPreflow, WDAT1) DO ArcMainNG(#GasPreflow, WDAT1, WW2_18) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOnMoveStd, WDAT1, WW2_18) PRIO = -1 
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT1, WW2_18)
+LIN XW2_18
+ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WW2_18)
+;ENDFOLD
+;FOLD ARCSWI TRACK WDAT1 LIN W2_19 CPDATW2_19 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcswilin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_19; Kuka.BlendingEnabled=True; Kuka.MoveDataName=CPDATW2_19; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_19
+LDAT_ACT.APO_DIST = wArcApoDistance
+FDAT_ACT = FW2_19
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO ArcMainNG(#ArcSwiMoveStd, WDAT1, WW2_19) PRIO = -1
+ArcMainNG(#ArcSwiBeforeMoveStd, WDAT1, WW2_19)
+LIN XW2_19 C_Dis C_Dis
+ArcMainNG(#ArcSwiAfterMoveStd, WDAT1, WW2_19)
+;ENDFOLD
+;FOLD ARCOFF TRACK WDAT1 LIN W2_20 CPDATW2_20 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_20; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_20; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_20
+FDAT_ACT = FW2_20
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT1, WW2_20) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT1, WW2_20) PRIO = -1 
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT1, WW2_20)
+LIN XW2_20
+ArcMainNG(#ArcOffAfterMoveStd, WDAT1, WW2_20)
+;ENDFOLD
+;FOLD LIN W2_21 Vel=0.1 m/s CPDATW2_21 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_21; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_21; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_21
+FDAT_ACT = FW2_21
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_21
+;ENDFOLD
+;FOLD LIN W2_22 Vel=0.1 m/s CPDATW2_22 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_22; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_22; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_22
+FDAT_ACT = FW2_22
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_22
+;ENDFOLD
+;FOLD ARCON TRACK WDAT1 LIN W2_25 Vel=0.1 m/s CPDATW2_25 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconlin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_25; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_25; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_25
+FDAT_ACT = FW2_25
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT1) DO ArcMainNG(#PreDefinition, WDAT1, WW2_25) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = ArcGetDelay(#GasPreflow, WDAT1) DO ArcMainNG(#GasPreflow, WDAT1, WW2_25) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOnMoveStd, WDAT1, WW2_25) PRIO = -1 
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT1, WW2_25)
+LIN XW2_25
+ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WW2_25)
+;ENDFOLD
+;FOLD ARCOFF TRACK WDAT1 LIN W2_26 CPDATW2_26 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_26; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_26; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_26
+FDAT_ACT = FW2_26
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT1, WW2_26) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT1, WW2_26) PRIO = -1 
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT1, WW2_26)
+LIN XW2_26
+ArcMainNG(#ArcOffAfterMoveStd, WDAT1, WW2_26)
+;ENDFOLD
+;FOLD LIN W2_27 Vel=0.1 m/s CPDATW2_27 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_27; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_27; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_27
+FDAT_ACT = FW2_27
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_27
+;ENDFOLD
+;FOLD LIN W2_28 Vel=0.1 m/s CPDATW2_28 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_28; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_28; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_28
+FDAT_ACT = FW2_28
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_28
+;ENDFOLD
+;FOLD LIN W2_29 Vel=0.1 m/s CPDATW2_29 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_29; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_29; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_29
+FDAT_ACT = FW2_29
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_29
+;ENDFOLD
+;FOLD PTP P6 Vel= 100.0 % PDATP6 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P6, 3:C_DIS, 5:100.0, 7:PDATP6
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP6
+FDAT_ACT=FP6
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP6 C_DIS
+;ENDFOLD
+
+;FOLD PTP P8 Vel= 100.0 % PDATP8 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P8, 3:C_DIS, 5:100.0, 7:PDATP8
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP8
+FDAT_ACT=FP8
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP8 C_DIS
+;ENDFOLD
+ochistka_mod()
+
+;FOLD PTP P9 Vel= 100.0 % PDATP9 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P9, 3:C_DIS, 5:100.0, 7:PDATP9
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP9
+FDAT_ACT=FP9
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP9 C_DIS
+;ENDFOLD
+
+;FOLD PTP P10 Vel= 100.0 % PDATP10 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P10, 3:C_DIS, 5:100.0, 7:PDATP10
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP10
+FDAT_ACT=FP10
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP10 C_DIS
+;ENDFOLD
+
+;Path S3
+
+;FOLD PTP S3_1 Vel= 100.0 % PDATS3_1 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:S3_1, 3:C_DIS, 5:100.0, 7:PDATS3_1
+$BWDSTART = FALSE
+PDAT_ACT=PPDATS3_1
+FDAT_ACT=FS3_1
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XS3_1 C_DIS
+;ENDFOLD
+
+;FOLD LIN S3_2 Vel= 1.0 m/s CPDATS3_2 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S3_2, 3:, 5:1.0, 7:CPDATS3_2
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS3_2
+FDAT_ACT=FS3_2
+BAS(#CP_PARAMS,1.0)
+SET_CD_PARAMS (0)
+LIN XS3_2 C_DIS C_DIS
+;ENDFOLD
+
+;FOLD LIN S3_3 Vel= 0.4 m/s CPDATS3_3 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:S3_3, 3:, 5:0.4, 7:CPDATS3_3
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATS3_3
+FDAT_ACT=FS3_3
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XS3_3 C_DIS C_DIS
+;ENDFOLD
+;FOLD ARCON TRACK WDAT1 LIN W4_4 Vel=0.1 m/s CPDATW4_4 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconlin; Kuka.IsGlobalPoint=False; Kuka.PointName=W4_4; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW4_4; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW4_4
+FDAT_ACT = FW4_4
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT1) DO ArcMainNG(#PreDefinition, WDAT1, WW4_4) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = ArcGetDelay(#GasPreflow, WDAT1) DO ArcMainNG(#GasPreflow, WDAT1, WW4_4) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOnMoveStd, WDAT1, WW4_4) PRIO = -1 
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT1, WW4_4)
+LIN XW4_4
+ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WW4_4)
+;ENDFOLD
+
+;FOLD ARCOFF TRACK WDAT1 LIN W4_5 CPDATW4_5 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W4_5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW4_5; Kuka.VelocityPath=0.00616666666667; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.22
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW4_5
+FDAT_ACT = FW4_5
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT1, WW4_5) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT1, WW4_5) PRIO = -1 
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT1, WW4_5)
+LIN XW4_5
+ArcMainNG(#ArcOffAfterMoveStd, WDAT1, WW4_5)
+;ENDFOLD
+
+;FOLD LIN W4_6 Vel= 0.4 m/s CPDATW4_6 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VLIN,%P 1:LIN, 2:W4_6, 3:, 5:0.4, 7:CPDATW4_6
+$BWDSTART = FALSE
+LDAT_ACT=LCPDATW4_6
+FDAT_ACT=FW4_6
+BAS(#CP_PARAMS,0.4)
+SET_CD_PARAMS (0)
+LIN XW4_6 C_DIS C_DIS
+;ENDFOLD
+;FOLD ARCON TRACK WDAT1 LIN W2_54 Vel=0.1 m/s CPDATW2_54 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconlin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_54; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_54; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_54
+FDAT_ACT = FW2_54
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT1) DO ArcMainNG(#PreDefinition, WDAT1, WW2_54) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = ArcGetDelay(#GasPreflow, WDAT1) DO ArcMainNG(#GasPreflow, WDAT1, WW2_54) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOn, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOnMoveStd, WDAT1, WW2_54) PRIO = -1 
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT1, WW2_54)
+LIN XW2_54
+ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WW2_54)
+;ENDFOLD
+;FOLD ARCSWI TRACK WDAT1 LIN W2_55 CPDATW2_55 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcswilin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_55; Kuka.BlendingEnabled=True; Kuka.MoveDataName=CPDATW2_55; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_55
+LDAT_ACT.APO_DIST = wArcApoDistance
+FDAT_ACT = FW2_55
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO ArcMainNG(#ArcSwiMoveStd, WDAT1, WW2_55) PRIO = -1
+ArcMainNG(#ArcSwiBeforeMoveStd, WDAT1, WW2_55)
+LIN XW2_55 C_Dis C_Dis
+ArcMainNG(#ArcSwiAfterMoveStd, WDAT1, WW2_55)
+;ENDFOLD
+;FOLD ARCOFF TRACK WDAT1 LIN W2_56 CPDATW2_56 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_56; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_56; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.2.298; ArcTech.Advanced=3.3.1.14
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_56
+FDAT_ACT = FW2_56
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (0)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT1, WW2_56) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT1) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT1, WW2_56) PRIO = -1 
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT1, WW2_56)
+LIN XW2_56
+ArcMainNG(#ArcOffAfterMoveStd, WDAT1, WW2_56)
+;ENDFOLD
+;FOLD LIN W2_57 Vel=0.1 m/s CPDATW2_57 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_57; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_57; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_57
+FDAT_ACT = FW2_57
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_57
+;ENDFOLD
+;FOLD LIN W2_58 Vel=0.1 m/s CPDATW2_58 Tool[1]:svarka Base[10] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.basistech.inlineforms.movement.old; Kuka.IsGlobalPoint=False; Kuka.PointName=W2_58; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDATW2_58; Kuka.VelocityPath=0.1; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=LIN
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDATW2_58
+FDAT_ACT = FW2_58
+BAS(#CP_PARAMS, 0.1)
+SET_CD_PARAMS (0)
+LIN XW2_58
+;ENDFOLD
+;FOLD PTP P11 Vel= 100.0 % PDATP11 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P11, 3:C_DIS, 5:100.0, 7:PDATP11
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP11
+FDAT_ACT=FP11
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP11 C_DIS
+;ENDFOLD
+ochistka_mod()
+
+;FOLD PTP P12 Vel= 100.0 % PDATP12 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P12, 3:C_DIS, 5:100.0, 7:PDATP12
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP12
+FDAT_ACT=FP12
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP12 C_DIS
+;ENDFOLD
+
+;FOLD PTP P13 Vel= 100.0 % PDATP13 Tool[1] Base[10] ;%{PE}%R 8.3.34,%MKUKATPBASIS,%CMOVE,%VPTP,%P 1:PTP, 2:P13, 3:C_DIS, 5:100.0, 7:PDATP13
+$BWDSTART = FALSE
+PDAT_ACT=PPDATP13
+FDAT_ACT=FP13
+BAS(#PTP_PARAMS,100.0)
+SET_CD_PARAMS (0)
+PTP XP13 C_DIS
+;ENDFOLD
+
+END
