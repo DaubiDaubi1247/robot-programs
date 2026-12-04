@@ -1,29 +1,23 @@
-&ACCESS  RV
+&ACCESS RV
+&REL 20
 &PARAM DISKPATH = Program/servis
-&REL 10
 DEFDAT  USER_VARS PUBLIC
-DECL GLOBAL REAL Detal_mod_len=1800.00
-DECL GLOBAL REAL Detal_mod_len_tmp=1260.00
-DECL GLOBAL REAL Weld_offset1=54.0000
-DECL GLOBAL REAL Weld_offset2=2.00000
-DECL GLOBAL REAL Setup_offset=150.000
 
-
-;DECL GLOBAL REAL base_detal_len_AXW = 1680
-DECL GLOBAL REAL detal_mod_len_tmp_AXW=-680.000
-DECL GLOBAL REAL detal_mod_len_AXW=1000.00
-
-;DECL GLOBAL REAL base_detal_len_AAXW = 0
-DECL GLOBAL REAL detal_mod_len_tmp_AAXW=500.000
-DECL GLOBAL REAL detal_mod_len_AAXW=500.000
-
-
-;Tawr
-DECL GLOBAL REAL Katet_mod=33.0000
-DECL GLOBAL REAL Length_mod=3.00000
-DECL GLOBAL REAL Amplitude_mod=2.50000
-DECL GLOBAL REAL arcon_mod=18.0000
-DECL GLOBAL REAL arcoff_mod=3435.00
-DECL GLOBAL REAL ploshadka_len=3.00000
+;Pozicioner 1 (poz1_1tawr, poz1_2tawr)
+DECL GLOBAL REAL dlina_detal_p1=2775.00
+;vysota stenki bez poyasov, mm
+DECL GLOBAL REAL visota_stenka_p1=700.000
+;nomer otverstiya, v kotoroe vstavlena ploshchadka
+DECL GLOBAL INT otverstie_ploshadki_p1=1
+;na skolko mm sdvinut pervyy poisk k rebru (dlya uzkogo poyasa)
+DECL GLOBAL REAL sdvig_poiska_k_rebru_p1=0.0
+;nizhniy poyas: katet i rospusk shva ot nachala/konca detali, mm
+DECL GLOBAL REAL katet_niz_p1=6.00000
+DECL GLOBAL REAL rospusk_niz_nachalo_p1=0.0
+DECL GLOBAL REAL rospusk_niz_konec_p1=0.0
+;verhniy poyas (tolko 2tawr)
+DECL GLOBAL REAL katet_verh_p1=6.00000
+DECL GLOBAL REAL rospusk_verh_nachalo_p1=0.0
+DECL GLOBAL REAL rospusk_verh_konec_p1=0.0
 
 ENDDAT
