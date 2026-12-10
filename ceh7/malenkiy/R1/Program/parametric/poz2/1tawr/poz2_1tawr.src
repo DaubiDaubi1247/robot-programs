@@ -25,17 +25,17 @@ DECL REAL diff_len, shift_height_down, shift_start_down, shift_end_down
 
 ; nastroyka kateta
 WDAT1 = DWDAT1
-WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_niz_p1)
-WDAT1.Weave.Length = Tawr_Weave_Len(katet_niz_p1)
+WDAT1.Weld.Velocity = Tawr_Weld_Vel(katet_niz_p2)
+WDAT1.Weave.Length = Tawr_Weave_Len(katet_niz_p2)
 WDAT5 = WDAT1
 
-diff_len = dlina_detal_p1 - TAWR_ORIG_LEN
+diff_len = dlina_detal_p2 - TAWR_ORIG_LEN
 ; otverstie ploshadki - naskolko vishe/nizhe etalona
-shift_height_down = TAWR_HOLE_STEP * (TAWR_ORIG_HOLE - otverstie_ploshadki_p1)
+shift_height_down = TAWR_HOLE_STEP * (TAWR_ORIG_HOLE - otverstie_ploshadki_p2)
 
 ; nachalo shva - tolko rospusk nachala, konec = raznica dlin - rospusk konca
-shift_start_down = TAWR_DIR_LEN_Y_POZ1 * (-rospusk_niz_nachalo_p1)
-shift_end_down = TAWR_DIR_LEN_Y_POZ1 * (diff_len + rospusk_niz_konec_p1)
+shift_start_down = TAWR_DIR_LEN_Y_POZ1 * (-rospusk_niz_nachalo_p2)
+shift_end_down = TAWR_DIR_LEN_Y_POZ1 * (diff_len + rospusk_niz_konec_p2)
 
 
 ; tochki svarki
@@ -106,13 +106,13 @@ Tawr_Move_Frame(VCD9.Ref_W, VCD9.Ref_W, TAWR_DIR_DIAG_XN, shift_height_down)
 
 
 ; uzkiy poyas - perviy poisk sdvigaem k rebru
-Tawr_Move_Point(XS1_4, XS1_4, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p1)
-Tawr_Move_Point(XS1_5, XS1_5, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p1)
-Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p1)
+Tawr_Move_Point(XS1_4, XS1_4, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p2)
+Tawr_Move_Point(XS1_5, XS1_5, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p2)
+Tawr_Move_Frame(VCD1.Ref_W, VCD1.Ref_W, TAWR_DIR_DIAG_XN, -sdvig_poiska_k_rebru_p2)
 
-Tawr_Move_Point(XS5_4, XS5_4, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p1)
-Tawr_Move_Point(XS5_5, XS5_5, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p1)
-Tawr_Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p1)
+Tawr_Move_Point(XS5_4, XS5_4, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p2)
+Tawr_Move_Point(XS5_5, XS5_5, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p2)
+Tawr_Move_Frame(VCD7.Ref_W, VCD7.Ref_W, TAWR_DIR_DIAG_XP, -sdvig_poiska_k_rebru_p2)
 
 
 ;ENDFOLD

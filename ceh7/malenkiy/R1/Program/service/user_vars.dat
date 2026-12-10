@@ -19,6 +19,23 @@ DECL GLOBAL REAL katet_verh_p1=6.00000
 DECL GLOBAL REAL rospusk_verh_nachalo_p1=0.0
 DECL GLOBAL REAL rospusk_verh_konec_p1=0.0
 
+;Pozicioner 2 (poz2_1tawr, poz2_2tawr)
+DECL GLOBAL REAL dlina_detal_p2=2775.00
+;vysota stenki bez poyasov, mm
+DECL GLOBAL REAL visota_stenka_p2=700.000
+;nomer otverstiya, v kotoroe vstavlena ploshchadka
+DECL GLOBAL INT otverstie_ploshadki_p2=1
+;na skolko mm sdvinut pervyy poisk k rebru (dlya uzkogo poyasa)
+DECL GLOBAL REAL sdvig_poiska_k_rebru_p2=0.0
+;nizhniy poyas: katet i rospusk shva ot nachala/konca detali, mm
+DECL GLOBAL REAL katet_niz_p2=6.00000
+DECL GLOBAL REAL rospusk_niz_nachalo_p2=0.0
+DECL GLOBAL REAL rospusk_niz_konec_p2=0.0
+;verhniy poyas (tolko 2tawr)
+DECL GLOBAL REAL katet_verh_p2=6.00000
+DECL GLOBAL REAL rospusk_verh_nachalo_p2=0.0
+DECL GLOBAL REAL rospusk_verh_konec_p2=0.0
+
 ;Svarka Trub
 DECL GLOBAL REAL tube_len=2137.00
 DECL GLOBAL REAL tube_d=157.000
